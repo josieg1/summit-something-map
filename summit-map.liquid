@@ -599,6 +599,8 @@
   font:var(--FONT-WEIGHT-ACCENT-BOLD,600) 13px/1 var(--FONT-STACK-ACCENT,var(--sm-body));letter-spacing:var(--sm-bls);text-transform:var(--sm-btt)}
 .summit-map .sm-request__cta:hover,.summit-map .sm-request__cta:focus-visible{background:#EF4823}
 .summit-map .sm-card__btn:hover,.summit-map .sm-card__btn:focus-visible{background:#EF4823}
+/* list rows highlight on hover with the theme's off-white gray */
+.summit-map .sm-item:hover,.summit-map .sm-flat .sm-item:hover,.summit-map .sm-regionrow:hover{background:var(--COLOR-BG-ACCENT,#f7f7f7)}
 {% endraw %}</style>
 <div class="summit-map" data-summit-map data-style="illustrated" data-cta="{{ section.settings.cta | escape }}" data-motion="{{ section.settings.select_motion }}" data-local="{{ section.settings.show_local }}" data-local-heading="{{ section.settings.local_heading | escape }}" data-local-empty="{{ section.settings.local_empty | escape }}" data-local-cta="{{ section.settings.local_cta | escape }}" data-local-cta-url="{{ section.settings.local_cta_url }}" data-local-prompt="{{ section.settings.local_prompt | escape }}" data-gear="{{ section.settings.show_gear }}" data-gear-heading="{{ section.settings.gear_heading | escape }}" data-search-url="{{ routes.search_url }}" data-country="{{ localization.country.iso_code }}" data-fill="{{ section.settings.fill_screen }}" data-layout="{{ section.settings.layout }}" data-request-heading="{{ section.settings.request_heading | escape }}" data-request-text="{{ section.settings.request_text | escape }}" data-request-cta="{{ section.settings.request_cta | escape }}" data-request-url="{{ section.settings.request_url }}" style="--sm-h:{{ section.settings.map_height }}px">
   <div class="summit-map__inner">
