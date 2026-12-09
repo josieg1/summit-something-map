@@ -243,6 +243,7 @@ preview = f'''<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{{--FONT-STACK-HEADING:'Oswald',sans-serif;--FONT-STACK-BODY:'Figtree',sans-serif}}
+:root{{/* the live Pipeline theme's font settings, so the preview matches the store */--FONT-STACK-HEADING:Oswald,sans-serif;--FONT-STACK-BODY:Figtree,sans-serif;--FONT-WEIGHT-HEADING:600;--FONT-WEIGHT-HEADING-BOLD:700;--FONT-WEIGHT-BODY:400;--FONT-WEIGHT-BODY-BOLD:500;--FONT-HEADING-LETTER-SPACING:normal;--FONT-HEADING-TRANSFORM:none;--FONT-KICKER-LETTER-SPACING:0.09em;--FONT-KICKER-TRANSFORM:uppercase;--FONT-BUTTON-LETTER-SPACING:0.09em;--FONT-BUTTON-TRANSFORM:uppercase;--FONT-BODY-LETTER-SPACING:normal}}
 html,body{{margin:0;background:#FFFCF9;font-family:'Figtree',sans-serif;color:#262626}}
 .pv-bar{{background:#EF4823;color:#FFFCF9;text-align:center;font:500 13.5px/1 Figtree,sans-serif;padding:11px 16px}}
 .pv-head{{position:sticky;top:0;z-index:2000;display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;padding:0 24px;background:#FFFCF9;border-bottom:1px solid rgba(40,68,84,.14)}}
