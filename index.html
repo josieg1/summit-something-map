@@ -658,6 +658,12 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
    above or the section edge below */
 .summit-map .sm-card__list{border-top:0}
 .summit-map .sm-card__list li:last-child{border-bottom:0}
+/* "See all" as the last tile of the gear row */
+.summit-map .sm-gear__all .sm-gear__img{background:transparent;border:1px solid var(--COLOR-A20,rgba(29,37,35,.2));box-sizing:border-box;color:var(--sm-slate);transition:border-color .2s,color .2s}
+.summit-map .sm-gear__all .sm-gear__img svg{width:22px;height:22px}
+.summit-map .sm-gear__all:hover .sm-gear__img{border-color:var(--sm-slate)}
+.summit-map .sm-gear__all em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.summit-map .sm-gear__h a{display:none}
 
 </style></head><body>
 <div class="pv-bar">Buy 2 flags, get 50% off your 3rd &middot; Free shipping on orders $60+</div>
@@ -1020,13 +1026,15 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
         var nm = g.products.length === 1 ? flagName(p0) : g.name;
         var head = String(opt.gearHeading || 'More [summit] gear').replace(/\[summit\]/gi, nm);
         h += '<section class="sm-gear" aria-label="' + esc(head) + '"><div class="sm-gear__h"><p>' + esc(head) + '</p>';
-        if (opt.searchUrl) h += '<a href="' + esc(opt.searchUrl + (opt.searchUrl.indexOf('?') < 0 ? '?' : '&') + 'type=product&q=' + encodeURIComponent(nm)) + '">See all</a>';
+        var allUrl = opt.searchUrl ? opt.searchUrl + (opt.searchUrl.indexOf('?') < 0 ? '?' : '&') + 'type=product&q=' + encodeURIComponent(nm) : '';
         h += '</div><div class="sm-gear__row">';
         items.forEach(function (k) {
           var x = g.gear[k[0]];
           h += '<a class="sm-gear__item" href="' + esc(x.url) + '"><span class="sm-gear__img">' + (x.image ? '<img src="' + esc(x.image) + '" alt="' + esc(shortTitle(x.title)) + '" loading="lazy" width="112" height="104">' : '') + '</span>' +
             '<b>' + k[1] + '</b><em>' + (x.varies ? 'From ' : '') + esc(x.price) + '</em></a>';
         });
+        // "See all" closes the row as its last tile
+        if (allUrl) h += '<a class="sm-gear__item sm-gear__all" href="' + esc(allUrl) + '"><span class="sm-gear__img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><b>See all</b><em>' + esc(nm) + ' gear</em></a>';
         h += '</div></section>';
       }
       if (local.on) h += stockistHTML(g, local);

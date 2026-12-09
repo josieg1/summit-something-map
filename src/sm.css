@@ -639,3 +639,9 @@
    above or the section edge below */
 .summit-map .sm-card__list{border-top:0}
 .summit-map .sm-card__list li:last-child{border-bottom:0}
+/* "See all" as the last tile of the gear row */
+.summit-map .sm-gear__all .sm-gear__img{background:transparent;border:1px solid var(--COLOR-A20,rgba(29,37,35,.2));box-sizing:border-box;color:var(--sm-slate);transition:border-color .2s,color .2s}
+.summit-map .sm-gear__all .sm-gear__img svg{width:22px;height:22px}
+.summit-map .sm-gear__all:hover .sm-gear__img{border-color:var(--sm-slate)}
+.summit-map .sm-gear__all em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.summit-map .sm-gear__h a{display:none}
