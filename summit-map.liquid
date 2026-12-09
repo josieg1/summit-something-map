@@ -510,7 +510,6 @@
 .summit-map .sm-sheet .summit-map__card{border-top:0}
 .summit-map[data-layout=page] .summit-map__side,.summit-map .summit-map__side{border:0}
 .summit-map .sm-browse__top{border-bottom:0}
-.summit-map .sm-stock,.summit-map .sm-card__base .sm-local{border-top:0;border-bottom:0}
 .summit-map .summit-map__chip{border:0;background:var(--COLOR-BG-ACCENT,#f7f7f7)}
 .summit-map .summit-map__chip[aria-pressed=true],.summit-map .summit-map__chip.is-on{background:var(--sm-slate)}
 .summit-map .summit-map__search input{border:1px solid var(--COLOR-A20,rgba(29,37,35,.2))}
@@ -524,6 +523,8 @@
 .summit-map .summit-map__close{border-radius:50%}
 /* the retract tab tucks under the card: the card's edge casts a soft shade onto it */
 .summit-map .sm-panel-toggle{box-shadow:inset 5px 0 6px -4px rgba(38,38,38,.22),2px 1px 4px rgba(38,38,38,.10)}
+/* divider above the local-shop / stockist prompt */
+.summit-map .sm-stock,.summit-map .sm-card__base .sm-local{border-top:1px solid var(--sm-line)}
 {% endraw %}</style>
 <div class="summit-map" data-summit-map data-style="illustrated" data-cta="{{ section.settings.cta | escape }}" data-motion="{{ section.settings.select_motion }}" data-local="{{ section.settings.show_local }}" data-local-heading="{{ section.settings.local_heading | escape }}" data-local-empty="{{ section.settings.local_empty | escape }}" data-local-cta="{{ section.settings.local_cta | escape }}" data-local-cta-url="{{ section.settings.local_cta_url }}" data-local-prompt="{{ section.settings.local_prompt | escape }}" data-gear="{{ section.settings.show_gear }}" data-gear-heading="{{ section.settings.gear_heading | escape }}" data-search-url="{{ routes.search_url }}" data-country="{{ localization.country.iso_code }}" data-fill="{{ section.settings.fill_screen }}" data-layout="{{ section.settings.layout }}" data-request-heading="{{ section.settings.request_heading | escape }}" data-request-text="{{ section.settings.request_text | escape }}" data-request-cta="{{ section.settings.request_cta | escape }}" data-request-url="{{ section.settings.request_url }}" style="--sm-h:{{ section.settings.map_height }}px">
   <div class="summit-map__inner">

@@ -499,7 +499,6 @@
 .summit-map .sm-sheet .summit-map__card{border-top:0}
 .summit-map[data-layout=page] .summit-map__side,.summit-map .summit-map__side{border:0}
 .summit-map .sm-browse__top{border-bottom:0}
-.summit-map .sm-stock,.summit-map .sm-card__base .sm-local{border-top:0;border-bottom:0}
 .summit-map .summit-map__chip{border:0;background:var(--COLOR-BG-ACCENT,#f7f7f7)}
 .summit-map .summit-map__chip[aria-pressed=true],.summit-map .summit-map__chip.is-on{background:var(--sm-slate)}
 .summit-map .summit-map__search input{border:1px solid var(--COLOR-A20,rgba(29,37,35,.2))}
@@ -513,3 +512,5 @@
 .summit-map .summit-map__close{border-radius:50%}
 /* the retract tab tucks under the card: the card's edge casts a soft shade onto it */
 .summit-map .sm-panel-toggle{box-shadow:inset 5px 0 6px -4px rgba(38,38,38,.22),2px 1px 4px rgba(38,38,38,.10)}
+/* divider above the local-shop / stockist prompt */
+.summit-map .sm-stock,.summit-map .sm-card__base .sm-local{border-top:1px solid var(--sm-line)}
