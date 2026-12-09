@@ -975,7 +975,7 @@
   function attachGear(groups, gear) {
     var byHandle = {};
     groups.forEach(function (g) {
-      g.gear = {};
+      g.gear = {}; g.gearCount = 0;
       g.keys = [];
       g.products.forEach(function (p) { byHandle[p.handle] = g; var k = flagKey(p.title); if (k.length) g.keys.push(k); });
       var nk = flagKey(g.name); g.nameKey = nk; if (nk.length) g.keys.push(nk);
@@ -991,6 +991,7 @@
       if (!g) return;
       // a summit can hold several flags (e.g. a peak and its park): gear named for the summit itself wins its slot
       var rank = best + (g.nameKey.length && keyScore(g.nameKey, words) === g.nameKey.length + 0.5 ? 100 : 0);
+      g.gearCount++;
       var cur = g.gear[x.kind];
       if (!cur || rank > cur.rank) g.gear[x.kind] = { rank: rank, x: x };
     });
@@ -1051,7 +1052,7 @@
             '<b>' + k[1] + '</b><em>' + (x.varies ? 'From ' : '') + esc(x.price) + '</em></a>';
         });
         // "See all" closes the row as its last tile
-        if (allUrl) h += '<a class="sm-gear__item sm-gear__all" href="' + esc(allUrl) + '"><span class="sm-gear__img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><b>See all</b><em>' + esc(nm) + ' gear</em></a>';
+        if (allUrl && g.gearCount > 3) h += '<a class="sm-gear__item sm-gear__all" href="' + esc(allUrl) + '"><span class="sm-gear__img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><b>See all</b><em>' + esc(nm) + ' gear</em></a>';
         h += '</div></section>';
       }
       if (local.on) h += stockistHTML(g, local);
