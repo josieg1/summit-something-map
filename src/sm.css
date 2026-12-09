@@ -624,3 +624,4 @@
 .summit-map .sm-local__list li{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:12px 0}
 .summit-map .sm-local__acts{justify-content:center}
 .summit-map.sm-m .sm-card__prod,.summit-map .sm-m .sm-card__prod{align-items:center;text-align:center}
+.summit-map .summit-map__sub{font-size:13px;line-height:1.45;color:var(--sm-muted)}
