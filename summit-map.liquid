@@ -636,6 +636,11 @@
 .summit-map .sm-local__acts{justify-content:center}
 .summit-map.sm-m .sm-card__prod,.summit-map .sm-m .sm-card__prod{align-items:center;text-align:center}
 .summit-map .summit-map__sub{font-size:13px;line-height:1.45;color:var(--sm-muted)}
+/* the eyebrow's first line and the × share one center line (static, nothing shifts after load):
+   × top = header top + header padding + half the eyebrow line - half the × */
+.summit-map .sm-card__meta{line-height:14px}
+.summit-map .summit-map__frame:not(.sm-sheet) .summit-map__close{top:calc(20px + 7px - 16px)}
+.summit-map .sm-sheet .summit-map__close{top:calc(22px + 2px + 7px - 16px)}
 {% endraw %}</style>
 <div class="summit-map" data-summit-map data-style="illustrated" data-cta="{{ section.settings.cta | escape }}" data-motion="{{ section.settings.select_motion }}" data-local="{{ section.settings.show_local }}" data-local-heading="{{ section.settings.local_heading | escape }}" data-local-empty="{{ section.settings.local_empty | escape }}" data-local-cta="{{ section.settings.local_cta | escape }}" data-local-cta-url="{{ section.settings.local_cta_url }}" data-local-prompt="{{ section.settings.local_prompt | escape }}" data-gear="{{ section.settings.show_gear }}" data-gear-heading="{{ section.settings.gear_heading | escape }}" data-search-url="{{ routes.search_url }}" data-country="{{ localization.country.iso_code }}" data-fill="{{ section.settings.fill_screen }}" data-layout="{{ section.settings.layout }}" data-request-heading="{{ section.settings.request_heading | escape }}" data-request-text="{{ section.settings.request_text | escape }}" data-request-cta="{{ section.settings.request_cta | escape }}" data-request-url="{{ section.settings.request_url }}" style="--sm-h:{{ section.settings.map_height }}px">
   <div class="summit-map__inner">
