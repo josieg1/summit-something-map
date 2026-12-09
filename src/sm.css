@@ -581,3 +581,10 @@
 /* "< All regions": the store's small caps label size, chevron flush with the heading below */
 .summit-map .sm-back{font-size:11.5px;line-height:14px;gap:1px;padding:4px 0}
 .summit-map .sm-back svg{width:14px;height:14px;margin-left:-5px;flex:none}
+/* "Request a summit flag" is built like "Shop this flag": same height, type, spacing and corners,
+   full width, and no color change on hover (like the store's buttons) */
+.summit-map .sm-request__cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:0 40px;box-sizing:border-box;
+  border-radius:var(--sm-r-btn);background:#EF4823;color:#fff!important;text-decoration:none!important;
+  font:var(--FONT-WEIGHT-ACCENT-BOLD,600) 13px/1 var(--FONT-STACK-ACCENT,var(--sm-body));letter-spacing:var(--sm-bls);text-transform:var(--sm-btt)}
+.summit-map .sm-request__cta:hover,.summit-map .sm-request__cta:focus-visible{background:#EF4823}
+.summit-map .sm-card__btn:hover,.summit-map .sm-card__btn:focus-visible{background:#EF4823}

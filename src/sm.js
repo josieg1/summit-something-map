@@ -1176,7 +1176,7 @@
         var txt = (d.requestText || '').replace(/\[search\]/g, q ? '\u201c' + q + '\u201d' : 'it');
         return '<div class="sm-request"><p class="sm-request__h">' + esc(d.requestHeading || 'Summit not here yet?') + '</p>' +
           (txt ? '<p class="sm-request__p">' + esc(txt) + '</p>' : '') +
-          '<a class="sm-request__cta" href="' + esc(url) + '">' + esc(d.requestCta || 'Request a summit flag') + ARROW + '</a></div>';
+          '<a class="sm-request__cta" href="' + esc(url) + '">' + esc(d.requestCta || 'Request a summit flag') + '</a></div>';
       }
       function countLabel(n, f) {
         var a = n ? n + ' summit' + (n === 1 ? '' : 's') : '', b = f ? f + (n ? ' more' : '') + ' flag' + (f === 1 ? '' : 's') : '';
