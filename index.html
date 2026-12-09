@@ -539,7 +539,8 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
 .summit-map .sm-card__elev span,.summit-map .sm-gear__h p,.summit-map .sm-near__h,.summit-map .sm-browse__h{
   font-family:var(--FONT-STACK-ACCENT,var(--sm-body));font-weight:var(--FONT-WEIGHT-ACCENT-BOLD,600)}
 /* desktop: the card's × tucks it away; the edge tab only shows while it's tucked, to bring it back */
-.summit-map:not(.sm-m):not(.sm-t) .summit-map__frame:not(.is-collapsed) .sm-panel-toggle{display:none}
+.summit-map:not(.sm-m):not(.sm-t) .sm-panel-toggle{left:0;transition:opacity .18s ease .3s,visibility 0s linear .3s}
+.summit-map:not(.sm-m):not(.sm-t) .summit-map__frame:not(.is-collapsed) .sm-panel-toggle{opacity:0;visibility:hidden;pointer-events:none;transition:none}
 /* icons drawn like the theme's own (24px grid, 2-unit square-capped strokes), sized so the
    lines render about 1.5px thick, the same weight as the store's close and arrow icons */
 .summit-map .summit-map__close svg,.summit-map .sm-panel-toggle svg{width:18px;height:18px}
