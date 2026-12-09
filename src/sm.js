@@ -1157,6 +1157,14 @@
           (g.products.length > 1 ? '<span class="sm-item__more">' + g.products.length + ' flags</span>' : '') + '</span>' +
           (right ? '<span class="sm-item__dist">' + esc(right) + '</span>' : '') + '</button></li>';
       }
+      // a search with no match: the summit may simply not have a flag yet, so invite a request
+      function requestHTML(q) {
+        var d = root.dataset, url = d.requestUrl || '/pages/contact';
+        var txt = (d.requestText || '').replace(/\[search\]/g, q ? '\u201c' + q + '\u201d' : 'it');
+        return '<div class="sm-request"><p class="sm-request__h">' + esc(d.requestHeading || 'Summit not here yet?') + '</p>' +
+          (txt ? '<p class="sm-request__p">' + esc(txt) + '</p>' : '') +
+          '<a class="sm-request__cta" href="' + esc(url) + '">' + esc(d.requestCta || 'Request a summit flag') + ARROW + '</a></div>';
+      }
       function countLabel(n, f) {
         var a = n ? n + ' summit' + (n === 1 ? '' : 's') : '', b = f ? f + (n ? ' more' : '') + ' flag' + (f === 1 ? '' : 's') : '';
         return a && b ? a + ' + ' + b : a || b;
@@ -1219,8 +1227,9 @@
               '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></li>';
           }).join('') + '</ul>';
         }
-        listEl.innerHTML = html || (area && !q ? '<p class="summit-map__none">No summits in ' + esc(area.label) + ' yet.</p>' : '<p class="summit-map__none">No summits match. Try another name, park or state.</p>');
-        if (!vis.length && !compact) listEl.insertAdjacentHTML('beforeend', '<p class="summit-map__none">' + (area && !q ? 'No summits in ' + esc(area.label) + ' yet.' : 'No summits match. Try another name, park or state.') + '</p>');
+        var none = area && !q ? '<p class="summit-map__none">No summits in ' + esc(area.label) + ' yet.</p>' : requestHTML(input ? input.value.trim() : '');
+        listEl.innerHTML = html || none;
+        if (!vis.length && !compact && html) listEl.insertAdjacentHTML('beforeend', none);
         drawArea(vis.length);
         if (cur) setActive(cur);
       }

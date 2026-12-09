@@ -457,3 +457,11 @@
 .summit-map[data-layout=page].sm-m .sm-head--in .summit-map__title{font-size:22px}
 .summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{font-size:26px}
 @media (max-width:899px){.summit-map[data-layout=page] .summit-map__body{display:block}.summit-map[data-layout=page] .summit-map__side{display:none}}
+
+/* no search results: request a summit */
+.sm-request{margin:16px;padding:18px 18px 16px;background:color-mix(in srgb,var(--sm-butter) 45%,#fff)}
+.sm-request__h{margin:0 0 6px;font:700 17px/1.25 var(--sm-head);color:var(--sm-ink)}
+.sm-request__p{margin:0 0 14px;font-size:14px;line-height:1.45;color:rgba(38,38,38,.72)}
+.sm-request__cta{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;background:var(--sm-orange);color:#fff;font:700 13px/1 var(--sm-head);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.sm-request__cta:hover{background:var(--sm-slate)}
+.sm-request__cta svg{width:14px;height:14px}

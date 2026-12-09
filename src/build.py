@@ -21,7 +21,7 @@ CHIPS = [('all', 'All summits'), ('co14', 'Colorado 14ers'), ('high', 'Highpoint
 
 def markup(v):
     chips = ''.join('<li><button type="button" class="summit-map__chip" data-sm-filter="%s" aria-pressed="%s">%s <span></span></button></li>' % (k, 'true' if k == 'all' else 'false', l) for k, l in CHIPS)
-    return f'''<div class="summit-map" data-summit-map data-style="illustrated" data-cta="{v['cta']}" data-motion="{v['motion']}" data-local="{v['local']}" data-local-heading="{v['local_heading']}" data-local-empty="{v['local_empty']}" data-local-cta="{v['local_cta']}" data-local-cta-url="{v['local_cta_url']}" data-local-prompt="{v['local_prompt']}" data-gear="{v['gear']}" data-gear-heading="{v['gear_heading']}" data-search-url="{v['search_url']}" data-country="{v['country']}" data-fill="{v['fill']}" data-layout="{v['layout']}" style="--sm-h:{v['height']}px">
+    return f'''<div class="summit-map" data-summit-map data-style="illustrated" data-cta="{v['cta']}" data-motion="{v['motion']}" data-local="{v['local']}" data-local-heading="{v['local_heading']}" data-local-empty="{v['local_empty']}" data-local-cta="{v['local_cta']}" data-local-cta-url="{v['local_cta_url']}" data-local-prompt="{v['local_prompt']}" data-gear="{v['gear']}" data-gear-heading="{v['gear_heading']}" data-search-url="{v['search_url']}" data-country="{v['country']}" data-fill="{v['fill']}" data-layout="{v['layout']}" data-request-heading="{v['req_h']}" data-request-text="{v['req_t']}" data-request-cta="{v['req_c']}" data-request-url="{v['req_u']}" style="--sm-h:{v['height']}px">
   <div class="summit-map__inner">
     <div class="summit-map__head">
       <div>
@@ -110,6 +110,10 @@ liquid_markup = markup({
     'local_cta': '{{ section.settings.local_cta | escape }}',
     'local_cta_url': '{{ section.settings.local_cta_url }}',
     'local_prompt': '{{ section.settings.local_prompt | escape }}',
+    'req_h': '{{ section.settings.request_heading | escape }}',
+    'req_t': '{{ section.settings.request_text | escape }}',
+    'req_c': '{{ section.settings.request_cta | escape }}',
+    'req_u': '{{ section.settings.request_url }}',
     'gear': '{{ section.settings.show_gear }}',
     'gear_heading': '{{ section.settings.gear_heading | escape }}',
     'search_url': '{{ routes.search_url }}',
@@ -147,6 +151,12 @@ schema = {
         {"type": "text", "id": "local_cta", "label": "Stockist link label", "default": "Become a stockist"},
         {"type": "url", "id": "local_cta_url", "label": "Stockist link", "info": "Wholesale form, contact page or mailto link. Leave blank to hide the link."},
         {"type": "paragraph", "content": "Add each shop with an Add block > Local vendor block and pick the flag it sells. A shop that carries several flags gets one block per flag."},
+        {"type": "header", "content": "Request a summit"},
+        {"type": "paragraph", "content": "Shown when a search finds no summit."},
+        {"type": "text", "id": "request_heading", "label": "Heading", "default": "Summit not here yet?"},
+        {"type": "text", "id": "request_text", "label": "Text", "info": "[search] becomes what the shopper typed.", "default": "We haven't made a flag for [search] yet. Tell us where you climbed and we'll look into it."},
+        {"type": "text", "id": "request_cta", "label": "Button label", "default": "Request a summit flag"},
+        {"type": "url", "id": "request_url", "label": "Button link", "info": "Leave blank to use /pages/contact."},
         {"type": "header", "content": "Pinning new products"},
         {"type": "paragraph", "content": "Pins come from a built-in summit list. To pin a new product, add product metafields custom.summit_lat and custom.summit_lng (decimal), plus optional custom.summit_elevation_ft (integer), custom.summit_name and custom.summit_location (text). Metafields override the built-in list."}
     ],
@@ -219,7 +229,9 @@ preview_markup = markup({
     'local': 'true', 'local_heading': 'Find it locally',
     'local_empty': "No local shops carry it yet.",
     'local_cta': 'Become a stockist', 'local_cta_url': 'https://summitsomething.com/pages/contact',
-    'local_prompt': 'Run a shop near [summit]?', 'gear': 'true', 'gear_heading': 'More [summit] gear',
+    'local_prompt': 'Run a shop near [summit]?',
+    'req_h': 'Summit not here yet?', 'req_t': "We haven't made a flag for [search] yet. Tell us where you climbed and we'll look into it.",
+    'req_c': 'Request a summit flag', 'req_u': 'https://summitsomething.com/pages/contact', 'gear': 'true', 'gear_heading': 'More [summit] gear',
     'country': '', 'countries': countries_bb,
     'search_url': 'https://summitsomething.com/search', 'gear_json': json.dumps(gear, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
     'products': json.dumps(prods, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),

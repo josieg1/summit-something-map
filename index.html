@@ -476,10 +476,18 @@ html,body{margin:0;background:#FFFCF9;font-family:'Figtree',sans-serif;color:#26
 .summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{font-size:26px}
 @media (max-width:899px){.summit-map[data-layout=page] .summit-map__body{display:block}.summit-map[data-layout=page] .summit-map__side{display:none}}
 
+/* no search results: request a summit */
+.sm-request{margin:16px;padding:18px 18px 16px;background:color-mix(in srgb,var(--sm-butter) 45%,#fff)}
+.sm-request__h{margin:0 0 6px;font:700 17px/1.25 var(--sm-head);color:var(--sm-ink)}
+.sm-request__p{margin:0 0 14px;font-size:14px;line-height:1.45;color:rgba(38,38,38,.72)}
+.sm-request__cta{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;background:var(--sm-orange);color:#fff;font:700 13px/1 var(--sm-head);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.sm-request__cta:hover{background:var(--sm-slate)}
+.sm-request__cta svg{width:14px;height:14px}
+
 </style></head><body>
 <div class="pv-bar">Buy 2 flags, get 50% off your 3rd &middot; Free shipping on orders $60+</div>
 <header class="pv-head"><a class="pv-logo" href="https://summitsomething.com/">Summit Something</a><nav><a href="https://summitsomething.com/collections/summit-flags">Summit Flags</a><a href="https://summitsomething.com/collections/all">Shop All</a><a href="#" aria-current="page">Find Your Summit</a><a href="https://summitsomething.com/pages/contact">Contact</a></nav></header>
-<div class="summit-map" data-summit-map data-style="illustrated" data-cta="Shop this flag" data-motion="center" data-local="true" data-local-heading="Find it locally" data-local-empty="No local shops carry it yet." data-local-cta="Become a stockist" data-local-cta-url="https://summitsomething.com/pages/contact" data-local-prompt="Run a shop near [summit]?" data-gear="true" data-gear-heading="More [summit] gear" data-search-url="https://summitsomething.com/search" data-country="" data-fill="true" data-layout="page" style="--sm-h:620px">
+<div class="summit-map" data-summit-map data-style="illustrated" data-cta="Shop this flag" data-motion="center" data-local="true" data-local-heading="Find it locally" data-local-empty="No local shops carry it yet." data-local-cta="Become a stockist" data-local-cta-url="https://summitsomething.com/pages/contact" data-local-prompt="Run a shop near [summit]?" data-gear="true" data-gear-heading="More [summit] gear" data-search-url="https://summitsomething.com/search" data-country="" data-fill="true" data-layout="page" data-request-heading="Summit not here yet?" data-request-text="We haven't made a flag for [search] yet. Tell us where you climbed and we'll look into it." data-request-cta="Request a summit flag" data-request-url="https://summitsomething.com/pages/contact" style="--sm-h:620px">
   <div class="summit-map__inner">
     <div class="summit-map__head">
       <div>
@@ -1672,6 +1680,14 @@ html,body{margin:0;background:#FFFCF9;font-family:'Figtree',sans-serif;color:#26
           (g.products.length > 1 ? '<span class="sm-item__more">' + g.products.length + ' flags</span>' : '') + '</span>' +
           (right ? '<span class="sm-item__dist">' + esc(right) + '</span>' : '') + '</button></li>';
       }
+      // a search with no match: the summit may simply not have a flag yet, so invite a request
+      function requestHTML(q) {
+        var d = root.dataset, url = d.requestUrl || '/pages/contact';
+        var txt = (d.requestText || '').replace(/\[search\]/g, q ? '\u201c' + q + '\u201d' : 'it');
+        return '<div class="sm-request"><p class="sm-request__h">' + esc(d.requestHeading || 'Summit not here yet?') + '</p>' +
+          (txt ? '<p class="sm-request__p">' + esc(txt) + '</p>' : '') +
+          '<a class="sm-request__cta" href="' + esc(url) + '">' + esc(d.requestCta || 'Request a summit flag') + ARROW + '</a></div>';
+      }
       function countLabel(n, f) {
         var a = n ? n + ' summit' + (n === 1 ? '' : 's') : '', b = f ? f + (n ? ' more' : '') + ' flag' + (f === 1 ? '' : 's') : '';
         return a && b ? a + ' + ' + b : a || b;
@@ -1734,8 +1750,9 @@ html,body{margin:0;background:#FFFCF9;font-family:'Figtree',sans-serif;color:#26
               '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></li>';
           }).join('') + '</ul>';
         }
-        listEl.innerHTML = html || (area && !q ? '<p class="summit-map__none">No summits in ' + esc(area.label) + ' yet.</p>' : '<p class="summit-map__none">No summits match. Try another name, park or state.</p>');
-        if (!vis.length && !compact) listEl.insertAdjacentHTML('beforeend', '<p class="summit-map__none">' + (area && !q ? 'No summits in ' + esc(area.label) + ' yet.' : 'No summits match. Try another name, park or state.') + '</p>');
+        var none = area && !q ? '<p class="summit-map__none">No summits in ' + esc(area.label) + ' yet.</p>' : requestHTML(input ? input.value.trim() : '');
+        listEl.innerHTML = html || none;
+        if (!vis.length && !compact && html) listEl.insertAdjacentHTML('beforeend', none);
         drawArea(vis.length);
         if (cur) setActive(cur);
       }

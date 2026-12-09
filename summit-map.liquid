@@ -468,8 +468,16 @@
 .summit-map[data-layout=page].sm-m .sm-head--in .summit-map__title{font-size:22px}
 .summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{font-size:26px}
 @media (max-width:899px){.summit-map[data-layout=page] .summit-map__body{display:block}.summit-map[data-layout=page] .summit-map__side{display:none}}
+
+/* no search results: request a summit */
+.sm-request{margin:16px;padding:18px 18px 16px;background:color-mix(in srgb,var(--sm-butter) 45%,#fff)}
+.sm-request__h{margin:0 0 6px;font:700 17px/1.25 var(--sm-head);color:var(--sm-ink)}
+.sm-request__p{margin:0 0 14px;font-size:14px;line-height:1.45;color:rgba(38,38,38,.72)}
+.sm-request__cta{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;background:var(--sm-orange);color:#fff;font:700 13px/1 var(--sm-head);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.sm-request__cta:hover{background:var(--sm-slate)}
+.sm-request__cta svg{width:14px;height:14px}
 {% endraw %}</style>
-<div class="summit-map" data-summit-map data-style="illustrated" data-cta="{{ section.settings.cta | escape }}" data-motion="{{ section.settings.select_motion }}" data-local="{{ section.settings.show_local }}" data-local-heading="{{ section.settings.local_heading | escape }}" data-local-empty="{{ section.settings.local_empty | escape }}" data-local-cta="{{ section.settings.local_cta | escape }}" data-local-cta-url="{{ section.settings.local_cta_url }}" data-local-prompt="{{ section.settings.local_prompt | escape }}" data-gear="{{ section.settings.show_gear }}" data-gear-heading="{{ section.settings.gear_heading | escape }}" data-search-url="{{ routes.search_url }}" data-country="{{ localization.country.iso_code }}" data-fill="{{ section.settings.fill_screen }}" data-layout="{{ section.settings.layout }}" style="--sm-h:{{ section.settings.map_height }}px">
+<div class="summit-map" data-summit-map data-style="illustrated" data-cta="{{ section.settings.cta | escape }}" data-motion="{{ section.settings.select_motion }}" data-local="{{ section.settings.show_local }}" data-local-heading="{{ section.settings.local_heading | escape }}" data-local-empty="{{ section.settings.local_empty | escape }}" data-local-cta="{{ section.settings.local_cta | escape }}" data-local-cta-url="{{ section.settings.local_cta_url }}" data-local-prompt="{{ section.settings.local_prompt | escape }}" data-gear="{{ section.settings.show_gear }}" data-gear-heading="{{ section.settings.gear_heading | escape }}" data-search-url="{{ routes.search_url }}" data-country="{{ localization.country.iso_code }}" data-fill="{{ section.settings.fill_screen }}" data-layout="{{ section.settings.layout }}" data-request-heading="{{ section.settings.request_heading | escape }}" data-request-text="{{ section.settings.request_text | escape }}" data-request-cta="{{ section.settings.request_cta | escape }}" data-request-url="{{ section.settings.request_url }}" style="--sm-h:{{ section.settings.map_height }}px">
   <div class="summit-map__inner">
     <div class="summit-map__head">
       <div>
@@ -1690,6 +1698,14 @@
           (g.products.length > 1 ? '<span class="sm-item__more">' + g.products.length + ' flags</span>' : '') + '</span>' +
           (right ? '<span class="sm-item__dist">' + esc(right) + '</span>' : '') + '</button></li>';
       }
+      // a search with no match: the summit may simply not have a flag yet, so invite a request
+      function requestHTML(q) {
+        var d = root.dataset, url = d.requestUrl || '/pages/contact';
+        var txt = (d.requestText || '').replace(/\[search\]/g, q ? '\u201c' + q + '\u201d' : 'it');
+        return '<div class="sm-request"><p class="sm-request__h">' + esc(d.requestHeading || 'Summit not here yet?') + '</p>' +
+          (txt ? '<p class="sm-request__p">' + esc(txt) + '</p>' : '') +
+          '<a class="sm-request__cta" href="' + esc(url) + '">' + esc(d.requestCta || 'Request a summit flag') + ARROW + '</a></div>';
+      }
       function countLabel(n, f) {
         var a = n ? n + ' summit' + (n === 1 ? '' : 's') : '', b = f ? f + (n ? ' more' : '') + ' flag' + (f === 1 ? '' : 's') : '';
         return a && b ? a + ' + ' + b : a || b;
@@ -1752,8 +1768,9 @@
               '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></li>';
           }).join('') + '</ul>';
         }
-        listEl.innerHTML = html || (area && !q ? '<p class="summit-map__none">No summits in ' + esc(area.label) + ' yet.</p>' : '<p class="summit-map__none">No summits match. Try another name, park or state.</p>');
-        if (!vis.length && !compact) listEl.insertAdjacentHTML('beforeend', '<p class="summit-map__none">' + (area && !q ? 'No summits in ' + esc(area.label) + ' yet.' : 'No summits match. Try another name, park or state.') + '</p>');
+        var none = area && !q ? '<p class="summit-map__none">No summits in ' + esc(area.label) + ' yet.</p>' : requestHTML(input ? input.value.trim() : '');
+        listEl.innerHTML = html || none;
+        if (!vis.length && !compact && html) listEl.insertAdjacentHTML('beforeend', none);
         drawArea(vis.length);
         if (cur) setActive(cur);
       }
@@ -2120,6 +2137,39 @@
     {
       "type": "paragraph",
       "content": "Add each shop with an Add block > Local vendor block and pick the flag it sells. A shop that carries several flags gets one block per flag."
+    },
+    {
+      "type": "header",
+      "content": "Request a summit"
+    },
+    {
+      "type": "paragraph",
+      "content": "Shown when a search finds no summit."
+    },
+    {
+      "type": "text",
+      "id": "request_heading",
+      "label": "Heading",
+      "default": "Summit not here yet?"
+    },
+    {
+      "type": "text",
+      "id": "request_text",
+      "label": "Text",
+      "info": "[search] becomes what the shopper typed.",
+      "default": "We haven't made a flag for [search] yet. Tell us where you climbed and we'll look into it."
+    },
+    {
+      "type": "text",
+      "id": "request_cta",
+      "label": "Button label",
+      "default": "Request a summit flag"
+    },
+    {
+      "type": "url",
+      "id": "request_url",
+      "label": "Button link",
+      "info": "Leave blank to use /pages/contact."
     },
     {
       "type": "header",
