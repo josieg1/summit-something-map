@@ -1,0 +1,254 @@
+import json, html, re, os
+SRC = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(SRC)
+def src(name): return os.path.join(SRC, name)
+exec(open(src('summits.py')).read())
+
+css = open(src('sm.css')).read()
+css = css.replace('.sm-pin svg{width:100%;height:100%;overflow:visible;', '.sm-pin img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;')
+css = css.replace('.sm-pin:hover svg,.sm-pin:focus-visible svg,.sm-pin.is-open svg', '.sm-pin:hover img,.sm-pin:focus-visible img,.sm-pin.is-open img')
+js = open(src('sm.js')).read()
+pin = open(src('pin.svg')).read()
+labels = json.dumps([d for d in json.load(open(src('labels.json'))) if d[0] == 'r'], ensure_ascii=False, separators=(',', ':'))
+countries_bb = open(src('country_bbox.json')).read()
+assert '{{' not in labels and '{%' not in labels
+summits = json.dumps({k: list(v) for k, v in S.items()}, ensure_ascii=False, separators=(',', ':'))
+for chunk in (css, js, pin, summits):
+    assert '{{' not in chunk and '{%' not in chunk
+
+SEARCH_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m14 14-3.5-3.5"/></svg>'
+CHIPS = [('all', 'All summits'), ('co14', 'Colorado 14ers'), ('high', 'Highpoints'), ('world', 'International'), ('parks', 'Parks &amp; trails'), ('local', 'Sold locally')]
+
+def markup(v):
+    chips = ''.join('<li><button type="button" class="summit-map__chip" data-sm-filter="%s" aria-pressed="%s">%s <span></span></button></li>' % (k, 'true' if k == 'all' else 'false', l) for k, l in CHIPS)
+    return f'''<div class="summit-map" data-summit-map data-style="illustrated" data-cta="{v['cta']}" data-offmap="{v['offmap']}" data-motion="{v['motion']}" data-local="{v['local']}" data-local-heading="{v['local_heading']}" data-local-empty="{v['local_empty']}" data-local-cta="{v['local_cta']}" data-local-cta-url="{v['local_cta_url']}" data-local-prompt="{v['local_prompt']}" data-gear="{v['gear']}" data-gear-heading="{v['gear_heading']}" data-search-url="{v['search_url']}" data-country="{v['country']}" data-fill="{v['fill']}" style="--sm-h:{v['height']}px">
+  <div class="summit-map__inner">
+    <div class="summit-map__head">
+      <div>
+        <p class="summit-map__eyebrow">{v['eyebrow']}</p>
+        <h2 class="summit-map__title">{v['heading']}</h2>
+        <p class="summit-map__sub">{v['sub']}</p>
+      </div>
+    </div>
+    <ul class="summit-map__chips" aria-label="Filter summits">{chips}</ul>
+    <div class="summit-map__body">
+    <aside class="summit-map__side" aria-label="Summits by region">
+      <div class="summit-map__search" role="search">
+        {SEARCH_ICON}
+        <input type="search" data-sm-search placeholder="Search a summit, park or state" aria-label="Search summits" autocomplete="off">
+      </div>
+      <div class="summit-map__regions" data-sm-regions></div>
+    </aside>
+    <div class="summit-map__frame">
+      <div class="summit-map__map" data-sm-map role="region" aria-label="Map of summit flag locations"></div>
+      <p class="summit-map__hint" data-sm-hint>Tap a climber to preview the flag</p>
+      <div class="summit-map__card" data-sm-card role="dialog" aria-label="Summit details" hidden></div>
+    </div>
+    </div>
+    <div class="summit-map__more" data-sm-more hidden>
+      <h3>{v['offmap_heading']}</h3>
+      <ul></ul>
+    </div>
+  </div>
+  <template data-sm-pin>{v['pin']}</template>
+  <script type="application/json" data-sm-summits>{v['summits']}</script>
+  <script type="application/json" data-sm-products>{v['products']}</script>
+  <script type="application/json" data-sm-gear>{v['gear_json']}</script>
+  <script type="application/json" data-sm-vendors>{v['vendors']}</script>
+  <script type="application/json" data-sm-labels>{v['labels']}</script>
+  <script type="application/json" data-sm-countries>{v['countries']}</script>
+</div>'''
+
+# ---------- Shopify section ----------
+LIQ_PRODUCTS = '''[
+{%- paginate sm_collection.products by 250 -%}
+{%- for p in sm_collection.products -%}
+{"handle":{{ p.handle | json }},"title":{{ p.title | json }},"url":{{ p.url | json }},"price":{{ p.price | money | strip_html | json }},"varies":{{ p.price_varies | json }},"available":{{ p.available | json }},"image":{% if p.featured_image %}{{ p.featured_image | image_url: width: 600 | json }}{% else %}null{% endif %},"highpoint":{% if p.tags contains 'Highpoint' %}true{% else %}false{% endif %},"lat":{{ p.metafields.custom.summit_lat.value | json }},"lng":{{ p.metafields.custom.summit_lng.value | json }},"elev":{{ p.metafields.custom.summit_elevation_ft.value | json }},"summit":{{ p.metafields.custom.summit_name.value | json }},"loc":{{ p.metafields.custom.summit_location.value | json }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+{%- endpaginate -%}
+]'''
+
+LIQ_VENDORS = """[
+{%- for block in section.blocks -%}
+{"product":{{ block.settings.product.handle | json }},"name":{{ block.settings.name | json }},"town":{{ block.settings.town | json }},"address":{{ block.settings.address | json }},"note":{{ block.settings.note | json }},"url":{{ block.settings.url | json }},"lat":{{ block.settings.lat | json }},"lng":{{ block.settings.lng | json }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]"""
+
+LIQ_GEAR = """{%- if section.settings.show_gear -%}[
+{%- liquid
+  assign sm_gear_col = section.settings.gear_collection
+  if sm_gear_col == blank
+    assign sm_gear_col = collections.all
+  endif
+-%}
+{%- paginate sm_gear_col.products by 250 -%}
+{%- assign sm_first = true -%}
+{%- for p in sm_gear_col.products -%}
+{%- assign sm_t = p.title | append: ' ' | append: p.type | append: ' ' | append: p.handle | downcase -%}
+{%- assign sm_kind = '' -%}
+{%- if sm_t contains 'sticker' -%}{%- assign sm_kind = 'sticker' -%}{%- elsif sm_t contains 'hoodie' -%}{%- assign sm_kind = 'hoodie' -%}{%- elsif sm_t contains 'shirt' or sm_t contains ' tee' -%}{%- assign sm_kind = 'shirt' -%}{%- endif -%}
+{%- if sm_kind != '' and p.available -%}
+{%- unless sm_first -%},{%- endunless -%}{%- assign sm_first = false -%}
+{"handle":{{ p.handle | json }},"title":{{ p.title | json }},"url":{{ p.url | json }},"kind":{{ sm_kind | json }},"price":{{ p.price | money | strip_html | json }},"varies":{{ p.price_varies | json }},"image":{% if p.featured_image %}{{ p.featured_image | image_url: width: 300 | json }}{% else %}null{% endif %},"summit":{{ p.metafields.custom.summit_flag.value | json }}}
+{%- endif -%}
+{%- endfor -%}
+{%- endpaginate -%}
+]{%- else -%}[]{%- endif -%}"""
+liquid_markup = markup({
+    'cta': '{{ section.settings.cta | escape }}',
+    'offmap': '{{ section.settings.show_offmap }}',
+    'height': '{{ section.settings.map_height }}',
+    'fill': '{{ section.settings.fill_screen }}',
+    'eyebrow': '{{ section.settings.eyebrow | escape }}',
+    'heading': '{{ section.settings.heading | escape }}',
+    'sub': '''{{ section.settings.subheading | escape | replace: '[count]', '<span data-sm-count></span>' }}''',
+    'offmap_heading': '{{ section.settings.offmap_heading | escape }}',
+    'pin': '{% raw %}' + pin + '{% endraw %}',
+    'summits': '{% raw %}' + summits + '{% endraw %}',
+    'products': LIQ_PRODUCTS,
+    'vendors': LIQ_VENDORS,
+    'motion': '{{ section.settings.select_motion }}',
+    'labels': '{% raw %}' + labels.replace('</', '<\\/') + '{% endraw %}',
+    'local': '{{ section.settings.show_local }}',
+    'local_heading': '{{ section.settings.local_heading | escape }}',
+    'local_empty': '{{ section.settings.local_empty | escape }}',
+    'local_cta': '{{ section.settings.local_cta | escape }}',
+    'local_cta_url': '{{ section.settings.local_cta_url }}',
+    'local_prompt': '{{ section.settings.local_prompt | escape }}',
+    'gear': '{{ section.settings.show_gear }}',
+    'gear_heading': '{{ section.settings.gear_heading | escape }}',
+    'search_url': '{{ routes.search_url }}',
+    'gear_json': LIQ_GEAR,
+    'country': '{{ localization.country.iso_code }}',
+    'countries': '{% raw %}' + countries_bb + '{% endraw %}',
+})
+
+schema = {
+    "name": "Summit map",
+    "tag": "section",
+    "class": "section-summit-map",
+    "settings": [
+        {"type": "header", "content": "Text"},
+        {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Summit Flags"},
+        {"type": "text", "id": "heading", "label": "Heading", "default": "Find your summit"},
+        {"type": "text", "id": "subheading", "label": "Subheading", "info": "[count] becomes the number of summits on the map.", "default": "[count] summits and counting. Tap a climber to preview the flag, then go plant yours."},
+        {"type": "text", "id": "cta", "label": "Button label", "default": "Shop this flag"},
+        {"type": "header", "content": "Map"},
+        {"type": "collection", "id": "collection", "label": "Collection", "info": "Leave blank to use the Summit Flags collection."},
+        {"type": "select", "id": "select_motion", "label": "When a summit is picked", "options": [{"value": "center", "label": "Glide it to the center of the map"}, {"value": "offscreen", "label": "Glide to it only if it's off-screen"}, {"value": "never", "label": "Never move the map"}], "default": "center"},
+        {"type": "checkbox", "id": "fill_screen", "label": "Map fills the screen", "default": True, "info": "Recommended. The map takes the full window height, like Google Maps, so scrolling over it moves the map instead of the page."},
+        {"type": "range", "id": "map_height", "label": "Map height when not filling the screen", "min": 400, "max": 800, "step": 20, "unit": "px", "default": 600},
+        {"type": "header", "content": "Flags without a single summit"},
+        {"type": "checkbox", "id": "show_offmap", "label": "Show them below the map", "default": True},
+        {"type": "text", "id": "offmap_heading", "label": "Heading", "default": "Flags for the whole journey"},
+        {"type": "header", "content": "More gear on summit cards"},
+        {"type": "checkbox", "id": "show_gear", "label": "Show each summit's sticker, shirt and hoodie", "default": True},
+        {"type": "text", "id": "gear_heading", "label": "Heading", "info": "[summit] becomes the summit name.", "default": "More [summit] gear"},
+        {"type": "collection", "id": "gear_collection", "label": "Gear collection", "info": "Where to look for stickers, shirts and hoodies. Leave blank to use all products (up to 250). Gear is matched to a flag by product title; to pin one by hand, set a product text metafield custom.summit_flag to the flag's handle."},
+        {"type": "header", "content": "Find it locally"},
+        {"type": "checkbox", "id": "show_local", "label": "Show local vendors on summit cards", "default": True},
+        {"type": "text", "id": "local_heading", "label": "Heading", "default": "Find it locally"},
+        {"type": "text", "id": "local_prompt", "label": "Stockist prompt (summits with no vendors yet)", "info": "[summit] becomes the summit name.", "default": "Run a shop near [summit]?"},
+        {"type": "text", "id": "local_empty", "label": "Text under the prompt", "default": "No local shops carry it yet."},
+        {"type": "text", "id": "local_cta", "label": "Stockist link label", "default": "Become a stockist"},
+        {"type": "url", "id": "local_cta_url", "label": "Stockist link", "info": "Wholesale form, contact page or mailto link. Leave blank to hide the link."},
+        {"type": "paragraph", "content": "Add each shop with an Add block > Local vendor block and pick the flag it sells. A shop that carries several flags gets one block per flag."},
+        {"type": "header", "content": "Pinning new products"},
+        {"type": "paragraph", "content": "Pins come from a built-in summit list. To pin a new product, add product metafields custom.summit_lat and custom.summit_lng (decimal), plus optional custom.summit_elevation_ft (integer), custom.summit_name and custom.summit_location (text). Metafields override the built-in list."}
+    ],
+    "blocks": [{
+        "type": "vendor", "name": "Local vendor", "limit": 50,
+        "settings": [
+            {"type": "product", "id": "product", "label": "Flag they sell"},
+            {"type": "text", "id": "name", "label": "Shop name"},
+            {"type": "text", "id": "town", "label": "Town", "placeholder": "Leadville, CO"},
+            {"type": "text", "id": "address", "label": "Street address", "info": "Used for directions when no coordinates are set."},
+            {"type": "text", "id": "note", "label": "Short note", "placeholder": "At the trailhead"},
+            {"type": "url", "id": "url", "label": "Shop website"},
+            {"type": "text", "id": "lat", "label": "Latitude", "info": "Optional. Adds a shop pin near the summit."},
+            {"type": "text", "id": "lng", "label": "Longitude"}
+        ]
+    }],
+    "presets": [{"name": "Summit map"}]
+}
+
+liquid = f'''{{%- comment -%}}
+  Summit map: an interactive topographic world map of Summit Something flags.
+  Each listing is pinned at its real summit; tapping a pin previews the flag and links to the product page.
+  Elevations and coordinates verified against SummitPost, 14ers.com, Peakbagger-sourced references and NPS.
+{{%- endcomment -%}}
+{{%- liquid
+  assign sm_collection = section.settings.collection
+  if sm_collection == blank
+    assign sm_collection = collections['summit-flags']
+  endif
+-%}}
+<style>{{% raw %}}{css}{{% endraw %}}</style>
+{liquid_markup}
+<script>{{% raw %}}{js}{{% endraw %}}</script>
+{{% schema %}}
+{json.dumps(schema, indent=2)}
+{{% endschema %}}
+'''
+open(os.path.join(ROOT, 'summit-map.liquid'), 'w').write(liquid)
+
+# ---------- static preview ----------
+CDN = 'https://cdn.shopify.com/s/files/1/0862/9279/1618/files/'
+prods = []
+for line in open(src('products.txt')).read().strip().split('\n'):
+    h, t, pr, img, hp = line.split('|')
+    t = html.unescape(t)
+    prods.append({"handle": h, "title": t, "url": "https://summitsomething.com/products/" + h, "price": "$" + pr,
+                  "varies": h != 'america-250th-birthday-flag', "available": True,
+                  "image": CDN + img + "&width=600", "highpoint": hp == '1'})
+gear = []
+for line in open(src('gear.txt')).read().strip().split('\n'):
+    h, rest = line.split('|', 1)
+    t, pr, var, img = rest.rsplit('|', 3)
+    lt = (t + ' ' + h).lower()
+    kind = 'sticker' if 'sticker' in lt else 'hoodie' if 'hoodie' in lt else 'shirt' if ('shirt' in lt or ' tee' in lt) else None
+    if kind:
+        gear.append({"handle": h, "title": t, "url": "https://summitsomething.com/products/" + h, "kind": kind, "price": "$" + pr,
+                     "varies": var == '1', "image": CDN + img + "&width=300"})
+SAMPLE_VENDORS = [
+    {"product": "mt-elbert-summit-flag", "name": "Sample Trail Outfitters", "town": "Leadville, CO", "lat": 39.2508, "lng": -106.2925, "sample": True},
+    {"product": "mt-elbert-summit-flag", "name": "Sample Mountain Supply", "town": "Twin Lakes, CO", "lat": 39.0822, "lng": -106.3800, "sample": True},
+]
+preview_markup = markup({
+    'style': 'illustrated', 'cta': 'Shop this flag', 'offmap': 'true', 'height': '620', 'fill': 'true',
+    'eyebrow': 'Summit Flags', 'heading': 'Find your summit',
+    'sub': '<span data-sm-count></span> summits and counting. Tap a climber to preview the flag, then go plant yours.',
+    'offmap_heading': 'Flags for the whole journey', 'pin': pin, 'summits': summits,
+    'vendors': json.dumps(SAMPLE_VENDORS),
+    'motion': 'center',
+    'labels': labels.replace('</', '<\\/'),
+    'local': 'true', 'local_heading': 'Find it locally',
+    'local_empty': "No local shops carry it yet.",
+    'local_cta': 'Become a stockist', 'local_cta_url': 'https://summitsomething.com/pages/contact',
+    'local_prompt': 'Run a shop near [summit]?', 'gear': 'true', 'gear_heading': 'More [summit] gear',
+    'country': '', 'countries': countries_bb,
+    'search_url': 'https://summitsomething.com/search', 'gear_json': json.dumps(gear, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
+    'products': json.dumps(prods, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
+})
+preview = f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Summit Map Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{{--FONT-STACK-HEADING:'Oswald',sans-serif;--FONT-STACK-BODY:'Figtree',sans-serif}}
+html,body{{margin:0;background:#FFFCF9;font-family:'Figtree',sans-serif;color:#262626}}
+.pv-bar{{background:#EF4823;color:#FFFCF9;text-align:center;font:500 13.5px/1 Figtree,sans-serif;padding:11px 16px}}
+.pv-note{{max-width:1280px;margin:0 auto;padding:14px 20px 0;font-size:13px;color:rgba(38,38,38,.6)}}
+.pv-foot{{background:#284454;color:rgba(255,255,255,.85);text-align:center;padding:28px 16px;font-size:13px}}
+.pv-foot b{{font:600 16px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FDD8A1}}
+{css}
+</style></head><body>
+<div class="pv-bar">Buy 2 flags, get 50% off your 3rd &middot; Free shipping on orders $60+</div>
+<p class="pv-note">Preview of the Shopify section with live listings from summitsomething.com. Buttons open each product page. Mt. Elbert shows two made-up sample shops so you can see the local-vendor panel filled in.</p>
+{preview_markup}
+<div class="pv-foot"><b>Summit Something</b><br>Section preview</div>
+<script>{js}</script>
+</body></html>'''
+open(os.path.join(ROOT, 'index.html'), 'w').write(preview)
+print(len(liquid), len(preview))
