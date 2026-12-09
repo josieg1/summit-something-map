@@ -526,3 +526,5 @@
    lines render about 1.5px thick, the same weight as the store's close and arrow icons */
 .summit-map .summit-map__close svg,.summit-map .sm-panel-toggle svg{width:18px;height:18px}
 .summit-map .sm-regionrow>svg,.summit-map .sm-back svg{width:18px;height:18px}
+/* the card's gear + local section sits on the theme's off-white accent, like the store's feature bands */
+.summit-map .sm-card__base{background:var(--COLOR-BG-ACCENT,#f7f7f7)}
