@@ -538,6 +538,8 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
 .summit-map .summit-map__eyebrow,.summit-map .sm-local__h,.summit-map .summit-map__region summary,.summit-map .sm-card__meta,
 .summit-map .sm-card__elev span,.summit-map .sm-gear__h p,.summit-map .sm-near__h,.summit-map .sm-browse__h{
   font-family:var(--FONT-STACK-ACCENT,var(--sm-body));font-weight:var(--FONT-WEIGHT-ACCENT-BOLD,600)}
+/* desktop: the card's × tucks it away; the edge tab only shows while it's tucked, to bring it back */
+.summit-map:not(.sm-m):not(.sm-t) .summit-map__frame:not(.is-collapsed) .sm-panel-toggle{display:none}
 
 </style></head><body>
 <div class="pv-bar">Buy 2 flags, get 50% off your 3rd &middot; Free shipping on orders $60+</div>
@@ -1473,7 +1475,7 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
       }
       function setPanel(open) {
         frame.classList.toggle('is-collapsed', !open);
-        if (panelToggle) { panelToggle.setAttribute('aria-expanded', open); panelToggle.setAttribute('aria-label', open ? 'Hide the summit list' : 'Show the summit list'); }
+        if (panelToggle) { var dk = !isSheet() && !isPanel(); panelToggle.setAttribute('aria-expanded', open); panelToggle.setAttribute('aria-label', dk ? (open ? 'Hide the summit card' : 'Show the summit card') : open ? 'Hide the summit list' : 'Show the summit list'); }
       }
       setPanel(true);
       var lastMode = null;
@@ -1661,7 +1663,7 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
           else { card.hidden = true; card.style.transform = ''; card.style.transition = ''; card.classList.remove('is-full'); setPanel(true); if (panelToggle) panelToggle.hidden = true; }
         }
       }
-      if (card) card.addEventListener('click', function (e) { if (e.target.closest('[data-sm-close]')) { if (isSheet()) closeSheet(); else deselect(); } else if (e.target.closest('[data-sm-grab]') && !isSheet()) e.preventDefault(); });
+      if (card) card.addEventListener('click', function (e) { if (e.target.closest('[data-sm-close]')) { if (isSheet()) closeSheet(); else if (isPanel()) deselect(); else setPanel(false); } else if (e.target.closest('[data-sm-grab]') && !isSheet()) e.preventDefault(); });
       root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur && e.target !== input) deselect(); });
       map.on('zoomend', function () { if (cur) { var e = cur.marker.getElement(); if (e) e.classList.add('is-open'); } });
 

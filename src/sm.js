@@ -895,7 +895,7 @@
       }
       function setPanel(open) {
         frame.classList.toggle('is-collapsed', !open);
-        if (panelToggle) { panelToggle.setAttribute('aria-expanded', open); panelToggle.setAttribute('aria-label', open ? 'Hide the summit list' : 'Show the summit list'); }
+        if (panelToggle) { var dk = !isSheet() && !isPanel(); panelToggle.setAttribute('aria-expanded', open); panelToggle.setAttribute('aria-label', dk ? (open ? 'Hide the summit card' : 'Show the summit card') : open ? 'Hide the summit list' : 'Show the summit list'); }
       }
       setPanel(true);
       var lastMode = null;
@@ -1083,7 +1083,7 @@
           else { card.hidden = true; card.style.transform = ''; card.style.transition = ''; card.classList.remove('is-full'); setPanel(true); if (panelToggle) panelToggle.hidden = true; }
         }
       }
-      if (card) card.addEventListener('click', function (e) { if (e.target.closest('[data-sm-close]')) { if (isSheet()) closeSheet(); else deselect(); } else if (e.target.closest('[data-sm-grab]') && !isSheet()) e.preventDefault(); });
+      if (card) card.addEventListener('click', function (e) { if (e.target.closest('[data-sm-close]')) { if (isSheet()) closeSheet(); else if (isPanel()) deselect(); else setPanel(false); } else if (e.target.closest('[data-sm-grab]') && !isSheet()) e.preventDefault(); });
       root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur && e.target !== input) deselect(); });
       map.on('zoomend', function () { if (cur) { var e = cur.marker.getElement(); if (e) e.classList.add('is-open'); } });
 

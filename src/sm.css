@@ -519,3 +519,5 @@
 .summit-map .summit-map__eyebrow,.summit-map .sm-local__h,.summit-map .summit-map__region summary,.summit-map .sm-card__meta,
 .summit-map .sm-card__elev span,.summit-map .sm-gear__h p,.summit-map .sm-near__h,.summit-map .sm-browse__h{
   font-family:var(--FONT-STACK-ACCENT,var(--sm-body));font-weight:var(--FONT-WEIGHT-ACCENT-BOLD,600)}
+/* desktop: the card's × tucks it away; the edge tab only shows while it's tucked, to bring it back */
+.summit-map:not(.sm-m):not(.sm-t) .summit-map__frame:not(.is-collapsed) .sm-panel-toggle{display:none}

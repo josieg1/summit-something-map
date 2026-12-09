@@ -530,6 +530,8 @@
 .summit-map .summit-map__eyebrow,.summit-map .sm-local__h,.summit-map .summit-map__region summary,.summit-map .sm-card__meta,
 .summit-map .sm-card__elev span,.summit-map .sm-gear__h p,.summit-map .sm-near__h,.summit-map .sm-browse__h{
   font-family:var(--FONT-STACK-ACCENT,var(--sm-body));font-weight:var(--FONT-WEIGHT-ACCENT-BOLD,600)}
+/* desktop: the card's × tucks it away; the edge tab only shows while it's tucked, to bring it back */
+.summit-map:not(.sm-m):not(.sm-t) .summit-map__frame:not(.is-collapsed) .sm-panel-toggle{display:none}
 {% endraw %}</style>
 <div class="summit-map" data-summit-map data-style="illustrated" data-cta="{{ section.settings.cta | escape }}" data-motion="{{ section.settings.select_motion }}" data-local="{{ section.settings.show_local }}" data-local-heading="{{ section.settings.local_heading | escape }}" data-local-empty="{{ section.settings.local_empty | escape }}" data-local-cta="{{ section.settings.local_cta | escape }}" data-local-cta-url="{{ section.settings.local_cta_url }}" data-local-prompt="{{ section.settings.local_prompt | escape }}" data-gear="{{ section.settings.show_gear }}" data-gear-heading="{{ section.settings.gear_heading | escape }}" data-search-url="{{ routes.search_url }}" data-country="{{ localization.country.iso_code }}" data-fill="{{ section.settings.fill_screen }}" data-layout="{{ section.settings.layout }}" data-request-heading="{{ section.settings.request_heading | escape }}" data-request-text="{{ section.settings.request_text | escape }}" data-request-cta="{{ section.settings.request_cta | escape }}" data-request-url="{{ section.settings.request_url }}" style="--sm-h:{{ section.settings.map_height }}px">
   <div class="summit-map__inner">
@@ -1490,7 +1492,7 @@
       }
       function setPanel(open) {
         frame.classList.toggle('is-collapsed', !open);
-        if (panelToggle) { panelToggle.setAttribute('aria-expanded', open); panelToggle.setAttribute('aria-label', open ? 'Hide the summit list' : 'Show the summit list'); }
+        if (panelToggle) { var dk = !isSheet() && !isPanel(); panelToggle.setAttribute('aria-expanded', open); panelToggle.setAttribute('aria-label', dk ? (open ? 'Hide the summit card' : 'Show the summit card') : open ? 'Hide the summit list' : 'Show the summit list'); }
       }
       setPanel(true);
       var lastMode = null;
@@ -1678,7 +1680,7 @@
           else { card.hidden = true; card.style.transform = ''; card.style.transition = ''; card.classList.remove('is-full'); setPanel(true); if (panelToggle) panelToggle.hidden = true; }
         }
       }
-      if (card) card.addEventListener('click', function (e) { if (e.target.closest('[data-sm-close]')) { if (isSheet()) closeSheet(); else deselect(); } else if (e.target.closest('[data-sm-grab]') && !isSheet()) e.preventDefault(); });
+      if (card) card.addEventListener('click', function (e) { if (e.target.closest('[data-sm-close]')) { if (isSheet()) closeSheet(); else if (isPanel()) deselect(); else setPanel(false); } else if (e.target.closest('[data-sm-grab]') && !isSheet()) e.preventDefault(); });
       root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur && e.target !== input) deselect(); });
       map.on('zoomend', function () { if (cur) { var e = cur.marker.getElement(); if (e) e.classList.add('is-open'); } });
 
