@@ -158,10 +158,9 @@
 .sm-card__prod{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 0 0;font:calc(var(--sm-bwb) + 100) 14.5px/1.3 var(--sm-body);color:var(--sm-ink)}
 .sm-card__price{white-space:nowrap;font:var(--sm-bwb) 13px/1 var(--sm-body);color:#5F6B6F}
 .sm-card__price strong{color:var(--sm-ink);font-weight:calc(var(--sm-bwb) + 200);font-size:15px}
-.sm-card__btn{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:3px;background:#EF4823;color:#fff!important;font:var(--sm-hw) 15px/1 var(--sm-head);letter-spacing:var(--sm-bls);text-transform:var(--sm-btt);text-decoration:none!important;transition:background .15s}
-.sm-card__btn:hover{background:var(--sm-slate)}
-.sm-card__btn svg{width:16px;height:16px;transition:transform .15s}
-.sm-card__btn:hover svg{transform:translateX(3px)}
+.sm-card__btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:20px 40px;box-sizing:border-box;border-radius:0;background:#EF4823;color:#fff!important;font:var(--FONT-WEIGHT-ACCENT-BOLD,600) 12.5px/1 var(--FONT-STACK-ACCENT,var(--sm-body));letter-spacing:var(--sm-bls);text-transform:var(--sm-btt);text-decoration:none!important;transition:background-color .4s}
+/* same as the store's primary button: darkens on hover */
+.sm-card__btn:hover,.sm-card__btn:focus-visible{background:var(--COLOR-PRIMARY-HOVER,#c72600)}
 .sm-card__list{margin:0;padding:0;list-style:none;border-top:1px solid rgba(40,68,84,.12)}
 .sm-card__list li{border-bottom:1px solid rgba(40,68,84,.12)}
 .sm-card__row{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:9px 0;color:var(--sm-ink)!important;text-decoration:none!important}

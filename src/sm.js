@@ -297,7 +297,7 @@
     if (g.products.length === 1) {
       if (p0.image) h += '<a class="sm-card__media" href="' + esc(p0.url) + '" tabindex="-1"><img src="' + esc(p0.image) + '" alt="' + esc(p0.title) + '" loading="lazy" width="260" height="186"></a>';
       h += '<p class="sm-card__prod"><b>' + esc(shortTitle(p0.title)) + (p0.available === false ? '<span class="sm-card__sold">Sold out</span>' : '') + '</b><span class="sm-card__price">' + (p0.varies ? 'From ' : '') + '<strong>' + esc(p0.price) + '</strong></span></p>';
-      h += '<a class="sm-card__btn" href="' + esc(p0.url) + '">' + esc(cta) + ARROW + '</a>';
+      h += '<a class="sm-card__btn" href="' + esc(p0.url) + '">' + esc(cta) + '</a>';
     } else {
       h += '<ul class="sm-card__list">';
       g.products.forEach(function (p) {
