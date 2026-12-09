@@ -27,7 +27,7 @@ def markup(v):
       <div>
         <p class="summit-map__eyebrow">{v['eyebrow']}</p>
         <h2 class="summit-map__title">{v['heading']}</h2>
-        <p class="summit-map__sub">{v['sub']}</p>
+        {v['sub_open']}<p class="summit-map__sub">{v['sub']}</p>{v['sub_close']}
       </div>
     </div>
     <ul class="summit-map__chips" aria-label="Filter summits">{chips}</ul>
@@ -59,7 +59,7 @@ def markup(v):
 LIQ_PRODUCTS = '''[
 {%- paginate sm_collection.products by 250 -%}
 {%- for p in sm_collection.products -%}
-{"handle":{{ p.handle | json }},"title":{{ p.title | json }},"url":{{ p.url | json }},"price":{{ p.price | money | strip_html | json }},"varies":{{ p.price_varies | json }},"available":{{ p.available | json }},"image":{% if p.featured_image %}{{ p.featured_image | image_url: width: 600 | json }}{% else %}null{% endif %},"highpoint":{% if p.tags contains 'Highpoint' %}true{% else %}false{% endif %},"lat":{{ p.metafields.custom.summit_lat.value | json }},"lng":{{ p.metafields.custom.summit_lng.value | json }},"elev":{{ p.metafields.custom.summit_elevation_ft.value | json }},"summit":{{ p.metafields.custom.summit_name.value | json }},"loc":{{ p.metafields.custom.summit_location.value | json }}}{% unless forloop.last %},{% endunless %}
+{"handle":{{ p.handle | json }},"title":{{ p.title | json }},"url":{{ p.url | json }},"price":{{ p.price | money | strip_html | json }},"varies":{{ p.price_varies | json }},"available":{{ p.available | json }},"sizes":{% assign sm_o = p.options_with_values.first %}{% if p.has_only_default_variant or sm_o.values.size < 2 %}null{% else %}[{% for sm_val in sm_o.values %}{% assign sm_vid = nil %}{% for v in p.variants %}{% if v.option1 == sm_val and v.available and sm_vid == nil %}{% assign sm_vid = v.id %}{% endif %}{% endfor %}{% if sm_vid == nil %}{% for v in p.variants %}{% if v.option1 == sm_val and sm_vid == nil %}{% assign sm_vid = v.id %}{% endif %}{% endfor %}{% endif %}[{{ sm_val | json }},{{ sm_vid | json }}]{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %},"image":{% if p.featured_image %}{{ p.featured_image | image_url: width: 600 | json }}{% else %}null{% endif %},"highpoint":{% if p.tags contains 'Highpoint' %}true{% else %}false{% endif %},"lat":{{ p.metafields.custom.summit_lat.value | json }},"lng":{{ p.metafields.custom.summit_lng.value | json }},"elev":{{ p.metafields.custom.summit_elevation_ft.value | json }},"summit":{{ p.metafields.custom.summit_name.value | json }},"loc":{{ p.metafields.custom.summit_location.value | json }}}{% unless forloop.last %},{% endunless %}
 {%- endfor -%}
 {%- endpaginate -%}
 ]'''
@@ -98,6 +98,7 @@ liquid_markup = markup({
     'eyebrow': '{{ section.settings.eyebrow | escape }}',
     'heading': '{{ section.settings.heading | escape }}',
     'sub': '''{{ section.settings.subheading | escape | replace: '[count]', '<span data-sm-count></span>' }}''',
+    'sub_open': '{% if section.settings.subheading != blank %}', 'sub_close': '{% endif %}',
     'pin': '{% raw %}' + pin + '{% endraw %}',
     'summits': '{% raw %}' + summits + '{% endraw %}',
     'products': LIQ_PRODUCTS,
@@ -130,7 +131,7 @@ schema = {
         {"type": "header", "content": "Text"},
         {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Summit Flags"},
         {"type": "text", "id": "heading", "label": "Heading", "default": "Find your summit"},
-        {"type": "text", "id": "subheading", "label": "Subheading", "info": "[count] becomes the number of summits on the map.", "default": "[count] summits and counting. Tap a climber to preview the flag, then go plant yours."},
+        {"type": "text", "id": "subheading", "label": "Subheading", "info": "[count] becomes the number of summits on the map.", "default": "Tap a climber to preview the flag, then go plant yours."},
         {"type": "text", "id": "cta", "label": "Button label", "default": "Shop this flag"},
         {"type": "header", "content": "Map"},
         {"type": "collection", "id": "collection", "label": "Collection", "info": "Leave blank to use the Summit Flags collection."},
@@ -199,12 +200,13 @@ open(os.path.join(ROOT, 'summit-map.liquid'), 'w').write(liquid)
 # ---------- static preview ----------
 CDN = 'https://cdn.shopify.com/s/files/1/0862/9279/1618/files/'
 prods = []
+SIZES = json.load(open(src('sizes.json')))
 for line in open(src('products.txt')).read().strip().split('\n'):
     h, t, pr, img, hp = line.split('|')
     t = html.unescape(t)
     prods.append({"handle": h, "title": t, "url": "https://summitsomething.com/products/" + h, "price": "$" + pr,
                   "varies": h != 'america-250th-birthday-flag', "available": True,
-                  "image": CDN + img + "&width=600", "highpoint": hp == '1'})
+                  "image": CDN + img + "&width=600", "highpoint": hp == '1', "sizes": (SIZES.get(h) or [None, None])[1]})
 gear = []
 for line in open(src('gear.txt')).read().strip().split('\n'):
     h, rest = line.split('|', 1)
@@ -221,7 +223,7 @@ SAMPLE_VENDORS = [
 preview_markup = markup({
     'style': 'illustrated', 'cta': 'Shop this flag', 'height': '620', 'fill': 'true', 'layout': 'page',
     'eyebrow': 'Summit Flags', 'heading': 'Find your summit',
-    'sub': '<span data-sm-count></span> summits and counting. Tap a climber to preview the flag, then go plant yours.',
+    'sub': 'Tap a climber to preview the flag, then go plant yours.', 'sub_open': '', 'sub_close': '',
     'pin': pin, 'summits': summits,
     'vendors': json.dumps(SAMPLE_VENDORS),
     'motion': 'center',

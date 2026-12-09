@@ -113,6 +113,15 @@
     return { groups: order, total: products.length };
   }
 
+  // the store's quick-shop button: on hover the label slides away and the sizes appear; each size
+  // opens the product with that size picked
+  function shopButton(p, cta) {
+    var sz = p.sizes && p.sizes.length > 1 ? p.sizes : null;
+    if (!sz) return '<a class="sm-card__btn" href="' + esc(p.url) + '">' + esc(cta) + '</a>';
+    var sep = p.url.indexOf('?') < 0 ? '?' : '&';
+    return '<div class="sm-card__btn has-sizes"><a class="sm-card__btnmain" href="' + esc(p.url) + '"><span>' + esc(cta) + '</span></a>' +
+      '<span class="sm-card__sizes">' + sz.map(function (o) { return '<a href="' + esc(p.url + (o[1] ? sep + 'variant=' + o[1] : '')) + '">' + esc(o[0]) + '</a>'; }).join('') + '</span></div>';
+  }
   function priceLabel(p) { return (p.varies ? 'From ' : '') + p.price; }
 
   var SHOP = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8.5V17h14V8.5M2 4h16l-1 4.5a2.5 2.5 0 0 1-4.7.6 2.5 2.5 0 0 1-4.6 0 2.5 2.5 0 0 1-4.7-.6L2 4Z"/><path d="M8 17v-4.5h4V17"/></svg>';
@@ -296,8 +305,8 @@
     h += '<div class="sm-card__main">';
     if (g.products.length === 1) {
       if (p0.image) h += '<a class="sm-card__media" href="' + esc(p0.url) + '" tabindex="-1"><img src="' + esc(p0.image) + '" alt="' + esc(p0.title) + '" loading="lazy" width="260" height="186"></a>';
-      h += '<p class="sm-card__prod"><b>' + esc(shortTitle(p0.title)) + (p0.available === false ? '<span class="sm-card__sold">Sold out</span>' : '') + '</b><span class="sm-card__price">' + (p0.varies ? 'From ' : '') + '<strong>' + esc(p0.price) + '</strong></span></p>';
-      h += '<a class="sm-card__btn" href="' + esc(p0.url) + '">' + esc(cta) + '</a>';
+      h += '<p class="sm-card__prod"><b>' + esc(shortTitle(p0.title)) + (p0.available === false ? '<span class="sm-card__sold">Sold out</span>' : '') + '</b><span class="sm-card__price">' + (p0.varies ? 'From ' : '') + esc(p0.price) + '</span></p>';
+      h += shopButton(p0, cta);
     } else {
       h += '<ul class="sm-card__list">';
       g.products.forEach(function (p) {
@@ -607,6 +616,9 @@
       fadeDuration: 200
     });
     m.touchZoomRotate.disableRotation();
+    // the map credits start folded into the (i) button
+    function foldAttrib() { var a = el.querySelector('.maplibregl-ctrl-attrib'); if (a) { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); } }
+    m.once('load', foldAttrib); m.once('idle', foldAttrib);
     m.keyboard.disableRotation && m.keyboard.disableRotation();
     m.on('styleimagemissing', function (e) { if (e.id === 'sm-pine' && !m.hasImage('sm-pine')) { var im = pineImage(); m.addImage('sm-pine', { width: im.width, height: im.height, data: im.data }, { pixelRatio: im.pixelRatio }); } });
     return wrapMap(m, el);

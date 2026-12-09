@@ -538,3 +538,43 @@
 .summit-map .sm-near__off svg{width:16px;height:16px}
 .summit-map .sm-near__wrap .sm-near__off{position:absolute;top:50%;right:22px;transform:translateY(-50%);margin-top:4px}
 .summit-map .sm-near__h{display:flex;align-items:center;justify-content:space-between;padding-right:10px}
+
+/* ---- Shop this flag: the store's quick-shop hover. No color change; the label slides down and
+   out and the sizes slide in. Each size opens the product with that size picked. ---- */
+.summit-map .sm-card__btn{font-size:13px}
+.summit-map .sm-card__btn.has-sizes{position:relative;display:block;padding:0;overflow:hidden}
+.summit-map .sm-card__btn.has-sizes:hover,.summit-map .sm-card__btn.has-sizes:focus-within{background:#EF4823}
+.summit-map .sm-card__btnmain,.summit-map .sm-card__sizes a{color:#fff!important;text-decoration:none!important}
+.summit-map .sm-card__btnmain{display:flex;align-items:center;justify-content:center;height:44px;padding:0 40px}
+.summit-map .sm-card__btnmain span,.summit-map .sm-card__sizes{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s cubic-bezier(.2,.8,.2,1)}
+.summit-map .sm-card__sizes{position:absolute;inset:0;display:flex;align-items:stretch;justify-content:center;opacity:0;transform:translateY(-100%);pointer-events:none}
+.summit-map .sm-card__sizes a{display:flex;align-items:center;justify-content:center;flex:1;transition:opacity .2s}
+.summit-map .sm-card__sizes:hover a{opacity:.5}
+.summit-map .sm-card__sizes a:hover,.summit-map .sm-card__sizes a:focus-visible{opacity:1}
+@media (hover:hover){
+  .summit-map .sm-card__btn.has-sizes:hover .sm-card__btnmain span,.summit-map .sm-card__btn.has-sizes:focus-within .sm-card__btnmain span{transform:translateY(100%);opacity:0}
+  .summit-map .sm-card__btn.has-sizes:hover .sm-card__sizes,.summit-map .sm-card__btn.has-sizes:focus-within .sm-card__sizes{transform:none;opacity:1;pointer-events:auto}
+}
+@media (prefers-reduced-motion:reduce){.summit-map .sm-card__btnmain span,.summit-map .sm-card__sizes{transition:opacity .15s}}
+
+/* ---- small text set the way the store sets it (all in the body font):
+   product names 500 · prices 400 · secondary lines 400 in the theme's light text color ·
+   small controls 500 caps ---- */
+.summit-map{--sm-muted:var(--COLOR-TEXT-LIGHT,#616665)}
+.summit-map .sm-card__prod,.summit-map .sm-card__prod b{font-weight:var(--sm-bwb)}
+.summit-map .sm-card__prod{font-size:14.5px;line-height:1.5}
+.summit-map .sm-card__price,.summit-map .sm-card__price strong,.summit-map .sm-gear__item em,.summit-map .sm-card__row em{font-weight:var(--sm-bw);font-size:13px}
+.summit-map .sm-card__price strong{font-size:13px}
+.summit-map .sm-gear__item b{font-weight:var(--sm-bwb);font-size:14px}
+.summit-map .sm-card__where{font-weight:var(--sm-bw);font-size:14px;color:var(--sm-muted)}
+.summit-map .sm-item__tag,.summit-map .sm-regionrow__t em,.summit-map .sm-drill p,.summit-map .sm-near__ask em,.summit-map .sm-near__item em,
+.summit-map .sm-stock__d,.summit-map .sm-local__list small,.summit-map .sm-sort__note,.summit-map .sm-area{font-weight:var(--sm-bw);font-size:13px;color:var(--sm-muted)}
+.summit-map .sm-area b{font-weight:var(--sm-bwb);color:var(--sm-ink)}
+.summit-map .sm-stock__t,.summit-map .sm-near__ask b,.summit-map .sm-local__list b{font-weight:var(--sm-bwb);font-size:14.5px}
+.summit-map .sm-item__dist{font-weight:var(--sm-bw);font-size:13px}
+.summit-map .sm-card__row span{font-weight:var(--sm-bwb);font-size:14px}
+.summit-map .summit-map__chip{font-weight:var(--sm-bwb);font-size:13px}
+.summit-map .sm-gear__h a,.summit-map .sm-local__acts a,.summit-map .sm-area button,.summit-map .sm-sort button{font-weight:var(--sm-bwb);font-size:13px}
+.summit-map .sm-back{font:var(--sm-bwb) 13px/1 var(--FONT-STACK-ACCENT,var(--sm-body));letter-spacing:var(--sm-kls);text-transform:var(--sm-ktt)}
+.summit-map .sm-stock__d a{font-weight:var(--sm-bwb)}
+.summit-map .sm-card__price{color:var(--sm-ink)}
