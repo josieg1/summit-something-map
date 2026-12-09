@@ -889,7 +889,7 @@
       if (card) {
         panelToggle = document.createElement('button');
         panelToggle.type = 'button'; panelToggle.className = 'sm-panel-toggle'; panelToggle.hidden = true;
-        panelToggle.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>';
+        panelToggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
         frame.appendChild(panelToggle);
         panelToggle.addEventListener('click', function () { setPanel(frame.classList.contains('is-collapsed')); });
       }
@@ -1053,7 +1053,7 @@
         frame.classList.add('has-sel'); // gray out the other climbers
         if (card) {
           var wasOpen = !card.hidden && sheet.view === 'detail';
-          detail.innerHTML = '<button type="button" class="summit-map__close" data-sm-close aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>' + popupHTML(g, cta, local, cardOpt);
+          detail.innerHTML = '<button type="button" class="summit-map__close" data-sm-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' + popupHTML(g, cta, local, cardOpt);
           card.hidden = false;
           card.scrollTop = 0;
           frame.classList.toggle('sm-sheet', isSheet());
@@ -1202,7 +1202,7 @@
           html = regionList(vis, q);
         } else if (openRegion) {
           var gs = vis.filter(function (g) { return g.region === openRegion; }).sort(byElev);
-          html = '<div class="sm-drill"><button type="button" class="sm-back" data-sm-back>' + '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>All regions</button>' +
+          html = '<div class="sm-drill"><button type="button" class="sm-back" data-sm-back>' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All regions</button>' +
             '<h3>' + esc(openRegion) + '</h3><p>' + countLabel(gs.filter(function (g) { return !g.noPin; }).length, gs.filter(function (g) { return g.noPin; }).length) + '</p></div>' +
             '<ul class="sm-flat">' + gs.map(function (g) { return itemHTML(g, distLabel(g)); }).join('') + '</ul>';
         } else {
@@ -1224,7 +1224,7 @@
             var sub = countLabel(pk.length, fl) + (co14 ? ' · ' + co14 + ' are 14ers' : hp ? ' · ' + hp + ' highpoint' + (hp === 1 ? '' : 's') : '');
             var thumbs = gs.slice(0, 3).map(function (g) { var im = g.products[0].image; return im ? '<img src="' + esc(String(im).replace(/width=\d+/, 'width=120')) + '" alt="" loading="lazy" width="34" height="24">' : ''; }).join('');
             return '<li><button type="button" class="sm-regionrow" data-sm-region="' + esc(r) + '"><span class="sm-regionrow__t"><b>' + esc(r) + '</b><em>' + sub + '</em></span><span class="sm-regionrow__img">' + thumbs + '</span>' +
-              '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></li>';
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></li>';
           }).join('') + '</ul>';
         }
         var none = area && !q ? '<p class="summit-map__none">No summits in ' + esc(area.label) + ' yet.</p>' : requestHTML(input ? input.value.trim() : '');
