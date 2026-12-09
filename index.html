@@ -664,6 +664,8 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
 .summit-map .sm-gear__all:hover .sm-gear__img{border-color:var(--sm-slate)}
 .summit-map .sm-gear__all em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .summit-map .sm-gear__h a{display:none}
+/* one or two gear items sit centered instead of starting a scrolling row */
+.summit-map .sm-gear__row.is-few,.summit-map.sm-m .sm-gear__row.is-few,.summit-map .sm-m .sm-gear__row.is-few{justify-content:center;margin-right:0;padding-right:0;overflow:visible}
 
 </style></head><body>
 <div class="pv-bar">Buy 2 flags, get 50% off your 3rd &middot; Free shipping on orders $60+</div>
@@ -1028,7 +1030,8 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
         var head = String(opt.gearHeading || 'More [summit] gear').replace(/\[summit\]/gi, nm);
         h += '<section class="sm-gear" aria-label="' + esc(head) + '"><div class="sm-gear__h"><p>' + esc(head) + '</p>';
         var allUrl = opt.searchUrl ? opt.searchUrl + (opt.searchUrl.indexOf('?') < 0 ? '?' : '&') + 'type=product&q=' + encodeURIComponent(nm) : '';
-        h += '</div><div class="sm-gear__row">';
+        var nTiles = items.length + (allUrl && g.gearCount > 3 ? 1 : 0);
+        h += '</div><div class="sm-gear__row' + (nTiles <= 2 ? ' is-few' : '') + '">';
         items.forEach(function (k) {
           var x = g.gear[k[0]];
           h += '<a class="sm-gear__item" href="' + esc(x.url) + '"><span class="sm-gear__img">' + (x.image ? '<img src="' + esc(x.image) + '" alt="' + esc(shortTitle(x.title)) + '" loading="lazy" width="112" height="104">' : '') + '</span>' +

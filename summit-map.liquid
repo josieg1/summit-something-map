@@ -656,6 +656,8 @@
 .summit-map .sm-gear__all:hover .sm-gear__img{border-color:var(--sm-slate)}
 .summit-map .sm-gear__all em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .summit-map .sm-gear__h a{display:none}
+/* one or two gear items sit centered instead of starting a scrolling row */
+.summit-map .sm-gear__row.is-few,.summit-map.sm-m .sm-gear__row.is-few,.summit-map .sm-m .sm-gear__row.is-few{justify-content:center;margin-right:0;padding-right:0;overflow:visible}
 {% endraw %}</style>
 <div class="summit-map" data-summit-map data-style="illustrated" data-cta="{{ section.settings.cta | escape }}" data-motion="{{ section.settings.select_motion }}" data-local="{{ section.settings.show_local }}" data-local-heading="{{ section.settings.local_heading | escape }}" data-local-empty="{{ section.settings.local_empty | escape }}" data-local-cta="{{ section.settings.local_cta | escape }}" data-local-cta-url="{{ section.settings.local_cta_url }}" data-local-prompt="{{ section.settings.local_prompt | escape }}" data-gear="{{ section.settings.show_gear }}" data-gear-heading="{{ section.settings.gear_heading | escape }}" data-search-url="{{ routes.search_url }}" data-country="{{ localization.country.iso_code }}" data-fill="{{ section.settings.fill_screen }}" data-layout="{{ section.settings.layout }}" data-request-heading="{{ section.settings.request_heading | escape }}" data-request-text="{{ section.settings.request_text | escape }}" data-request-cta="{{ section.settings.request_cta | escape }}" data-request-url="{{ section.settings.request_url }}" style="--sm-h:{{ section.settings.map_height }}px">
   <div class="summit-map__inner">
@@ -1045,7 +1047,8 @@
         var head = String(opt.gearHeading || 'More [summit] gear').replace(/\[summit\]/gi, nm);
         h += '<section class="sm-gear" aria-label="' + esc(head) + '"><div class="sm-gear__h"><p>' + esc(head) + '</p>';
         var allUrl = opt.searchUrl ? opt.searchUrl + (opt.searchUrl.indexOf('?') < 0 ? '?' : '&') + 'type=product&q=' + encodeURIComponent(nm) : '';
-        h += '</div><div class="sm-gear__row">';
+        var nTiles = items.length + (allUrl && g.gearCount > 3 ? 1 : 0);
+        h += '</div><div class="sm-gear__row' + (nTiles <= 2 ? ' is-few' : '') + '">';
         items.forEach(function (k) {
           var x = g.gear[k[0]];
           h += '<a class="sm-gear__item" href="' + esc(x.url) + '"><span class="sm-gear__img">' + (x.image ? '<img src="' + esc(x.image) + '" alt="' + esc(shortTitle(x.title)) + '" loading="lazy" width="112" height="104">' : '') + '</span>' +

@@ -645,3 +645,5 @@
 .summit-map .sm-gear__all:hover .sm-gear__img{border-color:var(--sm-slate)}
 .summit-map .sm-gear__all em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .summit-map .sm-gear__h a{display:none}
+/* one or two gear items sit centered instead of starting a scrolling row */
+.summit-map .sm-gear__row.is-few,.summit-map.sm-m .sm-gear__row.is-few,.summit-map .sm-m .sm-gear__row.is-few{justify-content:center;margin-right:0;padding-right:0;overflow:visible}
