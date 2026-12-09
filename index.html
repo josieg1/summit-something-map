@@ -628,6 +628,22 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
 .summit-map .sm-card__base .sm-local__h{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:7px}
 .summit-map .sm-card__base .sm-local__h::after{flex:0 0 100%;width:auto;margin:4px 0 0;background:linear-gradient(to right,transparent calc(50% - 15px),var(--COLOR-A20,rgba(29,37,35,.2)) 0,var(--COLOR-A20,rgba(29,37,35,.2)) calc(50% + 15px),transparent 0)}
 
+/* ---- the rest of the layout centered to match: list header, filters, section labels, region
+   header and the card's shop rows. Summit and region rows stay left-aligned for scanning. ---- */
+.summit-map .sm-head--in{text-align:center}
+.summit-map .sm-head--in .summit-map__sub{margin-left:auto;margin-right:auto}
+.summit-map.sm-m .sm-head--in,.summit-map .sm-m .sm-head--in{justify-content:center}
+.summit-map .summit-map__chips{justify-content:safe center}
+.summit-map .sm-browse__h,.summit-map .sm-near__h{text-align:center;justify-content:center}
+.summit-map .sm-browse__h::after,.summit-map .sm-near__h::after{content:"";display:block;width:30px;height:3px;margin:10px auto 0;background:var(--COLOR-A20,rgba(29,37,35,.2))}
+.summit-map .sm-near__h{position:relative;flex-direction:column;padding-right:0}
+.summit-map .sm-near__h .sm-near__off{position:absolute;right:10px;top:-6px}
+.summit-map .sm-drill{text-align:center}
+.summit-map .sm-back{margin:0 auto}
+.summit-map .sm-local__list li{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:12px 0}
+.summit-map .sm-local__acts{justify-content:center}
+.summit-map.sm-m .sm-card__prod,.summit-map .sm-m .sm-card__prod{align-items:center;text-align:center}
+
 </style></head><body>
 <div class="pv-bar">Buy 2 flags, get 50% off your 3rd &middot; Free shipping on orders $60+</div>
 <header class="pv-head"><a class="pv-logo" href="https://summitsomething.com/">Summit Something</a><nav><a href="https://summitsomething.com/collections/summit-flags">Summit Flags</a><a href="https://summitsomething.com/collections/all">Shop All</a><a href="#" aria-current="page">Find Your Summit</a><a href="https://summitsomething.com/pages/contact">Contact</a></nav></header>
