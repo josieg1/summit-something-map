@@ -501,6 +501,22 @@
 .summit-map .sm-flat .sm-item.is-active{box-shadow:inset 3px 0 0 var(--sm-orange)}
 .summit-map .sm-sort button[aria-pressed=true]{box-shadow:none;outline:var(--sm-edge)}
 .summit-map .maplibregl-ctrl.maplibregl-ctrl-group:not(:empty){box-shadow:none;border-radius:var(--sm-r-btn)}
+
+/* ---- cleaner, like the store: the theme's white, one light hairline color, and no outlines
+   around containers (dividers only between rows) ---- */
+.summit-map{--sm-cream:var(--COLOR-BG,#fff);--sm-line:var(--COLOR-A10,rgba(29,37,35,.1));--sm-edge:0 none;background:var(--COLOR-BG,#fff)}
+.summit-map .summit-map__frame:not(.sm-sheet) .summit-map__card,.summit-map .sm-panel-toggle,.summit-map .maplibregl-ctrl-group,
+.summit-map .summit-map__layers,.summit-map .sm-sort button[aria-pressed=true]{outline:0}
+.summit-map .sm-sheet .summit-map__card{border-top:0}
+.summit-map[data-layout=page] .summit-map__side,.summit-map .summit-map__side{border:0}
+.summit-map .sm-browse__top{border-bottom:0}
+.summit-map .sm-card__head,.summit-map .sm-stock,.summit-map .sm-card__base .sm-local{border-top:0;border-bottom:0}
+.summit-map .summit-map__chip{border:0;background:var(--COLOR-BG-ACCENT,#f7f7f7)}
+.summit-map .summit-map__chip[aria-pressed=true],.summit-map .summit-map__chip.is-on{background:var(--sm-slate)}
+.summit-map .summit-map__search input{border:1px solid var(--COLOR-A20,rgba(29,37,35,.2))}
+.summit-map .sm-item,.summit-map .sm-item:hover{box-shadow:none}
+.summit-map .sm-item.is-active{box-shadow:inset 3px 0 0 var(--sm-orange)}
+.summit-map .sm-area button{border-width:1px}
 {% endraw %}</style>
 <div class="summit-map" data-summit-map data-style="illustrated" data-cta="{{ section.settings.cta | escape }}" data-motion="{{ section.settings.select_motion }}" data-local="{{ section.settings.show_local }}" data-local-heading="{{ section.settings.local_heading | escape }}" data-local-empty="{{ section.settings.local_empty | escape }}" data-local-cta="{{ section.settings.local_cta | escape }}" data-local-cta-url="{{ section.settings.local_cta_url }}" data-local-prompt="{{ section.settings.local_prompt | escape }}" data-gear="{{ section.settings.show_gear }}" data-gear-heading="{{ section.settings.gear_heading | escape }}" data-search-url="{{ routes.search_url }}" data-country="{{ localization.country.iso_code }}" data-fill="{{ section.settings.fill_screen }}" data-layout="{{ section.settings.layout }}" data-request-heading="{{ section.settings.request_heading | escape }}" data-request-text="{{ section.settings.request_text | escape }}" data-request-cta="{{ section.settings.request_cta | escape }}" data-request-url="{{ section.settings.request_url }}" style="--sm-h:{{ section.settings.map_height }}px">
   <div class="summit-map__inner">

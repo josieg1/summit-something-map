@@ -243,10 +243,10 @@ preview = f'''<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{{--FONT-STACK-HEADING:'Oswald',sans-serif;--FONT-STACK-BODY:'Figtree',sans-serif}}
-:root{{/* the live Pipeline theme's font settings, so the preview matches the store */--FONT-STACK-HEADING:Oswald,sans-serif;--FONT-STACK-BODY:Figtree,sans-serif;--FONT-STACK-ACCENT:Figtree,sans-serif;--FONT-WEIGHT-ACCENT-BOLD:600;--COLOR-PRIMARY-HOVER:#c72600;--FONT-WEIGHT-HEADING:600;--FONT-WEIGHT-HEADING-BOLD:700;--FONT-WEIGHT-BODY:400;--FONT-WEIGHT-BODY-BOLD:500;--FONT-HEADING-LETTER-SPACING:normal;--FONT-HEADING-TRANSFORM:none;--FONT-KICKER-LETTER-SPACING:0.09em;--FONT-KICKER-TRANSFORM:uppercase;--FONT-BUTTON-LETTER-SPACING:0.09em;--FONT-BUTTON-TRANSFORM:uppercase;--FONT-BODY-LETTER-SPACING:normal}}
-html,body{{margin:0;background:#FFFCF9;font-family:'Figtree',sans-serif;color:#262626}}
+:root{{/* the live Pipeline theme's font settings, so the preview matches the store */--FONT-STACK-HEADING:Oswald,sans-serif;--FONT-STACK-BODY:Figtree,sans-serif;--FONT-STACK-ACCENT:Figtree,sans-serif;--FONT-WEIGHT-ACCENT-BOLD:600;--COLOR-PRIMARY-HOVER:#c72600;--COLOR-BG:#ffffff;--COLOR-BG-ACCENT:#f7f7f7;--COLOR-A10:rgba(29,37,35,0.1);--COLOR-A20:rgba(29,37,35,0.2);--FONT-WEIGHT-HEADING:600;--FONT-WEIGHT-HEADING-BOLD:700;--FONT-WEIGHT-BODY:400;--FONT-WEIGHT-BODY-BOLD:500;--FONT-HEADING-LETTER-SPACING:normal;--FONT-HEADING-TRANSFORM:none;--FONT-KICKER-LETTER-SPACING:0.09em;--FONT-KICKER-TRANSFORM:uppercase;--FONT-BUTTON-LETTER-SPACING:0.09em;--FONT-BUTTON-TRANSFORM:uppercase;--FONT-BODY-LETTER-SPACING:normal}}
+html,body{{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#262626}}
 .pv-bar{{background:#EF4823;color:#FFFCF9;text-align:center;font:500 13.5px/1 Figtree,sans-serif;padding:11px 16px}}
-.pv-head{{position:sticky;top:0;z-index:2000;display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;padding:0 24px;background:#FFFCF9;border-bottom:1px solid rgba(40,68,84,.14)}}
+.pv-head{{position:sticky;top:0;z-index:2000;display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;padding:0 24px;background:#fff;border-bottom:1px solid #f8f0e7}}
 .pv-logo{{font:600 20px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#284454;text-decoration:none;white-space:nowrap}}
 .pv-head nav{{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}}
 .pv-head nav a{{font:600 14px Figtree,sans-serif;color:#262626;text-decoration:none;white-space:nowrap}}
