@@ -2,6 +2,8 @@
 
 An interactive map of every summit flag on summitsomething.com, built as a Shopify theme section.
 
+Live preview: https://effortless-mermaid-7c3093.netlify.app
+
 ## Files
 
 - `summit-map.liquid`: the Shopify section. Install it in a theme as `sections/summit-map.liquid`, then add the **Summit map** section to a page in the theme editor.
