@@ -530,3 +530,11 @@
 .summit-map .sm-card__base{background:var(--COLOR-BG-ACCENT,#f7f7f7)}
 /* close button on the theme's off-white accent */
 .summit-map .summit-map__close{background:var(--COLOR-BG-ACCENT,#f7f7f7)}
+/* "See summits near you" can be dismissed (remembered in this browser) */
+.summit-map .sm-near__wrap{position:relative}
+.summit-map .sm-near__wrap .sm-near__ask{padding-right:44px}
+.summit-map .sm-near__off{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--sm-slate);cursor:pointer;opacity:.7}
+.summit-map .sm-near__off:hover{opacity:1;background:rgba(40,68,84,.08)}
+.summit-map .sm-near__off svg{width:16px;height:16px}
+.summit-map .sm-near__wrap .sm-near__off{position:absolute;top:50%;right:22px;transform:translateY(-50%);margin-top:4px}
+.summit-map .sm-near__h{display:flex;align-items:center;justify-content:space-between;padding-right:10px}

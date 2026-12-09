@@ -1133,6 +1133,7 @@
         return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
       }
       function distLabel(g) { return userLoc && !g.noPin ? fmt(miles(userLoc, [g.lat, g.lng])) + ' mi' : ''; }
+      var nearOff = false; try { nearOff = localStorage.getItem('sm-near-off') === '1'; } catch (err) {}
       function askLocation(done) {
         if (!navigator.geolocation) { locMsg = 'Location isn’t available in this browser.'; drawList(); return; }
         navigator.geolocation.getCurrentPosition(function (pos) {
@@ -1207,14 +1208,17 @@
             '<ul class="sm-flat">' + gs.map(function (g) { return itemHTML(g, distLabel(g)); }).join('') + '</ul>';
         } else {
           // overview: near you + a row per region
-          if (userLoc) {
+          if (nearOff) {
+            // dismissed: the Locate button on the map still finds summits near you
+          } else if (userLoc) {
             var near = vis.filter(function (g) { return !g.noPin; }).sort(function (a, b) { return miles(userLoc, [a.lat, a.lng]) - miles(userLoc, [b.lat, b.lng]); }).slice(0, 6);
-            html += '<section class="sm-near"><p class="sm-near__h">Near you</p><div class="sm-near__row">' + near.map(function (g) {
+            html += '<section class="sm-near"><p class="sm-near__h">Near you<button type="button" class="sm-near__off" data-sm-near-off aria-label="Hide summits near you"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></p><div class="sm-near__row">' + near.map(function (g) {
               var p0 = g.products[0], img = p0.image ? String(p0.image).replace(/width=\d+/, 'width=240') : '';
               return '<button type="button" class="sm-near__item" data-key="' + esc(g.key) + '">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" width="104" height="74">' : '<span></span>') + '<b>' + esc(g.name) + '</b><em>' + distLabel(g) + ' away</em></button>';
             }).join('') + '</div></section>';
           } else {
-            html += '<button type="button" class="sm-near__ask" data-sm-near>' + LOC_ICON + '<span><b>See summits near you</b><em>' + esc(locMsg || 'Uses your location once. Nothing is saved.') + '</em></span></button>';
+            html += '<div class="sm-near__wrap"><button type="button" class="sm-near__ask" data-sm-near>' + LOC_ICON + '<span><b>See summits near you</b><em>' + esc(locMsg || 'Uses your location once. Nothing is saved.') + '</em></span></button>' +
+              '<button type="button" class="sm-near__off" data-sm-near-off aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>';
           }
           html += '<p class="sm-browse__h">Browse by region</p><ul class="sm-regionrows">' + ORDER.map(function (r) {
             var gs = vis.filter(function (g) { return g.region === r; }).sort(byElev);
@@ -1252,6 +1256,7 @@
           var rg = e.target.closest('[data-sm-region]');
           if (rg) { openRegion = rg.getAttribute('data-sm-region'); drawList(); slideList('in'); scrollListTop(); return; }
           if (e.target.closest('[data-sm-back]')) { openRegion = null; drawList(); slideList('out'); scrollListTop(); return; }
+          if (e.target.closest('[data-sm-near-off]')) { nearOff = true; try { localStorage.setItem('sm-near-off', '1'); } catch (err) {} drawList(); return; }
           if (e.target.closest('[data-sm-near]')) { askLocation(); }
         });
         function scrollListTop() { if (isSheet() || isPanel()) card.scrollTop = 0; else listEl.scrollTop = 0; }
