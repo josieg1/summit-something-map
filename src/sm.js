@@ -58,13 +58,16 @@
       img.src = src;
     });
   }
+  var STATES = [['Colorado', 39.0, -105.55, [[36.99, -109.06], [41.0, -102.04]]], ['Utah', 39.3, -111.7, [[37.0, -114.05], [42.0, -109.04]]], ['Washington', 47.4, -120.5, [[45.54, -124.8], [49.0, -116.9]]], ['California', 37.2, -119.5, [[32.5, -124.4], [42.0, -114.1]]], ['Oregon', 43.9, -120.6, [[41.99, -124.6], [46.3, -116.5]]], ['Arizona', 34.3, -111.7, [[31.3, -114.8], [37.0, -109.04]]]];
+  function stateIn(t) { for (var i = 0; i < STATES.length; i++) if (new RegExp('\\b' + STATES[i][0] + '\\b', 'i').test(t)) return STATES[i]; return null; }
+  function flagTitle(p) { return shortTitle(p.title).replace(/\s*(Summit\s+)?Flag\b.*$/i, '').trim() || shortTitle(p.title); }
   function buildSummits(root) {
     var products = readJSON(root, '[data-sm-products]') || [];
     var table = readJSON(root, '[data-sm-summits]') || {};
     var vendors = (readJSON(root, '[data-sm-vendors]') || []).filter(function (v) { return v && v.name && v.product; });
     var vBy = {};
     vendors.forEach(function (v) { (vBy[v.product] = vBy[v.product] || []).push(v); });
-    var groups = {}, order = [], offmap = [];
+    var groups = {}, order = [];
     products.forEach(function (p) {
       var t = table[p.handle];
       var s = null;
@@ -73,7 +76,18 @@
       } else if (t) {
         s = { name: t[0], lat: t[1], lng: t[2], elev: t[3], loc: t[4], kind: t[5] };
       }
-      if (!s) { offmap.push(p); return; }
+      if (!s) {
+        // flags that aren't one summit (a state flag, a finisher flag, a cause flag) still get a list
+        // entry, filed where they make sense: under their state if the title names one, otherwise
+        // with flags for hikers anywhere in the U.S.
+        var st = stateIn(p.title + ' ' + p.handle), wide = !st;
+        s = wide ? { name: flagTitle(p), lat: 39.5, lng: -98.35, elev: null, loc: 'Across the U.S.', kind: 'flag', bounds: [[24.5, -125], [49.5, -66.9]] }
+                 : { name: flagTitle(p), lat: st[1], lng: st[2], elev: null, loc: st[0], kind: 'flag', bounds: st[3] };
+        var key0 = 'f-' + p.handle;
+        groups[key0] = { key: key0, name: s.name, label: wide ? 'Flag' : st[0] + ' flag', lat: s.lat, lng: s.lng, elev: null, loc: s.loc, kind: 'flag', products: [p], vendors: vBy[p.handle] || [], noPin: true, bounds: s.bounds, wide: wide };
+        order.push(groups[key0]);
+        return;
+      }
       var key = s.lat.toFixed(3) + ',' + s.lng.toFixed(3);
       if (!groups[key]) {
         var parts = String(s.name).split(' · ');
@@ -88,15 +102,15 @@
       var hp = g.products.some(function (p) { return p.highpoint; });
       g.tags = {
         all: true,
-        co14: g.elev >= 14000 && /Colorado/.test(g.loc),
+        co14: (g.elev >= 14000 || (g.noPin && /14er/i.test(g.products[0].title))) && /Colorado/.test(g.loc),
         high: hp,
-        world: !inUS(g.lat, g.lng),
+        world: !g.noPin && !inUS(g.lat, g.lng),
         parks: g.kind === 'park' || g.kind === 'trail' || /\bNP\b|National|Trail/.test(g.loc),
         local: g.vendors.length > 0
       };
       g.search = (g.name + ' ' + g.loc + ' ' + g.vendors.map(function (v) { return v.name + ' ' + (v.town || ''); }).join(' ') + ' ' + g.products.map(function (p) { return p.title; }).join(' ')).toLowerCase();
     });
-    return { groups: order, offmap: offmap, total: products.length };
+    return { groups: order, total: products.length };
   }
 
   function priceLabel(p) { return (p.varies ? 'From ' : '') + p.price; }
@@ -618,7 +632,7 @@
     };
     attachGear(data.groups, readJSON(root, '[data-sm-gear]'));
     var countEl = root.querySelector('[data-sm-count]');
-    if (countEl) countEl.textContent = data.groups.length;
+    if (countEl) countEl.textContent = data.groups.filter(function (g) { return !g.noPin; }).length;
 
     // chips
     root.querySelectorAll('[data-sm-filter]').forEach(function (b) {
@@ -627,15 +641,6 @@
       var c = b.querySelector('span'); if (c) c.textContent = n;
       if (!n) b.parentNode.hidden = true;
     });
-
-    // off-map listings
-    var more = root.querySelector('[data-sm-more]');
-    if (more && data.offmap.length && root.getAttribute('data-offmap') !== 'false') {
-      more.hidden = false;
-      more.querySelector('ul').innerHTML = data.offmap.map(function (p) {
-        return '<li><a href="' + esc(p.url) + '">' + (p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">' : '') + '<span>' + esc(shortTitle(p.title)) + '<em>' + esc(priceLabel(p)) + '</em></span></a></li>';
-      }).join('');
-    }
 
     Promise.all([ensureEngine(), rasterPin(root), rasterPin(root, true)]).then(function () {
       var el = root.querySelector('[data-sm-map]');
@@ -742,7 +747,7 @@
         var R = 19 * k, D = 2 * R, CX = -2 * k, CY = -22 * k, sk = seedK ? k / seedK : 1;
         // start from the arrangement one step closer in, so each climber keeps its side of a
         // cluster as you zoom (no reshuffling), and only spreads as far as it needs to
-        var it = shown.map(function (g, i) {
+        var it = shown.filter(function (g) { return !g.noPin; }).map(function (g, i) {
           var p = map.project([g.lat, g.lng], z), o = seed && seed[g.key];
           return { g: g, px: p.x + CX, py: p.y + CY, x: o ? o.x * sk : 0, y: o ? o.y * sk : 0, i: i };
         });
@@ -782,6 +787,7 @@
       function layout() {
         var z = map.getZoom(), k = pinScale(z); el.style.setProperty('--pin-k', k);
         shown.forEach(function (g) {
+          if (g.noPin) return;
           var o = offsetAt(g, z);
           g._dx = o.x; g._dy = o.y;
           var e = g.marker.getElement();
@@ -980,6 +986,12 @@
       // only glides over when the summit is fully off-screen (or hidden behind the card).
       function ensureVisible(g, fromList) {
         if (motion === 'never') return;
+        if (g.noPin) {
+          var fr = freeRect(), W0 = el.clientWidth, H0 = el.clientHeight;
+          var pad = { paddingTopLeft: [fr.l + 30, fr.t + 30], paddingBottomRight: [W0 - fr.r + 30, H0 - fr.b + 30], maxZoom: 7 };
+          if (reduceMotion) map.fitBounds(g.bounds, pad); else map.flyToBounds(g.bounds, Object.assign({ duration: 0.9 }, pad));
+          return;
+        }
         if (motion === 'center') {
           // glide the climber to the middle of the open map area (beside the drawer, above the sheet),
           // aiming at where it will be drawn at the new zoom so the camera moves once and stops
@@ -1080,7 +1092,7 @@
         pinLayer.clearLayers();
         shown = data.groups.filter(function (g) { return g.tags[active]; });
         spreadCache = {};
-        shown.forEach(function (g) { pinLayer.addLayer(g.marker); });
+        shown.forEach(function (g) { if (!g.noPin) pinLayer.addLayer(g.marker); });
         if (fit && active === 'all') goHome(false);
         else if (fit && shown.length) {
           var la = shown.map(function (g) { return g.lat; }), lo = shown.map(function (g) { return g.lng; });
@@ -1097,6 +1109,7 @@
         ['California & the Southwest', /California|Arizona|Utah|New Mexico|Texas|Nevada/],
         ['Northern Rockies', /Montana|Wyoming|Idaho/],
         ['Eastern U.S.', /New Hampshire|Vermont|Maine|New York|North Carolina|Virginia|Tennessee|Georgia|Appalachian/],
+        ['Across the U.S.', /^Across the U\.S\.$/],
         ['Latin America', /Ecuador|Argentina|Peru|Chile|Mexico|Bolivia/],
         ['Europe', /France|Switzerland|Italy|Austria|Spain|Germany/],
         ['Africa', /Tanzania|Morocco|Kenya|South Africa/],
@@ -1119,7 +1132,7 @@
         var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a[0] * toR) * Math.cos(b[0] * toR) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
         return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
       }
-      function distLabel(g) { return userLoc ? fmt(miles(userLoc, [g.lat, g.lng])) + ' mi' : ''; }
+      function distLabel(g) { return userLoc && !g.noPin ? fmt(miles(userLoc, [g.lat, g.lng])) + ' mi' : ''; }
       function askLocation(done) {
         if (!navigator.geolocation) { locMsg = 'Location isn’t available in this browser.'; drawList(); return; }
         navigator.geolocation.getCurrentPosition(function (pos) {
@@ -1143,6 +1156,10 @@
           '<span class="sm-item__tag">' + esc(tag) + '</span>' +
           (g.products.length > 1 ? '<span class="sm-item__more">' + g.products.length + ' flags</span>' : '') + '</span>' +
           (right ? '<span class="sm-item__dist">' + esc(right) + '</span>' : '') + '</button></li>';
+      }
+      function countLabel(n, f) {
+        var a = n ? n + ' summit' + (n === 1 ? '' : 's') : '', b = f ? f + (n ? ' more' : '') + ' flag' + (f === 1 ? '' : 's') : '';
+        return a && b ? a + ' + ' + b : a || b;
       }
       function byElev(a, b) { return (b.elev || 0) - (a.elev || 0); }
       function regionList(vis, q) {
@@ -1178,12 +1195,12 @@
         } else if (openRegion) {
           var gs = vis.filter(function (g) { return g.region === openRegion; }).sort(byElev);
           html = '<div class="sm-drill"><button type="button" class="sm-back" data-sm-back>' + '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>All regions</button>' +
-            '<h3>' + esc(openRegion) + '</h3><p>' + gs.length + ' summit' + (gs.length === 1 ? '' : 's') + '</p></div>' +
+            '<h3>' + esc(openRegion) + '</h3><p>' + countLabel(gs.filter(function (g) { return !g.noPin; }).length, gs.filter(function (g) { return g.noPin; }).length) + '</p></div>' +
             '<ul class="sm-flat">' + gs.map(function (g) { return itemHTML(g, distLabel(g)); }).join('') + '</ul>';
         } else {
           // overview: near you + a row per region
           if (userLoc) {
-            var near = vis.slice().sort(function (a, b) { return miles(userLoc, [a.lat, a.lng]) - miles(userLoc, [b.lat, b.lng]); }).slice(0, 6);
+            var near = vis.filter(function (g) { return !g.noPin; }).sort(function (a, b) { return miles(userLoc, [a.lat, a.lng]) - miles(userLoc, [b.lat, b.lng]); }).slice(0, 6);
             html += '<section class="sm-near"><p class="sm-near__h">Near you</p><div class="sm-near__row">' + near.map(function (g) {
               var p0 = g.products[0], img = p0.image ? String(p0.image).replace(/width=\d+/, 'width=240') : '';
               return '<button type="button" class="sm-near__item" data-key="' + esc(g.key) + '">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" width="104" height="74">' : '<span></span>') + '<b>' + esc(g.name) + '</b><em>' + distLabel(g) + ' away</em></button>';
@@ -1194,8 +1211,9 @@
           html += '<p class="sm-browse__h">Browse by region</p><ul class="sm-regionrows">' + ORDER.map(function (r) {
             var gs = vis.filter(function (g) { return g.region === r; }).sort(byElev);
             if (!gs.length) return '';
-            var co14 = gs.filter(function (g) { return g.tags.co14; }).length, hp = gs.filter(function (g) { return g.tags.high; }).length;
-            var sub = gs.length + ' summit' + (gs.length === 1 ? '' : 's') + (co14 ? ' · ' + co14 + ' are 14ers' : hp ? ' · ' + hp + ' highpoint' + (hp === 1 ? '' : 's') : '');
+            var pk = gs.filter(function (g) { return !g.noPin; }), fl = gs.length - pk.length;
+            var co14 = pk.filter(function (g) { return g.tags.co14; }).length, hp = pk.filter(function (g) { return g.tags.high; }).length;
+            var sub = countLabel(pk.length, fl) + (co14 ? ' · ' + co14 + ' are 14ers' : hp ? ' · ' + hp + ' highpoint' + (hp === 1 ? '' : 's') : '');
             var thumbs = gs.slice(0, 3).map(function (g) { var im = g.products[0].image; return im ? '<img src="' + esc(String(im).replace(/width=\d+/, 'width=120')) + '" alt="" loading="lazy" width="34" height="24">' : ''; }).join('');
             return '<li><button type="button" class="sm-regionrow" data-sm-region="' + esc(r) + '"><span class="sm-regionrow__t"><b>' + esc(r) + '</b><em>' + sub + '</em></span><span class="sm-regionrow__img">' + thumbs + '</span>' +
               '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></li>';
@@ -1298,7 +1316,7 @@
           var list = inUS(g.lat, g.lng) || g.lat > 50 && g.lng < -129 ? B.states : B.countries, hit = null;
           for (var i = 0; i < list.length && !hit; i++) if (inGeom(g.lng, g.lat, list[i].geometry)) hit = list[i];
           if (!hit && list === B.states) for (var j = 0; j < B.countries.length && !hit; j++) if (inGeom(g.lng, g.lat, B.countries[j].geometry)) hit = B.countries[j];
-          g.area = hit ? hit.key : null;
+          g.area = hit && !g.wide ? hit.key : null;
           if (hit && hit.kind === 'state') g.search += ' ' + hit.label.toLowerCase();
         });
         // only states and countries that hold a summit can be picked

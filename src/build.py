@@ -21,7 +21,7 @@ CHIPS = [('all', 'All summits'), ('co14', 'Colorado 14ers'), ('high', 'Highpoint
 
 def markup(v):
     chips = ''.join('<li><button type="button" class="summit-map__chip" data-sm-filter="%s" aria-pressed="%s">%s <span></span></button></li>' % (k, 'true' if k == 'all' else 'false', l) for k, l in CHIPS)
-    return f'''<div class="summit-map" data-summit-map data-style="illustrated" data-cta="{v['cta']}" data-offmap="{v['offmap']}" data-motion="{v['motion']}" data-local="{v['local']}" data-local-heading="{v['local_heading']}" data-local-empty="{v['local_empty']}" data-local-cta="{v['local_cta']}" data-local-cta-url="{v['local_cta_url']}" data-local-prompt="{v['local_prompt']}" data-gear="{v['gear']}" data-gear-heading="{v['gear_heading']}" data-search-url="{v['search_url']}" data-country="{v['country']}" data-fill="{v['fill']}" data-layout="{v['layout']}" style="--sm-h:{v['height']}px">
+    return f'''<div class="summit-map" data-summit-map data-style="illustrated" data-cta="{v['cta']}" data-motion="{v['motion']}" data-local="{v['local']}" data-local-heading="{v['local_heading']}" data-local-empty="{v['local_empty']}" data-local-cta="{v['local_cta']}" data-local-cta-url="{v['local_cta_url']}" data-local-prompt="{v['local_prompt']}" data-gear="{v['gear']}" data-gear-heading="{v['gear_heading']}" data-search-url="{v['search_url']}" data-country="{v['country']}" data-fill="{v['fill']}" data-layout="{v['layout']}" style="--sm-h:{v['height']}px">
   <div class="summit-map__inner">
     <div class="summit-map__head">
       <div>
@@ -44,10 +44,6 @@ def markup(v):
       <p class="summit-map__hint" data-sm-hint>Tap a climber to preview the flag</p>
       <div class="summit-map__card" data-sm-card role="dialog" aria-label="Summit details" hidden></div>
     </div>
-    </div>
-    <div class="summit-map__more" data-sm-more hidden>
-      <h3>{v['offmap_heading']}</h3>
-      <ul></ul>
     </div>
   </div>
   <template data-sm-pin>{v['pin']}</template>
@@ -96,14 +92,12 @@ LIQ_GEAR = """{%- if section.settings.show_gear -%}[
 ]{%- else -%}[]{%- endif -%}"""
 liquid_markup = markup({
     'cta': '{{ section.settings.cta | escape }}',
-    'offmap': '{{ section.settings.show_offmap }}',
     'height': '{{ section.settings.map_height }}',
     'fill': '{{ section.settings.fill_screen }}',
     'layout': '{{ section.settings.layout }}',
     'eyebrow': '{{ section.settings.eyebrow | escape }}',
     'heading': '{{ section.settings.heading | escape }}',
     'sub': '''{{ section.settings.subheading | escape | replace: '[count]', '<span data-sm-count></span>' }}''',
-    'offmap_heading': '{{ section.settings.offmap_heading | escape }}',
     'pin': '{% raw %}' + pin + '{% endraw %}',
     'summits': '{% raw %}' + summits + '{% endraw %}',
     'products': LIQ_PRODUCTS,
@@ -141,8 +135,6 @@ schema = {
         {"type": "checkbox", "id": "fill_screen", "label": "Map fills the screen", "default": True, "info": "Recommended. The map takes the full window height, like Google Maps, so scrolling over it moves the map instead of the page."},
         {"type": "range", "id": "map_height", "label": "Map height when not filling the screen", "min": 400, "max": 800, "step": 20, "unit": "px", "default": 600},
         {"type": "header", "content": "Flags without a single summit"},
-        {"type": "checkbox", "id": "show_offmap", "label": "Show them below the map", "default": True},
-        {"type": "text", "id": "offmap_heading", "label": "Heading", "default": "Flags for the whole journey"},
         {"type": "header", "content": "More gear on summit cards"},
         {"type": "checkbox", "id": "show_gear", "label": "Show each summit's sticker, shirt and hoodie", "default": True},
         {"type": "text", "id": "gear_heading", "label": "Heading", "info": "[summit] becomes the summit name.", "default": "More [summit] gear"},
@@ -217,10 +209,10 @@ SAMPLE_VENDORS = [
     {"product": "mt-elbert-summit-flag", "name": "Sample Mountain Supply", "town": "Twin Lakes, CO", "lat": 39.0822, "lng": -106.3800, "sample": True},
 ]
 preview_markup = markup({
-    'style': 'illustrated', 'cta': 'Shop this flag', 'offmap': 'true', 'height': '620', 'fill': 'true', 'layout': 'page',
+    'style': 'illustrated', 'cta': 'Shop this flag', 'height': '620', 'fill': 'true', 'layout': 'page',
     'eyebrow': 'Summit Flags', 'heading': 'Find your summit',
     'sub': '<span data-sm-count></span> summits and counting. Tap a climber to preview the flag, then go plant yours.',
-    'offmap_heading': 'Flags for the whole journey', 'pin': pin, 'summits': summits,
+    'pin': pin, 'summits': summits,
     'vendors': json.dumps(SAMPLE_VENDORS),
     'motion': 'center',
     'labels': labels.replace('</', '<\\/'),
