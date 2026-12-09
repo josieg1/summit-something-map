@@ -590,3 +590,21 @@
 .summit-map .sm-card__btn:hover,.summit-map .sm-card__btn:focus-visible{background:#EF4823}
 /* list rows highlight on hover with the theme's off-white gray */
 .summit-map .sm-item:hover,.summit-map .sm-flat .sm-item:hover,.summit-map .sm-regionrow:hover{background:var(--COLOR-BG-ACCENT,#f7f7f7)}
+
+/* ---- summit card, centered like the store's sections: centered header, centered product line,
+   section headings centered with the store's short gray rule under them ---- */
+.summit-map .sm-card__head{text-align:center;padding-left:56px;padding-right:56px}
+.summit-map .sm-card__where{justify-content:center}
+.summit-map .sm-card__elev b{justify-content:center}
+.summit-map .sm-card__elev{display:flex;flex-direction:column;align-items:center}
+.summit-map:not(.sm-m) .sm-card__prod{flex-direction:column;align-items:center;gap:2px;text-align:center}
+.summit-map .sm-gear__h{flex-direction:column;align-items:center;gap:0;text-align:center}
+.summit-map .sm-gear__h p::after,.summit-map .sm-card__base .sm-local__h::after{content:"";display:block;width:30px;height:3px;margin:10px auto 0;background:var(--COLOR-A20,rgba(29,37,35,.2))}
+.summit-map .sm-gear__h a{margin-top:10px}
+.summit-map .sm-gear__item{text-align:center}
+.summit-map .sm-card__base .sm-local__h{flex-direction:column;justify-content:center;gap:6px;text-align:center}
+.summit-map .sm-card__base .sm-local__h span{margin:0}
+.summit-map .sm-stock{flex-direction:column;align-items:center;text-align:center}
+.summit-map .sm-card__base .sm-local__empty{text-align:center}
+.summit-map .sm-card__base .sm-local__h{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:7px}
+.summit-map .sm-card__base .sm-local__h::after{flex:0 0 100%;width:auto;margin:4px 0 0;background:linear-gradient(to right,transparent calc(50% - 15px),var(--COLOR-A20,rgba(29,37,35,.2)) 0,var(--COLOR-A20,rgba(29,37,35,.2)) calc(50% + 15px),transparent 0)}
