@@ -21,7 +21,7 @@ CHIPS = [('all', 'All summits'), ('co14', 'Colorado 14ers'), ('high', 'Highpoint
 
 def markup(v):
     chips = ''.join('<li><button type="button" class="summit-map__chip" data-sm-filter="%s" aria-pressed="%s">%s <span></span></button></li>' % (k, 'true' if k == 'all' else 'false', l) for k, l in CHIPS)
-    return f'''<div class="summit-map" data-summit-map data-style="illustrated" data-cta="{v['cta']}" data-offmap="{v['offmap']}" data-motion="{v['motion']}" data-local="{v['local']}" data-local-heading="{v['local_heading']}" data-local-empty="{v['local_empty']}" data-local-cta="{v['local_cta']}" data-local-cta-url="{v['local_cta_url']}" data-local-prompt="{v['local_prompt']}" data-gear="{v['gear']}" data-gear-heading="{v['gear_heading']}" data-search-url="{v['search_url']}" data-country="{v['country']}" data-fill="{v['fill']}" style="--sm-h:{v['height']}px">
+    return f'''<div class="summit-map" data-summit-map data-style="illustrated" data-cta="{v['cta']}" data-offmap="{v['offmap']}" data-motion="{v['motion']}" data-local="{v['local']}" data-local-heading="{v['local_heading']}" data-local-empty="{v['local_empty']}" data-local-cta="{v['local_cta']}" data-local-cta-url="{v['local_cta_url']}" data-local-prompt="{v['local_prompt']}" data-gear="{v['gear']}" data-gear-heading="{v['gear_heading']}" data-search-url="{v['search_url']}" data-country="{v['country']}" data-fill="{v['fill']}" data-layout="{v['layout']}" style="--sm-h:{v['height']}px">
   <div class="summit-map__inner">
     <div class="summit-map__head">
       <div>
@@ -99,6 +99,7 @@ liquid_markup = markup({
     'offmap': '{{ section.settings.show_offmap }}',
     'height': '{{ section.settings.map_height }}',
     'fill': '{{ section.settings.fill_screen }}',
+    'layout': '{{ section.settings.layout }}',
     'eyebrow': '{{ section.settings.eyebrow | escape }}',
     'heading': '{{ section.settings.heading | escape }}',
     'sub': '''{{ section.settings.subheading | escape | replace: '[count]', '<span data-sm-count></span>' }}''',
@@ -136,6 +137,7 @@ schema = {
         {"type": "header", "content": "Map"},
         {"type": "collection", "id": "collection", "label": "Collection", "info": "Leave blank to use the Summit Flags collection."},
         {"type": "select", "id": "select_motion", "label": "When a summit is picked", "options": [{"value": "center", "label": "Glide it to the center of the map"}, {"value": "offscreen", "label": "Glide to it only if it's off-screen"}, {"value": "never", "label": "Never move the map"}], "default": "center"},
+        {"type": "select", "id": "layout", "label": "Layout", "options": [{"value": "page", "label": "Full page: the map fills the screen and stays put while the list scrolls"}, {"value": "section", "label": "Section: the map sits inside the page with a heading above it"}], "default": "page", "info": "Full page works best on its own page template, for example a Find your summit page linked from the menu."},
         {"type": "checkbox", "id": "fill_screen", "label": "Map fills the screen", "default": True, "info": "Recommended. The map takes the full window height, like Google Maps, so scrolling over it moves the map instead of the page."},
         {"type": "range", "id": "map_height", "label": "Map height when not filling the screen", "min": 400, "max": 800, "step": 20, "unit": "px", "default": 600},
         {"type": "header", "content": "Flags without a single summit"},
@@ -215,7 +217,7 @@ SAMPLE_VENDORS = [
     {"product": "mt-elbert-summit-flag", "name": "Sample Mountain Supply", "town": "Twin Lakes, CO", "lat": 39.0822, "lng": -106.3800, "sample": True},
 ]
 preview_markup = markup({
-    'style': 'illustrated', 'cta': 'Shop this flag', 'offmap': 'true', 'height': '620', 'fill': 'true',
+    'style': 'illustrated', 'cta': 'Shop this flag', 'offmap': 'true', 'height': '620', 'fill': 'true', 'layout': 'page',
     'eyebrow': 'Summit Flags', 'heading': 'Find your summit',
     'sub': '<span data-sm-count></span> summits and counting. Tap a climber to preview the flag, then go plant yours.',
     'offmap_heading': 'Flags for the whole journey', 'pin': pin, 'summits': summits,
@@ -239,15 +241,21 @@ preview = f'''<!DOCTYPE html>
 :root{{--FONT-STACK-HEADING:'Oswald',sans-serif;--FONT-STACK-BODY:'Figtree',sans-serif}}
 html,body{{margin:0;background:#FFFCF9;font-family:'Figtree',sans-serif;color:#262626}}
 .pv-bar{{background:#EF4823;color:#FFFCF9;text-align:center;font:500 13.5px/1 Figtree,sans-serif;padding:11px 16px}}
-.pv-note{{max-width:1280px;margin:0 auto;padding:14px 20px 0;font-size:13px;color:rgba(38,38,38,.6)}}
-.pv-foot{{background:#284454;color:rgba(255,255,255,.85);text-align:center;padding:28px 16px;font-size:13px}}
+.pv-head{{position:sticky;top:0;z-index:2000;display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;padding:0 24px;background:#FFFCF9;border-bottom:1px solid rgba(40,68,84,.14)}}
+.pv-logo{{font:600 20px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#284454;text-decoration:none;white-space:nowrap}}
+.pv-head nav{{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}}
+.pv-head nav a{{font:600 14px Figtree,sans-serif;color:#262626;text-decoration:none;white-space:nowrap}}
+.pv-head nav a[aria-current]{{color:#EF4823}}
+@media (max-width:699px){{.pv-head{{height:56px;padding:0 14px}}.pv-logo{{font-size:16px}}.pv-head nav{{gap:14px}}.pv-head nav a{{font-size:13px}}}}
+.pv-foot{{background:#284454;color:rgba(255,255,255,.85);text-align:center;padding:40px 16px;font-size:13px}}
+.pv-foot p{{max-width:560px;margin:10px auto 0;line-height:1.5}}
 .pv-foot b{{font:600 16px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FDD8A1}}
 {css}
 </style></head><body>
 <div class="pv-bar">Buy 2 flags, get 50% off your 3rd &middot; Free shipping on orders $60+</div>
-<p class="pv-note">Preview of the Shopify section with live listings from summitsomething.com. Buttons open each product page. Mt. Elbert shows two made-up sample shops so you can see the local-vendor panel filled in.</p>
+<header class="pv-head"><a class="pv-logo" href="https://summitsomething.com/">Summit Something</a><nav><a href="https://summitsomething.com/collections/summit-flags">Summit Flags</a><a href="https://summitsomething.com/collections/all">Shop All</a><a href="#" aria-current="page">Find Your Summit</a><a href="https://summitsomething.com/pages/contact">Contact</a></nav></header>
 {preview_markup}
-<div class="pv-foot"><b>Summit Something</b><br>Section preview</div>
+<footer class="pv-foot"><b>Summit Something</b><p>Preview of the summit map page with live listings from summitsomething.com. The store's real header and footer replace these. Mt. Elbert shows two made-up sample shops so you can see the local-shop panel filled in.</p></footer>
 <script>{js}</script>
 </body></html>'''
 open(os.path.join(ROOT, 'index.html'), 'w').write(preview)

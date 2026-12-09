@@ -639,6 +639,7 @@
 
     Promise.all([ensureEngine(), rasterPin(root), rasterPin(root, true)]).then(function () {
       var el = root.querySelector('[data-sm-map]');
+      var isPage = root.getAttribute('data-layout') === 'page';
       var minZ = el.clientWidth > 900 ? 3 : 2;
       var map = makeMap(el, root, minZ);
       map.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
@@ -651,8 +652,36 @@
       // the first scroll or touch glides the page so the whole map is in view, then it's all map.
       var bodyEl = root.querySelector('.summit-map__body') || el, innerEl = root.querySelector('.summit-map__inner') || root;
       // size the map so the headline and the whole map fit in one screen
+      // full-page layout: measure the store's sticky header so the map sits right below it
+      function stickyTop() {
+        // the store header (or announcement bar) that stays pinned to the top while scrolling
+        var top = 0;
+        try {
+          var cands = document.querySelectorAll('header, sticky-header, [id*="header" i], [class*="header" i], [class*="announcement" i]');
+          for (var i = 0; i < cands.length; i++) {
+            for (var n = cands[i]; n && n !== document.body; n = n.parentElement) {
+              if (root.contains(n) || n.contains(root)) break;
+              var cs = getComputedStyle(n);
+              if (cs.position === 'fixed' || cs.position === 'sticky') {
+                var r = n.getBoundingClientRect(), t = parseFloat(cs.top) || 0;
+                if (r.width > window.innerWidth * 0.5 && r.height > 0 && r.height < window.innerHeight * 0.4 && cs.visibility !== 'hidden')
+                  top = Math.max(top, t + r.height);
+                break;
+              }
+            }
+          }
+        } catch (e) {}
+        return Math.round(top);
+      }
+      var topRaf = 0;
+      function setTop() { topRaf = 0; root.style.setProperty('--sm-top', stickyTop() + 'px'); }
+      if (isPage) {
+        setTop();
+        window.addEventListener('scroll', function () { if (!topRaf) topRaf = requestAnimationFrame(setTop); }, { passive: true });
+        window.addEventListener('resize', function () { if (!topRaf) topRaf = requestAnimationFrame(setTop); });
+      }
       function fitHeight() {
-        if (root.getAttribute('data-fill') !== 'true') return;
+        if (isPage || root.getAttribute('data-fill') !== 'true') return;
         var head = bodyEl.getBoundingClientRect().top - innerEl.getBoundingClientRect().top;
         var h = Math.round(Math.max(420, Math.min(1000, window.innerHeight - head - 28)));
         root.style.setProperty('--sm-fit', h + 'px');
@@ -660,11 +689,13 @@
       fitHeight();
       window.addEventListener('resize', fitHeight);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeight);
-      function snapTarget() { return innerEl; }
+      function snapTarget() { return isPage ? frame : innerEl; }
       // the map takes the wheel as soon as most of it is on screen; only a mostly hidden map
       // glides the page into view first
       function offScreen() {
-        var r = frame.getBoundingClientRect(), vis = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+        var r = frame.getBoundingClientRect();
+        if (isPage) { var t = parseFloat(getComputedStyle(root).getPropertyValue('--sm-top')) || 0; return r.top > t + 2 || r.bottom < window.innerHeight - 2; } // full page: line it up first
+        var vis = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
         return vis < r.height * 0.8;
       }
       var snapping = false;
@@ -673,7 +704,8 @@
         var r = snapTarget().getBoundingClientRect();
         var gap = Math.max(0, (window.innerHeight - r.height) / 2);
         snapping = true;
-        window.scrollBy({ top: r.top - Math.min(gap, 12), behavior: reduceMotion ? 'auto' : 'smooth' });
+        var off = isPage ? (parseFloat(getComputedStyle(root).getPropertyValue('--sm-top')) || 0) : Math.min(gap, 12);
+        window.scrollBy({ top: r.top - off, behavior: reduceMotion ? 'auto' : 'smooth' });
         setTimeout(function () { snapping = false; }, 600);
       }
       el.addEventListener('wheel', function (e) {
@@ -788,6 +820,8 @@
       var isMobile = false;
       // the same list block (search, filters, list) everywhere: beside the map on desktop,
       // in the side panel on tablets, in the bottom sheet on phones
+      var headEl = root.querySelector('.summit-map__head');
+      if (isPage && headEl) { headEl.classList.add('sm-head--in'); browseTop.appendChild(headEl); } // the heading rides with the list
       if (searchEl) browseTop.appendChild(searchEl);
       if (chipsEl) browseTop.appendChild(chipsEl);
       browse.appendChild(browseTop);

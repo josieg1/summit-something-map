@@ -7,8 +7,14 @@
 :root{--FONT-STACK-HEADING:'Oswald',sans-serif;--FONT-STACK-BODY:'Figtree',sans-serif}
 html,body{margin:0;background:#FFFCF9;font-family:'Figtree',sans-serif;color:#262626}
 .pv-bar{background:#EF4823;color:#FFFCF9;text-align:center;font:500 13.5px/1 Figtree,sans-serif;padding:11px 16px}
-.pv-note{max-width:1280px;margin:0 auto;padding:14px 20px 0;font-size:13px;color:rgba(38,38,38,.6)}
-.pv-foot{background:#284454;color:rgba(255,255,255,.85);text-align:center;padding:28px 16px;font-size:13px}
+.pv-head{position:sticky;top:0;z-index:2000;display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;padding:0 24px;background:#FFFCF9;border-bottom:1px solid rgba(40,68,84,.14)}
+.pv-logo{font:600 20px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#284454;text-decoration:none;white-space:nowrap}
+.pv-head nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.pv-head nav a{font:600 14px Figtree,sans-serif;color:#262626;text-decoration:none;white-space:nowrap}
+.pv-head nav a[aria-current]{color:#EF4823}
+@media (max-width:699px){.pv-head{height:56px;padding:0 14px}.pv-logo{font-size:16px}.pv-head nav{gap:14px}.pv-head nav a{font-size:13px}}
+.pv-foot{background:#284454;color:rgba(255,255,255,.85);text-align:center;padding:40px 16px;font-size:13px}
+.pv-foot p{max-width:560px;margin:10px auto 0;line-height:1.5}
 .pv-foot b{font:600 16px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FDD8A1}
 .summit-map{--sm-orange:#EF4823;--sm-orange-dk:#EF4823;--sm-slate:#284454;--sm-ink:#262626;--sm-cream:#FFFCF9;--sm-teal:#1BA8B2;--sm-gold:#FBAF29;--sm-butter:#FDD8A1;--sm-line:rgba(40,68,84,.14);--sm-head:var(--FONT-STACK-HEADING,'Oswald',sans-serif);--sm-body:var(--FONT-STACK-BODY,'Figtree',sans-serif);font-family:var(--sm-body);color:var(--sm-ink);padding:48px 0 56px}
 .summit-map *{box-sizing:border-box}
@@ -445,10 +451,35 @@ html,body{margin:0;background:#FFFCF9;font-family:'Figtree',sans-serif;color:#26
 /* the orange "picked" ring sits under the climber, not on top of it */
 .sm-pin.is-open .sm-pin__body::after{z-index:-1}
 
+/* ================= full-page layout (setting: Layout = Full page) ================= */
+.summit-map[data-layout=page]{padding:0;--sm-top:0px}
+.summit-map[data-layout=page] .summit-map__inner{max-width:none;padding:0}
+.summit-map[data-layout=page] .summit-map__body{display:grid;grid-template-columns:minmax(340px,400px) 1fr;gap:0;align-items:start}
+/* desktop: list and map are one screen tall under the store header; the list scrolls on its own and
+   the map stays put (like Fleet Feet's store finder); at the end of the list the page carries on to the footer */
+.summit-map[data-layout=page] .summit-map__side{height:calc(100vh - var(--sm-top));height:calc(100dvh - var(--sm-top));min-height:480px;border:0;border-right:1px solid var(--sm-line)}
+.summit-map[data-layout=page] .summit-map__side .sm-browse{height:100%;min-height:0}
+.summit-map[data-layout=page] .summit-map__side .summit-map__regions{flex:1;overflow-y:auto;overscroll-behavior:auto}
+.summit-map[data-layout=page] .summit-map__body>.summit-map__frame{position:relative;height:calc(100vh - var(--sm-top));height:calc(100dvh - var(--sm-top));min-height:480px;border:0}
+/* the heading sits in the list, compact */
+.sm-head--in{display:block;margin:0 0 12px;padding:6px 2px 0}
+.sm-head--in .summit-map__eyebrow{margin-bottom:6px;font-size:11.5px}
+.sm-head--in .summit-map__title{font-size:30px}
+.sm-head--in .summit-map__sub{margin-top:6px;font-size:14px;line-height:1.45}
+/* tablet + phone: the map fills the screen under the store header; the panel / drawer hold the list */
+.summit-map[data-layout=page].sm-t .summit-map__body,.summit-map[data-layout=page].sm-m .summit-map__body{display:block}
+.summit-map[data-layout=page].sm-t .summit-map__frame,.summit-map[data-layout=page].sm-m .summit-map__frame{position:relative;height:calc(100vh - var(--sm-top));height:calc(100dvh - var(--sm-top));min-height:420px;border:0}
+.summit-map[data-layout=page].sm-m .sm-head--in{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;padding:0}
+.summit-map[data-layout=page].sm-m .sm-head--in>div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.summit-map[data-layout=page].sm-m .sm-head--in .summit-map__eyebrow,.summit-map[data-layout=page].sm-m .sm-head--in .summit-map__sub{display:none}
+.summit-map[data-layout=page].sm-m .sm-head--in .summit-map__title{font-size:22px}
+.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{font-size:26px}
+@media (max-width:899px){.summit-map[data-layout=page] .summit-map__body{display:block}.summit-map[data-layout=page] .summit-map__side{display:none}}
+
 </style></head><body>
 <div class="pv-bar">Buy 2 flags, get 50% off your 3rd &middot; Free shipping on orders $60+</div>
-<p class="pv-note">Preview of the Shopify section with live listings from summitsomething.com. Buttons open each product page. Mt. Elbert shows two made-up sample shops so you can see the local-vendor panel filled in.</p>
-<div class="summit-map" data-summit-map data-style="illustrated" data-cta="Shop this flag" data-offmap="true" data-motion="center" data-local="true" data-local-heading="Find it locally" data-local-empty="No local shops carry it yet." data-local-cta="Become a stockist" data-local-cta-url="https://summitsomething.com/pages/contact" data-local-prompt="Run a shop near [summit]?" data-gear="true" data-gear-heading="More [summit] gear" data-search-url="https://summitsomething.com/search" data-country="" data-fill="true" style="--sm-h:620px">
+<header class="pv-head"><a class="pv-logo" href="https://summitsomething.com/">Summit Something</a><nav><a href="https://summitsomething.com/collections/summit-flags">Summit Flags</a><a href="https://summitsomething.com/collections/all">Shop All</a><a href="#" aria-current="page">Find Your Summit</a><a href="https://summitsomething.com/pages/contact">Contact</a></nav></header>
+<div class="summit-map" data-summit-map data-style="illustrated" data-cta="Shop this flag" data-offmap="true" data-motion="center" data-local="true" data-local-heading="Find it locally" data-local-empty="No local shops carry it yet." data-local-cta="Become a stockist" data-local-cta-url="https://summitsomething.com/pages/contact" data-local-prompt="Run a shop near [summit]?" data-gear="true" data-gear-heading="More [summit] gear" data-search-url="https://summitsomething.com/search" data-country="" data-fill="true" data-layout="page" style="--sm-h:620px">
   <div class="summit-map__inner">
     <div class="summit-map__head">
       <div>
@@ -485,7 +516,7 @@ html,body{margin:0;background:#FFFCF9;font-family:'Figtree',sans-serif;color:#26
   <script type="application/json" data-sm-labels>[["r","Rocky Mountains",44.5,-110.5,3,60],["r","Andes",-22,-67.5,3,60],["r","Himalaya",28.6,84.5,3,60],["r","Alps",46.4,9.5,4,60],["r","Atlas Mountains",31.8,-5.5,4,60],["r","Appalachian Mountains",37.2,-80.8,4,60],["r","Sierra Nevada",37.6,-119.2,5,60],["r","Cascade Range",45.6,-121.9,5,60],["r","Alaska Range",62.6,-150.5,5,60],["r","Brooks Range",68,-152,5,60],["r","Coast Mountains",54,-128,5,60],["r","Wasatch Range",40.8,-111.7,7,60],["r","Sawatch Range",38.95,-106.4,8,60],["r","Front Range",39.85,-105.65,8,60],["r","San Juan Mountains",37.75,-107.45,8,60],["r","Elk Mountains",39.1,-107.05,8,60],["r","Mosquito Range",39.25,-106.2,9,60],["r","Tenmile Range",39.45,-106.12,9,60],["r","Teton Range",43.78,-110.88,8,60],["r","Madison Range",45.1,-111.45,8,60],["r","Lost River Range",44.05,-113.7,8,60],["r","Superstition Mountains",33.45,-111.33,9,60],["r","White Mountains",44.2,-71.4,8,60],["r","Green Mountains",44.3,-72.9,8,60],["r","Adirondack Mountains",44.05,-74.1,7,60],["r","Great Smoky Mountains",35.6,-83.5,8,60],["r","Black Mountains",35.75,-82.25,9,60],["r","Chugach Mountains",61.1,-149.2,8,60],["r","Guadalupe Mountains",31.9,-104.85,9,60],["r","Pennine Alps",45.95,7.7,8,60],["r","Mont Blanc Massif",45.85,6.95,8,60],["r","High Atlas",31.1,-7.8,7,60],["r","Mahalangur Himal",27.95,86.95,8,60]]</script>
   <script type="application/json" data-sm-countries>{"FJ":[-17,-180,-16,180],"TZ":[-11.7,29.3,-1,40.3],"EH":[21,-17.1,27.7,-8.7],"CA":[41.7,-141,71.9,-55.7],"US":[25.1,-168.1,71.4,-67],"KZ":[40.7,46.5,55.4,87.4],"UZ":[37.1,55.9,45.6,73.1],"PG":[-10.7,141,-2.6,150.8],"ID":[-9.1,95.3,5.5,141],"AR":[-52.4,-73.4,-21.8,-53.6],"CL":[-53.9,-75.6,-17.6,-67],"CD":[-13.3,12.2,5.3,31.2],"SO":[-1.7,41,12,51.1],"KE":[-4.7,33.9,5.5,41.9],"SD":[8.2,21.9,22,38.4],"TD":[7.4,13.5,23.4,23.9],"HT":[18,-74.5,19.9,-71.6],"DO":[17.6,-71.9,19.9,-68.3],"RU":[41.2,-180,77.7,180],"BS":[23.7,-79,27,-77],"FK":[-52.3,-61.2,-51.1,-57.7],"NO":[58.1,5,80.1,31.3],"GL":[60,-73.3,83.6,-12.2],"TF":[-49.8,68.7,-48.6,70.6],"TL":[-9.4,125,-8.3,127.3],"ZA":[-34.8,16.3,-22.1,32.8],"LS":[-30.6,27,-28.6,29.3],"MX":[14.5,-117.1,32.7,-86.8],"UY":[-35,-58.4,-30.1,-53.2],"BR":[-33.8,-74,5.2,-34.7],"BO":[-22.9,-69.6,-9.8,-57.5],"PE":[-18.3,-81.4,-0.1,-68.7],"CO":[-4.3,-79,12.4,-66.9],"PA":[7.2,-83,9.6,-77.2],"CR":[8.2,-85.9,11.2,-82.5],"NI":[10.7,-87.7,15,-83.1],"HN":[13,-89.4,16,-83.1],"SV":[13.1,-90.1,14.4,-87.7],"GT":[13.7,-92.2,17.8,-88.2],"BZ":[15.9,-89.2,18.5,-88.1],"VE":[0.7,-73.3,12.2,-59.8],"GY":[1.3,-61.4,8.4,-56.5],"SR":[1.8,-58,6,-54],"FR":[42.3,-4.6,51.1,8.1],"EC":[-5,-81,1.4,-75.2],"PR":[17.9,-67.2,18.5,-65.6],"JM":[17.7,-78.3,18.5,-76.2],"CU":[19.9,-85,23.2,-74.2],"ZW":[-22.3,25.3,-15.5,32.8],"BW":[-26.8,19.9,-17.7,29.4],"NA":[-29,11.7,-16.9,25.1],"SN":[12.3,-17.6,16.6,-11.5],"ML":[10.1,-12.2,25,4.3],"MR":[14.6,-17.1,27.4,-4.9],"BJ":[6.1,0.8,12.2,3.8],"NE":[11.7,0.3,23.5,15.9],"NG":[4.2,2.7,13.9,14.6],"CM":[1.7,8.5,12.9,16],"TG":[5.9,0,11,1.9],"GH":[4.7,-3.2,11.1,1.1],"CI":[4.3,-8.6,10.5,-2.6],"GN":[7.3,-15.1,12.6,-7.8],"GW":[11,-16.7,12.6,-13.7],"LR":[4.4,-11.4,8.5,-7.5],"SL":[6.8,-13.2,10,-10.2],"BF":[9.6,-5.5,15.1,2.2],"CF":[2.3,14.5,11.1,27.4],"CG":[-5,11.1,3.7,18.5],"GA":[-4,8.8,2.3,14.4],"GQ":[1,9.3,2.3,11.3],"ZM":[-18,21.9,-8.2,33.5],"MW":[-16.8,32.7,-9.2,35.8],"MZ":[-26.7,30.2,-10.3,40.8],"SZ":[-27.3,30.7,-25.7,32.1],"AO":[-17.9,11.6,-5.9,24.1],"BI":[-4.5,29,-2.3,30.8],"IL":[29.5,34.3,33.3,35.8],"LB":[33.1,35.1,34.6,36.6],"MG":[-25.6,43.3,-12,50.5],"PS":[31.4,34.9,32.5,35.5],"GM":[13.1,-16.8,13.9,-13.8],"TN":[30.3,7.5,37.4,11.5],"DZ":[19.1,-8.7,37.1,12],"JO":[29.2,34.9,33.4,39.2],"AE":[22.5,51.6,26.1,56.4],"QA":[24.6,50.7,26.1,51.6],"KW":[28.5,46.6,30.1,48.4],"IQ":[29.1,38.8,37.4,48.6],"OM":[16.7,52,24.9,59.8],"VU":[-16.6,166.6,-14.6,167.8],"KH":[10.5,102.3,14.6,107.6],"TH":[5.7,97.4,20.4,105.6],"LA":[13.9,100.1,22.5,107.6],"MM":[9.9,92.3,28.3,101.2],"VN":[8.6,102.2,23.4,109.3],"KP":[37.7,124.3,43,130.8],"KR":[34.4,126.1,38.6,129.5],"MN":[41.6,87.8,52,119.8],"IN":[8,68.2,35.5,97.4],"BD":[20.7,88.1,26.4,92.7],"BT":[26.7,88.8,28.3,92.1],"NP":[26.4,80.1,30.4,88.2],"PK":[23.7,60.9,37.1,77.8],"AF":[29.3,60.5,38.5,75.2],"TJ":[36.7,67.4,41,75],"KG":[39.3,69.5,43.3,80.3],"TM":[35.3,52.5,42.8,66.5],"IR":[25.1,44.1,39.7,63.3],"SY":[32.3,35.7,37.2,42.3],"AM":[38.7,43.6,41.2,46.5],"SE":[55.4,11,69.1,23.9],"BY":[51.3,23.2,56.2,32.7],"UA":[45.3,22.1,52.3,40.1],"PL":[49,14.1,54.9,24],"AT":[46.4,9.5,49,17],"HU":[45.8,16.2,48.6,22.7],"MD":[45.5,26.6,48.5,30],"RO":[43.7,20.2,48.2,29.6],"LT":[53.9,21.1,56.4,26.6],"LV":[55.6,21.1,58,28.2],"EE":[57.5,23.3,59.6,28.1],"DE":[47.3,6,55,15],"BG":[41.2,22.4,44.2,28.6],"GR":[36.4,20.2,41.8,26.6],"TR":[35.8,26.2,42,44.8],"AL":[39.6,19.3,42.7,21],"HR":[42.5,13.7,46.5,19.4],"CH":[45.8,6,47.8,10.4],"LU":[49.4,5.7,50.1,6.2],"BE":[49.5,2.5,51.5,6.2],"NL":[50.8,3.3,53.5,7.1],"PT":[36.8,-9.5,42.3,-6.4],"ES":[35.9,-9.4,43.7,3],"IE":[51.7,-10,55.1,-6],"NC":[-22.4,164,-20.1,167.1],"SB":[-10.8,156.5,-6.6,162.4],"NZ":[-46.6,166.5,-34.5,178.5],"AU":[-39,113.3,-10.7,153.6],"LK":[6,79.7,9.8,81.8],"CN":[20.3,73.7,53.5,135],"TW":[22,120.1,25.3,122],"IT":[37.9,6.7,47.1,18.5],"DK":[54.8,8.1,57.7,12.7],"GB":[50,-6.2,58.6,1.7],"IS":[63.5,-24.3,66.5,-13.6],"AZ":[38.3,45,41.9,50.4],"GE":[41.1,40,43.6,46.6],"PH":[5.6,119.9,18.5,126.5],"MY":[0.8,100.1,6.9,119.2],"BN":[4,114.2,5.4,115.5],"SI":[45.5,13.7,46.9,16.6],"FI":[59.8,20.6,70.2,31.5],"SK":[47.8,16.9,49.6,22.6],"CZ":[48.6,12.2,51.1,18.9],"ER":[12.5,36.3,18,43.1],"JP":[31,129.4,45.6,145.5],"PY":[-27.5,-62.7,-19.3,-54.3],"YE":[12.6,42.6,19,53.1],"SA":[16.3,34.6,32.2,55.7],"AQ":[-85.6,-180,-63.3,180],"CY":[34.6,32.3,35.2,34],"MA":[21.4,-17,35.8,-1.1],"EG":[22,24.7,31.6,36.9],"LY":[19.6,9.3,33.1,25.2],"ET":[3.4,33,15,47.8],"DJ":[10.9,41.7,12.7,43.3],"UG":[-1.4,29.6,4.3,35],"RW":[-2.9,29,-1.1,30.8],"BA":[42.6,15.7,45.2,19.6],"MK":[40.8,20.5,42.3,23],"RS":[42.2,18.8,46.2,23],"ME":[41.9,18.4,43.5,20.3],"TT":[10,-62,10.9,-60.9],"SS":[3.5,23.9,12.2,35.3]}</script>
 </div>
-<div class="pv-foot"><b>Summit Something</b><br>Section preview</div>
+<footer class="pv-foot"><b>Summit Something</b><p>Preview of the summit map page with live listings from summitsomething.com. The store's real header and footer replace these. Mt. Elbert shows two made-up sample shops so you can see the local-shop panel filled in.</p></footer>
 <script>(function () {
   var KIND = { summit: 'Summit', landmark: 'Landmark', trail: 'Trailhead', park: 'Park high point' };
   var ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>';
@@ -1127,6 +1158,7 @@ html,body{margin:0;background:#FFFCF9;font-family:'Figtree',sans-serif;color:#26
 
     Promise.all([ensureEngine(), rasterPin(root), rasterPin(root, true)]).then(function () {
       var el = root.querySelector('[data-sm-map]');
+      var isPage = root.getAttribute('data-layout') === 'page';
       var minZ = el.clientWidth > 900 ? 3 : 2;
       var map = makeMap(el, root, minZ);
       map.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
@@ -1139,8 +1171,36 @@ html,body{margin:0;background:#FFFCF9;font-family:'Figtree',sans-serif;color:#26
       // the first scroll or touch glides the page so the whole map is in view, then it's all map.
       var bodyEl = root.querySelector('.summit-map__body') || el, innerEl = root.querySelector('.summit-map__inner') || root;
       // size the map so the headline and the whole map fit in one screen
+      // full-page layout: measure the store's sticky header so the map sits right below it
+      function stickyTop() {
+        // the store header (or announcement bar) that stays pinned to the top while scrolling
+        var top = 0;
+        try {
+          var cands = document.querySelectorAll('header, sticky-header, [id*="header" i], [class*="header" i], [class*="announcement" i]');
+          for (var i = 0; i < cands.length; i++) {
+            for (var n = cands[i]; n && n !== document.body; n = n.parentElement) {
+              if (root.contains(n) || n.contains(root)) break;
+              var cs = getComputedStyle(n);
+              if (cs.position === 'fixed' || cs.position === 'sticky') {
+                var r = n.getBoundingClientRect(), t = parseFloat(cs.top) || 0;
+                if (r.width > window.innerWidth * 0.5 && r.height > 0 && r.height < window.innerHeight * 0.4 && cs.visibility !== 'hidden')
+                  top = Math.max(top, t + r.height);
+                break;
+              }
+            }
+          }
+        } catch (e) {}
+        return Math.round(top);
+      }
+      var topRaf = 0;
+      function setTop() { topRaf = 0; root.style.setProperty('--sm-top', stickyTop() + 'px'); }
+      if (isPage) {
+        setTop();
+        window.addEventListener('scroll', function () { if (!topRaf) topRaf = requestAnimationFrame(setTop); }, { passive: true });
+        window.addEventListener('resize', function () { if (!topRaf) topRaf = requestAnimationFrame(setTop); });
+      }
       function fitHeight() {
-        if (root.getAttribute('data-fill') !== 'true') return;
+        if (isPage || root.getAttribute('data-fill') !== 'true') return;
         var head = bodyEl.getBoundingClientRect().top - innerEl.getBoundingClientRect().top;
         var h = Math.round(Math.max(420, Math.min(1000, window.innerHeight - head - 28)));
         root.style.setProperty('--sm-fit', h + 'px');
@@ -1148,11 +1208,13 @@ html,body{margin:0;background:#FFFCF9;font-family:'Figtree',sans-serif;color:#26
       fitHeight();
       window.addEventListener('resize', fitHeight);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeight);
-      function snapTarget() { return innerEl; }
+      function snapTarget() { return isPage ? frame : innerEl; }
       // the map takes the wheel as soon as most of it is on screen; only a mostly hidden map
       // glides the page into view first
       function offScreen() {
-        var r = frame.getBoundingClientRect(), vis = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+        var r = frame.getBoundingClientRect();
+        if (isPage) { var t = parseFloat(getComputedStyle(root).getPropertyValue('--sm-top')) || 0; return r.top > t + 2 || r.bottom < window.innerHeight - 2; } // full page: line it up first
+        var vis = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
         return vis < r.height * 0.8;
       }
       var snapping = false;
@@ -1161,7 +1223,8 @@ html,body{margin:0;background:#FFFCF9;font-family:'Figtree',sans-serif;color:#26
         var r = snapTarget().getBoundingClientRect();
         var gap = Math.max(0, (window.innerHeight - r.height) / 2);
         snapping = true;
-        window.scrollBy({ top: r.top - Math.min(gap, 12), behavior: reduceMotion ? 'auto' : 'smooth' });
+        var off = isPage ? (parseFloat(getComputedStyle(root).getPropertyValue('--sm-top')) || 0) : Math.min(gap, 12);
+        window.scrollBy({ top: r.top - off, behavior: reduceMotion ? 'auto' : 'smooth' });
         setTimeout(function () { snapping = false; }, 600);
       }
       el.addEventListener('wheel', function (e) {
@@ -1276,6 +1339,8 @@ html,body{margin:0;background:#FFFCF9;font-family:'Figtree',sans-serif;color:#26
       var isMobile = false;
       // the same list block (search, filters, list) everywhere: beside the map on desktop,
       // in the side panel on tablets, in the bottom sheet on phones
+      var headEl = root.querySelector('.summit-map__head');
+      if (isPage && headEl) { headEl.classList.add('sm-head--in'); browseTop.appendChild(headEl); } // the heading rides with the list
       if (searchEl) browseTop.appendChild(searchEl);
       if (chipsEl) browseTop.appendChild(chipsEl);
       browse.appendChild(browseTop);
