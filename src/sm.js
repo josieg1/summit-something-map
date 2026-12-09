@@ -427,7 +427,7 @@
     el.innerHTML = opt.html || '';
     if (opt.title) { el.setAttribute('aria-label', opt.title); el.setAttribute('title', opt.title); }
     if (opt.keyboard) { el.tabIndex = 0; el.setAttribute('role', 'button'); }
-    var mk = new window.maplibregl.Marker({ element: el, anchor: 'top-left' }).setLngLat(toLngLat(ll));
+    var mk = new window.maplibregl.Marker({ element: el, anchor: 'top-left', subpixelPositioning: true }).setLngLat(toLngLat(ll));
     // keep taps on a marker from also counting as a tap on the map underneath
     ['mousedown', 'touchstart', 'pointerdown', 'click', 'dblclick'].forEach(function (t) { el.addEventListener(t, function (e) { e.stopPropagation(); }); });
     var m = {
