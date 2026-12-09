@@ -635,3 +635,7 @@
 /* "< All regions" styled exactly like the "Browse by region" label (stays a link: orange on hover) */
 .summit-map .sm-back{font-family:var(--FONT-STACK-ACCENT,var(--sm-body));font-weight:var(--FONT-WEIGHT-ACCENT-BOLD,600);font-size:11px;letter-spacing:var(--sm-kls);text-transform:var(--sm-ktt);color:#5F6B6F}
 .summit-map .sm-back:hover{color:#EF4823}
+/* several flags for one summit: dividers only between rows, none doubling up the header line
+   above or the section edge below */
+.summit-map .sm-card__list{border-top:0}
+.summit-map .sm-card__list li:last-child{border-bottom:0}
