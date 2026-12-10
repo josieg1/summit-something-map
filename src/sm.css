@@ -746,3 +746,10 @@
 .summit-map .sm-drill .sm-back{grid-column:1;grid-row:1}
 .summit-map .sm-drill h3{grid-column:2;grid-row:1;justify-self:end;text-align:right}
 .summit-map .sm-drill p{grid-column:2;grid-row:2;text-align:right}
+/* phone and tablet show the list header exactly as desktop does: mountain mark, 30px title, intro line */
+.summit-map[data-layout=page].sm-m .sm-head--in,.summit-map[data-layout=page].sm-t .sm-head--in{display:block;margin:0 0 12px;padding:6px 2px 0;text-align:center}
+.summit-map[data-layout=page].sm-m .sm-head--in>div,.summit-map[data-layout=page].sm-t .sm-head--in>div{display:block}
+.summit-map[data-layout=page].sm-m .sm-head--in .summit-map__eyebrow,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__eyebrow{display:flex}
+.summit-map[data-layout=page].sm-m .sm-head--in .summit-map__flag,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__flag{display:block}
+.summit-map[data-layout=page].sm-m .sm-head--in .summit-map__sub,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__sub{display:block}
+.summit-map[data-layout=page].sm-m .sm-head--in .summit-map__title,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{font-size:30px}
