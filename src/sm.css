@@ -677,3 +677,5 @@
 .summit-map .summit-map__eyebrow::after{content:none}
 .summit-map .summit-map__flag{width:24px;height:24px}
 .summit-map .sm-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* the eyebrow mark: the Summit Something mountain in brand orange */
+.summit-map .summit-map__flag{width:auto;height:22px}
