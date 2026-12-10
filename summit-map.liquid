@@ -811,6 +811,10 @@
 /* "Find your summit" at the same size as the region headlines (22px heading font) */
 .summit-map .summit-map__title,
 .summit-map[data-layout=page].sm-m .sm-head--in .summit-map__title,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{font-size:22px;line-height:1.2}
+/* trying "Find your summit" in the buttons' type: accent font, semibold, caps, button letter-spacing */
+.summit-map .summit-map__title,
+.summit-map[data-layout=page].sm-m .sm-head--in .summit-map__title,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{
+  font-family:var(--FONT-STACK-ACCENT,var(--sm-body));font-weight:var(--FONT-WEIGHT-ACCENT-BOLD,600);letter-spacing:var(--sm-bls);text-transform:var(--sm-btt)}
 {% endraw %}</style>
 <div class="summit-map" data-summit-map data-style="illustrated" data-cta="{{ section.settings.cta | escape }}" data-motion="{{ section.settings.select_motion }}" data-local="{{ section.settings.show_local }}" data-local-heading="{{ section.settings.local_heading | escape }}" data-local-empty="{{ section.settings.local_empty | escape }}" data-local-cta="{{ section.settings.local_cta | escape }}" data-local-cta-url="{{ section.settings.local_cta_url }}" data-local-prompt="{{ section.settings.local_prompt | escape }}" data-gear="{{ section.settings.show_gear }}" data-gear-heading="{{ section.settings.gear_heading | escape }}" data-search-url="{{ routes.search_url }}" data-country="{{ localization.country.iso_code }}" data-fill="{{ section.settings.fill_screen }}" data-layout="{{ section.settings.layout }}" data-request-heading="{{ section.settings.request_heading | escape }}" data-request-text="{{ section.settings.request_text | escape }}" data-request-cta="{{ section.settings.request_cta | escape }}" data-request-url="{{ section.settings.request_url }}" style="--sm-h:{{ section.settings.map_height }}px">
   <div class="summit-map__inner">
