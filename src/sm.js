@@ -1219,7 +1219,7 @@
           html = regionList(vis, q);
         } else if (openRegion) {
           var gs = vis.filter(function (g) { return g.region === openRegion; }).sort(byElev);
-          html = '<div class="sm-drill"><button type="button" class="sm-back" data-sm-back>' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All regions</button>' +
+          html = '<p class="sm-browse__h">Browse by region</p><div class="sm-drill"><button type="button" class="sm-back" data-sm-back>' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All regions</button>' +
             '<h3>' + esc(openRegion) + '</h3><p>' + countLabel(gs.filter(function (g) { return !g.noPin; }).length, gs.filter(function (g) { return g.noPin; }).length) + '</p></div>' +
             '<ul class="sm-flat">' + gs.map(function (g) { return itemHTML(g, distLabel(g)); }).join('') + '</ul>';
         } else {
