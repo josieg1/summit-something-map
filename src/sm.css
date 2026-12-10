@@ -804,6 +804,3 @@
 .summit-map .summit-map__title,
 .summit-map[data-layout=page].sm-m .sm-head--in .summit-map__title,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{
   font-family:var(--FONT-STACK-ACCENT,var(--sm-body));font-weight:var(--FONT-WEIGHT-ACCENT-BOLD,600);letter-spacing:var(--sm-bls);text-transform:var(--sm-btt)}
-/* "Find your summit" at the buttons' 13px, like "Shop this flag" */
-.summit-map .summit-map__title,
-.summit-map[data-layout=page].sm-m .sm-head--in .summit-map__title,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{font-size:13px;line-height:1.5}
