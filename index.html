@@ -717,8 +717,27 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
 /* phone card: a little more room above the × (drag bar stays on the × center line) */
 .summit-map .sm-sheet .summit-map__card[data-view=detail] .sm-card__grab{height:42px}
 .summit-map .sm-sheet .summit-map__close{top:6px}
-/* page heading in brand orange */
-.summit-map .summit-map__title{color:#EF4823}
+/* page heading in brand navy */
+.summit-map .summit-map__title{color:var(--sm-slate)}
+
+/* ---- Shop this flag = the store's product-grid "Shop Now" button, measured on
+   summitsomething.com: 48px tall, 12px 24px padding, accent font 600 13px caps, square.
+   Hover: the label sinks out (225ms) while an orange panel rises from below (450ms after a short
+   beat) holding the sizes, centered side by side in 500 11.5px caps. Leaving reverses it. ---- */
+.summit-map .sm-card__btn{min-height:48px;padding:12px 24px;font-size:13px}
+.summit-map .sm-card__btn.has-sizes{padding:0;min-height:48px}
+.summit-map .sm-card__btnmain{height:48px;padding:0 24px}
+.summit-map .sm-card__btnmain span{transition:transform .4s ease .4s,opacity .4s ease .4s}
+.summit-map .sm-card__sizes{inset:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 12px;background:#EF4823;opacity:1;
+  transform:translateY(100%);transition:transform .8s cubic-bezier(.4,0,.2,1) .1s}
+.summit-map .sm-card__sizes a{flex:none;padding:8px;font:var(--FONT-WEIGHT-ACCENT,500) 11.5px/1.2 var(--FONT-STACK-ACCENT,var(--sm-body));letter-spacing:var(--sm-kls);text-transform:uppercase;opacity:1}
+@media (hover:hover){
+  .summit-map .sm-card__btn.has-sizes:hover .sm-card__btnmain span,.summit-map .sm-card__btn.has-sizes:focus-within .sm-card__btnmain span{transform:translateY(100%);opacity:0;transition:transform .225s ease,opacity .225s ease}
+  .summit-map .sm-card__btn.has-sizes:hover .sm-card__sizes,.summit-map .sm-card__btn.has-sizes:focus-within .sm-card__sizes{transform:none;opacity:1;pointer-events:auto;transition:transform .45s cubic-bezier(.4,0,.2,1) .11s}
+}
+.summit-map .sm-request__cta{min-height:48px;padding:12px 24px}
+.summit-map .sm-card__sizes:hover a{opacity:1}
+.summit-map .sm-card__sizes:has(a:hover) a:not(:hover){opacity:.5}
 
 </style></head><body>
 <div class="pv-bar">Buy 2 flags, get 50% off your 3rd &middot; Free shipping on orders $60+</div>
