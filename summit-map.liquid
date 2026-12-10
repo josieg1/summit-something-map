@@ -2314,7 +2314,8 @@
         if (!g) return;
         if (!g.tags[active]) { active = 'all'; root.querySelectorAll('[data-sm-filter]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-sm-filter') === 'all'); }); render(false); }
         select(g, true);
-        if (window.matchMedia('(max-width: 899px)').matches) { var mr = el.getBoundingClientRect(); if (mr.top < 0 || mr.top > window.innerHeight * 0.4) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
+        // (phones and tablets keep the list on top of the map, so the page never needs to scroll here:
+        // an old scroll-to-map step made list taps jolt the page and then settle back)
       }
 
       root.__smMap = map;
