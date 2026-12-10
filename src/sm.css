@@ -695,3 +695,6 @@
 .summit-map .sm-area button:hover,.summit-map .sm-area button:focus-visible{background:rgba(255,255,255,.24);color:#fff}
 .summit-map .sm-area button svg{width:16px;height:16px}
 .summit-map .sm-area button svg{color:#fff}
+/* phone card: a little more room above the × (drag bar stays on the × center line) */
+.summit-map .sm-sheet .summit-map__card[data-view=detail] .sm-card__grab{height:42px}
+.summit-map .sm-sheet .summit-map__close{top:6px}
