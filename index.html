@@ -822,6 +822,14 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
 /* "Find your summit" in all caps (Oswald, 22px, navy) */
 .summit-map .summit-map__title,
 .summit-map[data-layout=page].sm-m .sm-head--in .summit-map__title,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{text-transform:uppercase}
+/* touch phones: the search field types at 16px (so iOS doesn't zoom the page on tap) but is drawn
+   scaled to 13px, the same size as the filter chips; box, padding and corners scale back up so the
+   field looks exactly as it does on desktop */
+@media (hover:none) and (pointer:coarse){
+  .summit-map .summit-map__search input,.summit-map .sm-browse__top .summit-map__search input{
+    font-size:16px;width:calc(100% / .8125);height:calc(44px / .8125);padding:0 calc(14px / .8125) 0 calc(40px / .8125);
+    border-width:calc(1px / .8125);border-radius:calc(3px / .8125);transform:scale(.8125);transform-origin:0 0;margin-bottom:calc(44px - 44px / .8125)}
+}
 
 </style></head><body>
 <div class="pv-bar">Buy 2 flags, get 50% off your 3rd &middot; Free shipping on orders $60+</div>
