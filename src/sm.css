@@ -782,3 +782,8 @@
 .summit-map .sm-drill .sm-back svg{width:18px;height:18px;margin:0}
 .summit-map .sm-drill h3{margin:0;line-height:36px}
 .summit-map .sm-drill p{margin:0}
+/* region header refinements: the arrow scaled to the title's capital height and lined up with the
+   list's left edge; equal space above (from the chips) and below (to the first summit) */
+.summit-map .sm-drill{margin-top:5px;margin-bottom:8px}
+.summit-map .sm-drill .sm-back{left:-3px;top:0;width:36px;height:36px}
+.summit-map .sm-drill .sm-back svg{width:28px;height:28px}
