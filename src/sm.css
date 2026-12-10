@@ -766,3 +766,6 @@
 .summit-map .sm-area button svg{width:13px;height:13px;stroke-width:2.77px}
 /* filter banner sits centered in the space between the chips and what follows */
 .summit-map .sm-area,.summit-map .sm-browse .sm-area{margin-top:11px;margin-bottom:9px}
+/* selected filter chip: transparent with an orange outline (inset, so nothing shifts) */
+.summit-map .summit-map__chip[aria-pressed=true],.summit-map .summit-map__chip.is-on{background:transparent;color:var(--sm-ink);box-shadow:inset 0 0 0 1.5px #EF4823}
+.summit-map .summit-map__chip[aria-pressed=true] span{opacity:1;color:#EF4823}
