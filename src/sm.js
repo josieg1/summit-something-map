@@ -1220,7 +1220,7 @@
         } else if (openRegion) {
           var gs = vis.filter(function (g) { return g.region === openRegion; }).sort(byElev);
           html = '<div class="sm-drill"><button type="button" class="sm-back" data-sm-back aria-label="Back to all regions">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sm-vh">All regions</span></button>' +
-            '<h3>' + esc(openRegion) + '</h3><p>' + countLabel(gs.filter(function (g) { return !g.noPin; }).length, gs.filter(function (g) { return g.noPin; }).length) + '</p></div>' +
+            '<h3>' + esc(openRegion) + '</h3><p>' + (function (n, f) { return n ? n + ' summit' + (n === 1 ? '' : 's') : f + ' flag' + (f === 1 ? '' : 's'); })(gs.filter(function (g) { return !g.noPin; }).length, gs.filter(function (g) { return g.noPin; }).length) + '</p></div>' +
             '<ul class="sm-flat">' + gs.map(function (g) { return itemHTML(g, distLabel(g)); }).join('') + '</ul>';
         } else {
           // overview: near you + a row per region

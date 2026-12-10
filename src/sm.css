@@ -793,3 +793,7 @@
 .summit-map .sm-drill .sm-back svg{width:14px;height:14px;stroke-width:2.57px}
 .summit-map .sm-drill .sm-back{left:12px}
 .summit-map .sm-drill{padding:0 56px}
+/* region page: no divider under the header, so the space from the count to the first summit
+   matches the space above the header (20px each) */
+.summit-map .sm-drill + ul,.summit-map .sm-drill ~ .sm-flat,.summit-map .sm-drill ~ ul{border-top:0}
+.summit-map .sm-drill{margin-bottom:9px}
