@@ -797,3 +797,6 @@
    matches the space above the header (20px each) */
 .summit-map .sm-drill + ul,.summit-map .sm-drill ~ .sm-flat,.summit-map .sm-drill ~ ul{border-top:0}
 .summit-map .sm-drill{margin-bottom:9px}
+/* "Find your summit" at the same size as the region headlines (22px heading font) */
+.summit-map .summit-map__title,
+.summit-map[data-layout=page].sm-m .sm-head--in .summit-map__title,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{font-size:22px;line-height:1.2}
