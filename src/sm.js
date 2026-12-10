@@ -1309,7 +1309,8 @@
       function drawArea(n) {
         if (!areaBar) return;
         areaBar.hidden = !area;
-        if (area) areaBar.innerHTML = '<span>' + PIN + '<b>' + esc(area.label) + '</b> · ' + n + ' summit' + (n === 1 ? '' : 's') + '</span><button type="button" data-sm-area-clear aria-label="Show all summits">Clear <span aria-hidden="true">&times;</span></button>';
+        if (area) areaBar.innerHTML = '<span class="sm-area__t">' + PIN + '<b>' + esc(area.label) + '</b><em>' + n + ' summit' + (n === 1 ? '' : 's') + '</em></span>' +
+          '<button type="button" data-sm-area-clear aria-label="Clear ' + esc(area.label) + ' and show all summits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>';
       }
       var areaFeat = {}, hoverKey = null;
       function areaState(key, st) { if (key && map.ml.getSource('sm-areas')) map.ml.setFeatureState({ source: 'sm-areas', id: key }, st); }

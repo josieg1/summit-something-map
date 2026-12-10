@@ -679,3 +679,19 @@
 .summit-map .sm-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* the eyebrow mark: the Summit Something mountain in brand orange */
 .summit-map .summit-map__flag{width:auto;height:22px}
+
+/* ---- selected state/country: a navy banner (the same navy as the active filter chip) with
+   room around it, the place centered, and a round × to clear it ---- */
+.summit-map .sm-area,.summit-map .sm-browse .sm-area{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;margin:14px 12px 6px;padding:0 48px;
+  background:var(--sm-slate);border-radius:var(--sm-r-btn);color:#fff;text-align:center}
+.summit-map .sm-area[hidden]{display:none}
+.summit-map .sm-area__t{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;flex-wrap:wrap}
+.summit-map .sm-area__t svg{width:16px;height:16px;color:#fff}
+.summit-map .sm-area b{font:var(--sm-bwb) 14.5px/1.2 var(--sm-body);color:#fff}
+.summit-map .sm-area em{font:var(--sm-bw) 13px/1.2 var(--sm-body);font-style:normal;color:rgba(255,255,255,.72)}
+.summit-map .sm-area em::before{content:"\00b7";margin-right:7px;color:rgba(255,255,255,.5)}
+.summit-map .sm-area button{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;
+  background:rgba(255,255,255,.12);color:#fff;cursor:pointer;transition:background .2s}
+.summit-map .sm-area button:hover,.summit-map .sm-area button:focus-visible{background:rgba(255,255,255,.24);color:#fff}
+.summit-map .sm-area button svg{width:16px;height:16px}
+.summit-map .sm-area button svg{color:#fff}

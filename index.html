@@ -699,6 +699,22 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
 /* the eyebrow mark: the Summit Something mountain in brand orange */
 .summit-map .summit-map__flag{width:auto;height:22px}
 
+/* ---- selected state/country: a navy banner (the same navy as the active filter chip) with
+   room around it, the place centered, and a round × to clear it ---- */
+.summit-map .sm-area,.summit-map .sm-browse .sm-area{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;margin:14px 12px 6px;padding:0 48px;
+  background:var(--sm-slate);border-radius:var(--sm-r-btn);color:#fff;text-align:center}
+.summit-map .sm-area[hidden]{display:none}
+.summit-map .sm-area__t{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;flex-wrap:wrap}
+.summit-map .sm-area__t svg{width:16px;height:16px;color:#fff}
+.summit-map .sm-area b{font:var(--sm-bwb) 14.5px/1.2 var(--sm-body);color:#fff}
+.summit-map .sm-area em{font:var(--sm-bw) 13px/1.2 var(--sm-body);font-style:normal;color:rgba(255,255,255,.72)}
+.summit-map .sm-area em::before{content:"\00b7";margin-right:7px;color:rgba(255,255,255,.5)}
+.summit-map .sm-area button{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;
+  background:rgba(255,255,255,.12);color:#fff;cursor:pointer;transition:background .2s}
+.summit-map .sm-area button:hover,.summit-map .sm-area button:focus-visible{background:rgba(255,255,255,.24);color:#fff}
+.summit-map .sm-area button svg{width:16px;height:16px}
+.summit-map .sm-area button svg{color:#fff}
+
 </style></head><body>
 <div class="pv-bar">Buy 2 flags, get 50% off your 3rd &middot; Free shipping on orders $60+</div>
 <header class="pv-head"><a class="pv-logo" href="https://summitsomething.com/">Summit Something</a><nav><a href="https://summitsomething.com/collections/summit-flags">Summit Flags</a><a href="https://summitsomething.com/collections/all">Shop All</a><a href="#" aria-current="page">Find Your Summit</a><a href="https://summitsomething.com/pages/contact">Contact</a></nav></header>
@@ -2047,7 +2063,8 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
       function drawArea(n) {
         if (!areaBar) return;
         areaBar.hidden = !area;
-        if (area) areaBar.innerHTML = '<span>' + PIN + '<b>' + esc(area.label) + '</b> · ' + n + ' summit' + (n === 1 ? '' : 's') + '</span><button type="button" data-sm-area-clear aria-label="Show all summits">Clear <span aria-hidden="true">&times;</span></button>';
+        if (area) areaBar.innerHTML = '<span class="sm-area__t">' + PIN + '<b>' + esc(area.label) + '</b><em>' + n + ' summit' + (n === 1 ? '' : 's') + '</em></span>' +
+          '<button type="button" data-sm-area-clear aria-label="Clear ' + esc(area.label) + ' and show all summits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>';
       }
       var areaFeat = {}, hoverKey = null;
       function areaState(key, st) { if (key && map.ml.getSource('sm-areas')) map.ml.setFeatureState({ source: 'sm-areas', id: key }, st); }
