@@ -1167,13 +1167,13 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
     h += '<p class="sm-card__peek">' + (g.products.length > 1 ? g.products.length + ' flags · ' : '') + esc(priceLabel(p0)) + '</p></header>';
     h += '<div class="sm-card__main">';
     if (g.products.length === 1) {
-      if (p0.image) h += '<a class="sm-card__media" href="' + esc(p0.url) + '" tabindex="-1"><img src="' + esc(p0.image) + '" alt="' + esc(p0.title) + '" loading="lazy" width="260" height="186"></a>';
+      if (p0.image) h += '<a class="sm-card__media" href="' + esc(p0.url) + '" tabindex="-1"><img src="' + esc(p0.image) + '" alt="' + esc(p0.title) + '" decoding="async" width="260" height="186"></a>';
       h += '<p class="sm-card__prod"><b>' + esc(shortTitle(p0.title)) + (p0.available === false ? '<span class="sm-card__sold">Sold out</span>' : '') + '</b><span class="sm-card__price">' + (p0.varies ? 'From ' : '') + esc(p0.price) + '</span></p>';
       h += shopButton(p0, cta);
     } else {
       h += '<ul class="sm-card__list">';
       g.products.forEach(function (p) {
-        h += '<li><a class="sm-card__row" href="' + esc(p.url) + '">' + (p.image ? '<img src="' + esc(String(p.image).replace(/width=\d+/, 'width=240')) + '" alt="" loading="lazy">' : '<i></i>') + '<span>' + esc(shortTitle(p.title)) + (p.available === false ? '<span class="sm-card__sold">Sold out</span>' : '') + '</span><em>' + esc(p.price) + '</em></a></li>';
+        h += '<li><a class="sm-card__row" href="' + esc(p.url) + '">' + (p.image ? '<img src="' + esc(String(p.image).replace(/width=\d+/, 'width=240')) + '" alt="" decoding="async">' : '<i></i>') + '<span>' + esc(shortTitle(p.title)) + (p.available === false ? '<span class="sm-card__sold">Sold out</span>' : '') + '</span><em>' + esc(p.price) + '</em></a></li>';
       });
       h += '</ul>';
     }
@@ -1190,7 +1190,7 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
         h += '</div><div class="sm-gear__row' + (nTiles <= 2 ? ' is-few' : '') + '">';
         items.forEach(function (k) {
           var x = g.gear[k[0]];
-          h += '<a class="sm-gear__item" href="' + esc(x.url) + '"><span class="sm-gear__img">' + (x.image ? '<img src="' + esc(x.image) + '" alt="' + esc(shortTitle(x.title)) + '" loading="lazy" width="112" height="104">' : '') + '</span>' +
+          h += '<a class="sm-gear__item" href="' + esc(x.url) + '"><span class="sm-gear__img">' + (x.image ? '<img src="' + esc(x.image) + '" alt="' + esc(shortTitle(x.title)) + '" decoding="async" width="112" height="104">' : '') + '</span>' +
             '<b>' + k[1] + '</b><em>' + (x.varies ? 'From ' : '') + esc(x.price) + '</em></a>';
         });
         // "See all" closes the row as its last tile
@@ -1938,7 +1938,7 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
           if (isPanel()) { setView('detail', true); setPanel(true); }
           else if (isSheet()) {
             if (input) input.blur();
-            setView('detail', true);
+            setView('detail', wasOpen);
             setDetent(wasOpen && sheet.det === 'full' ? 'full' : 'half', true);
           } else {
             var tucked = frame.classList.contains('is-collapsed');
@@ -1948,7 +1948,9 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
         }
         setActive(g);
         drawVendors(g);
-        ensureVisible(g, fromList);
+        clearTimeout(select.t);
+        if (isSheet() && !reduceMotion) { var gg = g, fl = fromList; select.t = setTimeout(function () { if (cur === gg) ensureVisible(gg, fl); }, 160); }
+        else ensureVisible(g, fromList);
       }
       function deselect() {
         if (cur) { var e = cur.marker.getElement(); if (e) e.classList.remove('is-open'); }
