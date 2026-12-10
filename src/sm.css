@@ -656,3 +656,5 @@
 .summit-map .sm-sheet .summit-map__close{top:22px}
 .summit-map .summit-map__frame:not(.sm-sheet) .sm-card__head{padding-top:52px}
 .summit-map .sm-sheet .sm-card__head{padding-top:40px}
+/* the selected row uses the theme gray too (orange bar on the left marks it) */
+.summit-map .sm-item.is-active,.summit-map .sm-flat .sm-item.is-active{background:var(--COLOR-BG-ACCENT,#f7f7f7)}
