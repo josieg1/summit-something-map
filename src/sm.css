@@ -800,3 +800,6 @@
 /* "Find your summit" at the same size as the region headlines (22px heading font) */
 .summit-map .summit-map__title,
 .summit-map[data-layout=page].sm-m .sm-head--in .summit-map__title,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{font-size:22px;line-height:1.2}
+/* "Find your summit" in all caps (Oswald, 22px, navy) */
+.summit-map .summit-map__title,
+.summit-map[data-layout=page].sm-m .sm-head--in .summit-map__title,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{text-transform:uppercase}
