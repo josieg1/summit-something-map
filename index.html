@@ -666,6 +666,11 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
 .summit-map .sm-gear__h a{display:none}
 /* one or two gear items sit centered instead of starting a scrolling row */
 .summit-map .sm-gear__row.is-few,.summit-map.sm-m .sm-gear__row.is-few,.summit-map .sm-m .sm-gear__row.is-few{justify-content:center;margin-right:0;padding-right:0;overflow:visible}
+/* clear space around the × (like Apple Maps): the eyebrow line keeps wide margins on both sides,
+   and the summit name starts below the × so it can use the full width without crowding it */
+.summit-map .sm-card__head,.summit-map .sm-sheet .sm-card__head{padding-left:20px;padding-right:20px}
+.summit-map .sm-card__meta{padding:0 44px}
+.summit-map .sm-card__name{margin-top:16px}
 
 </style></head><body>
 <div class="pv-bar">Buy 2 flags, get 50% off your 3rd &middot; Free shipping on orders $60+</div>
