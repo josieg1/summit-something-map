@@ -25,7 +25,7 @@ def markup(v):
   <div class="summit-map__inner">
     <div class="summit-map__head">
       <div>
-        <p class="summit-map__eyebrow">{v['eyebrow']}</p>
+        <p class="summit-map__eyebrow"><svg class="summit-map__flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 21V3"/><path d="M5 4c2.5-1.4 4.6-1.4 7 0s4.5 1.4 7 0v9c-2.5 1.4-4.6 1.4-7 0s-4.5-1.4-7 0"/></svg><span class="sm-vh">{v['eyebrow']}</span></p>
         <h2 class="summit-map__title">{v['heading']}</h2>
         {v['sub_open']}<p class="summit-map__sub">{v['sub']}</p>{v['sub_close']}
       </div>
@@ -129,7 +129,7 @@ schema = {
     "class": "section-summit-map",
     "settings": [
         {"type": "header", "content": "Text"},
-        {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Summit Flags"},
+        {"type": "text", "id": "eyebrow", "label": "Eyebrow (read by screen readers; a flag icon shows instead)", "default": "Summit Flags"},
         {"type": "text", "id": "heading", "label": "Heading", "default": "Find your summit"},
         {"type": "text", "id": "subheading", "label": "Subheading", "info": "[count] becomes the number of summits on the map.", "default": "Tap a climber to preview the flag, then go plant yours."},
         {"type": "text", "id": "cta", "label": "Button label", "default": "Shop this flag"},

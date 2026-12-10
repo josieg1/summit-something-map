@@ -672,3 +672,8 @@
 .summit-map .summit-map__search input,.summit-map .sm-browse__top .summit-map__search input{font-size:13px;font-weight:var(--sm-bw)}
 .summit-map .summit-map__search input::placeholder{color:var(--sm-muted);opacity:1}
 @media (hover:none) and (pointer:coarse){.summit-map .summit-map__search input,.summit-map .sm-browse__top .summit-map__search input{font-size:16px}}
+/* the eyebrow is a brand-orange flag icon; its text stays for screen readers */
+.summit-map .summit-map__eyebrow{display:flex;justify-content:center;margin:0 0 6px;color:#EF4823}
+.summit-map .summit-map__eyebrow::after{content:none}
+.summit-map .summit-map__flag{width:24px;height:24px}
+.summit-map .sm-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

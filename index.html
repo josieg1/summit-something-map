@@ -691,6 +691,11 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
 .summit-map .summit-map__search input,.summit-map .sm-browse__top .summit-map__search input{font-size:13px;font-weight:var(--sm-bw)}
 .summit-map .summit-map__search input::placeholder{color:var(--sm-muted);opacity:1}
 @media (hover:none) and (pointer:coarse){.summit-map .summit-map__search input,.summit-map .sm-browse__top .summit-map__search input{font-size:16px}}
+/* the eyebrow is a brand-orange flag icon; its text stays for screen readers */
+.summit-map .summit-map__eyebrow{display:flex;justify-content:center;margin:0 0 6px;color:#EF4823}
+.summit-map .summit-map__eyebrow::after{content:none}
+.summit-map .summit-map__flag{width:24px;height:24px}
+.summit-map .sm-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 </style></head><body>
 <div class="pv-bar">Buy 2 flags, get 50% off your 3rd &middot; Free shipping on orders $60+</div>
@@ -699,7 +704,7 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
   <div class="summit-map__inner">
     <div class="summit-map__head">
       <div>
-        <p class="summit-map__eyebrow">Summit Flags</p>
+        <p class="summit-map__eyebrow"><svg class="summit-map__flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 21V3"/><path d="M5 4c2.5-1.4 4.6-1.4 7 0s4.5 1.4 7 0v9c-2.5 1.4-4.6 1.4-7 0s-4.5-1.4-7 0"/></svg><span class="sm-vh">Summit Flags</span></p>
         <h2 class="summit-map__title">Find your summit</h2>
         <p class="summit-map__sub">Tap a climber to preview the flag, then go plant yours.</p>
       </div>
