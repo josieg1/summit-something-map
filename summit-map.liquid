@@ -663,6 +663,8 @@
 .summit-map .sm-card__head,.summit-map .sm-sheet .sm-card__head{padding-left:20px;padding-right:20px}
 .summit-map .sm-card__meta{padding:0 44px}
 .summit-map .sm-card__name{margin-top:16px}
+/* "Find it locally" with shops: the shop icon sits above the heading, as it does when there are none */
+.summit-map .sm-card__base .sm-local__h svg{flex:0 0 100%;width:18px;height:18px;margin:0 0 4px;color:#EF4823}
 {% endraw %}</style>
 <div class="summit-map" data-summit-map data-style="illustrated" data-cta="{{ section.settings.cta | escape }}" data-motion="{{ section.settings.select_motion }}" data-local="{{ section.settings.show_local }}" data-local-heading="{{ section.settings.local_heading | escape }}" data-local-empty="{{ section.settings.local_empty | escape }}" data-local-cta="{{ section.settings.local_cta | escape }}" data-local-cta-url="{{ section.settings.local_cta_url }}" data-local-prompt="{{ section.settings.local_prompt | escape }}" data-gear="{{ section.settings.show_gear }}" data-gear-heading="{{ section.settings.gear_heading | escape }}" data-search-url="{{ routes.search_url }}" data-country="{{ localization.country.iso_code }}" data-fill="{{ section.settings.fill_screen }}" data-layout="{{ section.settings.layout }}" data-request-heading="{{ section.settings.request_heading | escape }}" data-request-text="{{ section.settings.request_text | escape }}" data-request-cta="{{ section.settings.request_cta | escape }}" data-request-url="{{ section.settings.request_url }}" style="--sm-h:{{ section.settings.map_height }}px">
   <div class="summit-map__inner">

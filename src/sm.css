@@ -652,3 +652,5 @@
 .summit-map .sm-card__head,.summit-map .sm-sheet .sm-card__head{padding-left:20px;padding-right:20px}
 .summit-map .sm-card__meta{padding:0 44px}
 .summit-map .sm-card__name{margin-top:16px}
+/* "Find it locally" with shops: the shop icon sits above the heading, as it does when there are none */
+.summit-map .sm-card__base .sm-local__h svg{flex:0 0 100%;width:18px;height:18px;margin:0 0 4px;color:#EF4823}
