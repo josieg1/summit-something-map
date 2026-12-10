@@ -1076,7 +1076,9 @@
           if (isPanel()) { setView('detail', true); setPanel(true); }
           else if (isSheet()) {
             if (input) input.blur();
-            setView('detail', wasOpen);
+            setView('detail', false);
+            // phone: the card's contents rise into place from below, the same direction the sheet moves
+            if (!reduceMotion) { card.classList.remove('sm-rise'); void card.offsetWidth; card.classList.add('sm-rise'); clearTimeout(select.r); select.r = setTimeout(function () { card.classList.remove('sm-rise'); }, 700); }
             setDetent(wasOpen && sheet.det === 'full' ? 'full' : 'half', true);
           } else {
             var tucked = frame.classList.contains('is-collapsed');

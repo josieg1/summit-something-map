@@ -822,6 +822,9 @@
     font-size:16px;width:calc(100% / .8125);height:calc(44px / .8125);padding:0 calc(14px / .8125) 0 calc(40px / .8125);
     border-width:calc(1px / .8125);border-radius:calc(3px / .8125);transform:scale(.8125);transform-origin:0 0;margin-bottom:calc(44px - 44px / .8125)}
 }
+/* phone: when a summit opens, everything in the card slides up into place (with the sheet's curve) */
+@keyframes smRise{from{transform:translateY(56px);opacity:0}to{transform:none;opacity:1}}
+.summit-map .sm-sheet .summit-map__card.sm-rise .sm-detail>*{animation:smRise .5s cubic-bezier(.32,.72,0,1) both}
 {% endraw %}</style>
 <div class="summit-map" data-summit-map data-style="illustrated" data-cta="{{ section.settings.cta | escape }}" data-motion="{{ section.settings.select_motion }}" data-local="{{ section.settings.show_local }}" data-local-heading="{{ section.settings.local_heading | escape }}" data-local-empty="{{ section.settings.local_empty | escape }}" data-local-cta="{{ section.settings.local_cta | escape }}" data-local-cta-url="{{ section.settings.local_cta_url }}" data-local-prompt="{{ section.settings.local_prompt | escape }}" data-gear="{{ section.settings.show_gear }}" data-gear-heading="{{ section.settings.gear_heading | escape }}" data-search-url="{{ routes.search_url }}" data-country="{{ localization.country.iso_code }}" data-fill="{{ section.settings.fill_screen }}" data-layout="{{ section.settings.layout }}" data-request-heading="{{ section.settings.request_heading | escape }}" data-request-text="{{ section.settings.request_text | escape }}" data-request-cta="{{ section.settings.request_cta | escape }}" data-request-url="{{ section.settings.request_url }}" style="--sm-h:{{ section.settings.map_height }}px">
   <div class="summit-map__inner">
@@ -1963,7 +1966,9 @@
           if (isPanel()) { setView('detail', true); setPanel(true); }
           else if (isSheet()) {
             if (input) input.blur();
-            setView('detail', wasOpen);
+            setView('detail', false);
+            // phone: the card's contents rise into place from below, the same direction the sheet moves
+            if (!reduceMotion) { card.classList.remove('sm-rise'); void card.offsetWidth; card.classList.add('sm-rise'); clearTimeout(select.r); select.r = setTimeout(function () { card.classList.remove('sm-rise'); }, 700); }
             setDetent(wasOpen && sheet.det === 'full' ? 'full' : 'half', true);
           } else {
             var tucked = frame.classList.contains('is-collapsed');
