@@ -667,3 +667,8 @@
 .summit-map .sm-sheet .summit-map__card[data-view=detail] .sm-card__grab{height:34px}
 .summit-map .sm-sheet .summit-map__close{top:2px}
 .summit-map .sm-sheet .sm-card__head{padding-top:0}
+/* search text and placeholder at the interface's 13px secondary size; on touch phones it stays at
+   16px, the smallest size iOS won't zoom the page into when the field is tapped */
+.summit-map .summit-map__search input,.summit-map .sm-browse__top .summit-map__search input{font-size:13px;font-weight:var(--sm-bw)}
+.summit-map .summit-map__search input::placeholder{color:var(--sm-muted);opacity:1}
+@media (hover:none) and (pointer:coarse){.summit-map .summit-map__search input,.summit-map .sm-browse__top .summit-map__search input{font-size:16px}}
