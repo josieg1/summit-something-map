@@ -800,7 +800,3 @@
 /* "Find your summit" at the same size as the region headlines (22px heading font) */
 .summit-map .summit-map__title,
 .summit-map[data-layout=page].sm-m .sm-head--in .summit-map__title,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{font-size:22px;line-height:1.2}
-/* trying "Find your summit" in the buttons' type: accent font, semibold, caps, button letter-spacing */
-.summit-map .summit-map__title,
-.summit-map[data-layout=page].sm-m .sm-head--in .summit-map__title,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{
-  font-family:var(--FONT-STACK-ACCENT,var(--sm-body));font-weight:var(--FONT-WEIGHT-ACCENT-BOLD,600);letter-spacing:var(--sm-bls);text-transform:var(--sm-btt)}
