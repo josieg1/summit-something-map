@@ -753,3 +753,14 @@
 .summit-map[data-layout=page].sm-m .sm-head--in .summit-map__flag,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__flag{display:block}
 .summit-map[data-layout=page].sm-m .sm-head--in .summit-map__sub,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__sub{display:block}
 .summit-map[data-layout=page].sm-m .sm-head--in .summit-map__title,.summit-map[data-layout=page].sm-t .sm-head--in .summit-map__title{font-size:30px}
+/* state/country filter: cream banner, orange pin, the map's earthy brown for the text, shorter,
+   softly rounded */
+.summit-map .sm-area,.summit-map .sm-browse .sm-area{min-height:38px;padding:0 42px;background:#FEF3E2;color:#7D5A38;border-radius:6px}
+.summit-map .sm-area__t svg{color:#EF4823;width:15px;height:15px}
+.summit-map .sm-area b{color:#7D5A38;font-size:14px}
+.summit-map .sm-area em{color:rgba(125,90,56,.75)}
+.summit-map .sm-area em::before{color:rgba(125,90,56,.45)}
+.summit-map .sm-area button{right:6px;width:26px;height:26px;background:rgba(125,90,56,.1)}
+.summit-map .sm-area button:hover,.summit-map .sm-area button:focus-visible{background:rgba(125,90,56,.2)}
+.summit-map .sm-area button,.summit-map .sm-area button svg{color:#7D5A38}
+.summit-map .sm-area button svg{width:13px;height:13px;stroke-width:2.77px}
