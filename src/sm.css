@@ -787,3 +787,9 @@
 .summit-map .sm-drill{margin-top:5px;margin-bottom:8px}
 .summit-map .sm-drill .sm-back{left:-3px;top:0;width:36px;height:36px}
 .summit-map .sm-drill .sm-back svg{width:28px;height:28px}
+/* back arrow styled exactly like the card ×: 32px gray circle, 14px icon at the same 1.5px line */
+.summit-map .sm-drill .sm-back{width:32px;height:32px;left:0;top:2px;background:var(--COLOR-BG-ACCENT,#f7f7f7);color:#262626;border-radius:50%}
+.summit-map .sm-drill .sm-back:hover{background:#ececec}
+.summit-map .sm-drill .sm-back svg{width:14px;height:14px;stroke-width:2.57px}
+.summit-map .sm-drill .sm-back{left:12px}
+.summit-map .sm-drill{padding:0 56px}
