@@ -717,6 +717,8 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
 /* phone card: a little more room above the × (drag bar stays on the × center line) */
 .summit-map .sm-sheet .summit-map__card[data-view=detail] .sm-card__grab{height:42px}
 .summit-map .sm-sheet .summit-map__close{top:6px}
+/* page heading in brand orange */
+.summit-map .summit-map__title{color:#EF4823}
 
 </style></head><body>
 <div class="pv-bar">Buy 2 flags, get 50% off your 3rd &middot; Free shipping on orders $60+</div>
@@ -900,7 +902,7 @@ html,body{margin:0;background:#fff;font-family:'Figtree',sans-serif;color:#26262
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
   }
   function localHTML(g, opt) {
-    var h = '<section class="sm-local" aria-label="' + esc(opt.heading) + '"><p class="sm-local__h">' + SHOP + esc(opt.heading) + (g.vendors.length ? ' <span>' + g.vendors.length + '</span>' : '') + '</p>';
+    var h = '<section class="sm-local" aria-label="' + esc(opt.heading) + '"><p class="sm-local__h">' + SHOP + esc(opt.heading) + '</p>';
     if (g.vendors.length) {
       h += '<ul class="sm-local__list">' + g.vendors.map(function (v) {
         var sub = [v.town, v.note].filter(Boolean).join(' \u00b7 ');

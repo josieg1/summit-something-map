@@ -143,7 +143,7 @@
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
   }
   function localHTML(g, opt) {
-    var h = '<section class="sm-local" aria-label="' + esc(opt.heading) + '"><p class="sm-local__h">' + SHOP + esc(opt.heading) + (g.vendors.length ? ' <span>' + g.vendors.length + '</span>' : '') + '</p>';
+    var h = '<section class="sm-local" aria-label="' + esc(opt.heading) + '"><p class="sm-local__h">' + SHOP + esc(opt.heading) + '</p>';
     if (g.vendors.length) {
       h += '<ul class="sm-local__list">' + g.vendors.map(function (v) {
         var sub = [v.town, v.note].filter(Boolean).join(' \u00b7 ');

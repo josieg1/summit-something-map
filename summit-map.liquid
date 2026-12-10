@@ -709,6 +709,8 @@
 /* phone card: a little more room above the × (drag bar stays on the × center line) */
 .summit-map .sm-sheet .summit-map__card[data-view=detail] .sm-card__grab{height:42px}
 .summit-map .sm-sheet .summit-map__close{top:6px}
+/* page heading in brand orange */
+.summit-map .summit-map__title{color:#EF4823}
 {% endraw %}</style>
 <div class="summit-map" data-summit-map data-style="illustrated" data-cta="{{ section.settings.cta | escape }}" data-motion="{{ section.settings.select_motion }}" data-local="{{ section.settings.show_local }}" data-local-heading="{{ section.settings.local_heading | escape }}" data-local-empty="{{ section.settings.local_empty | escape }}" data-local-cta="{{ section.settings.local_cta | escape }}" data-local-cta-url="{{ section.settings.local_cta_url }}" data-local-prompt="{{ section.settings.local_prompt | escape }}" data-gear="{{ section.settings.show_gear }}" data-gear-heading="{{ section.settings.gear_heading | escape }}" data-search-url="{{ routes.search_url }}" data-country="{{ localization.country.iso_code }}" data-fill="{{ section.settings.fill_screen }}" data-layout="{{ section.settings.layout }}" data-request-heading="{{ section.settings.request_heading | escape }}" data-request-text="{{ section.settings.request_text | escape }}" data-request-cta="{{ section.settings.request_cta | escape }}" data-request-url="{{ section.settings.request_url }}" style="--sm-h:{{ section.settings.map_height }}px">
   <div class="summit-map__inner">
@@ -917,7 +919,7 @@
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
   }
   function localHTML(g, opt) {
-    var h = '<section class="sm-local" aria-label="' + esc(opt.heading) + '"><p class="sm-local__h">' + SHOP + esc(opt.heading) + (g.vendors.length ? ' <span>' + g.vendors.length + '</span>' : '') + '</p>';
+    var h = '<section class="sm-local" aria-label="' + esc(opt.heading) + '"><p class="sm-local__h">' + SHOP + esc(opt.heading) + '</p>';
     if (g.vendors.length) {
       h += '<ul class="sm-local__list">' + g.vendors.map(function (v) {
         var sub = [v.town, v.note].filter(Boolean).join(' \u00b7 ');
