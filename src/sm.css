@@ -653,9 +653,9 @@
 /* Apple Maps-style header: the × sits alone in the top corner and the whole text block
    (eyebrow, name, location, elevation) starts below it, so nothing crowds the button */
 .summit-map .summit-map__frame:not(.sm-sheet) .summit-map__close{top:10px}
-.summit-map .sm-sheet .summit-map__close{top:16px}
+.summit-map .sm-sheet .summit-map__close{top:8px;width:30px;height:30px}
 .summit-map .summit-map__frame:not(.sm-sheet) .sm-card__head{padding-top:40px}
-.summit-map .sm-sheet .sm-card__head{padding-top:28px}
+.summit-map .sm-sheet .sm-card__head{padding-top:14px}
 /* the selected row uses the theme gray too (orange bar on the left marks it) */
 .summit-map .sm-item.is-active,.summit-map .sm-flat .sm-item.is-active{background:var(--COLOR-BG-ACCENT,#f7f7f7)}
 /* phone: flag photo on top, then the product name and price, then the button, all centered */
