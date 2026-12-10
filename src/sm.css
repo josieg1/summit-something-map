@@ -766,9 +766,6 @@
 .summit-map .sm-area button svg{width:13px;height:13px;stroke-width:2.77px}
 /* filter banner sits centered in the space between the chips and what follows */
 .summit-map .sm-area,.summit-map .sm-browse .sm-area{margin-top:11px;margin-bottom:9px}
-/* selected filter chip: transparent with an orange outline (inset, so nothing shifts) */
-.summit-map .summit-map__chip[aria-pressed=true],.summit-map .summit-map__chip.is-on{background:transparent;color:var(--sm-ink);box-shadow:inset 0 0 0 1.5px #EF4823}
-.summit-map .summit-map__chip[aria-pressed=true] span{opacity:1;color:#EF4823}
 /* region page: "< All regions" takes the place of the "Browse by region" heading (same spot,
    same gray rule under it), and the region name and count sit centered below */
 .summit-map .sm-drill{display:block;text-align:center}
@@ -777,3 +774,11 @@
 .summit-map .sm-drill h3{margin:14px 0 0;text-align:center}
 .summit-map .sm-drill p{text-align:center;margin:4px 0 0}
 .summit-map .sm-drill h3,.summit-map .sm-drill p,.summit-map .sm-drill .sm-back{justify-self:auto}
+/* region page: a plain back arrow on the left of the region name's line; name and count centered */
+.summit-map .sm-drill{position:relative;display:block;text-align:center;padding:0 44px}
+.summit-map .sm-drill .sm-back{position:absolute;left:0;top:0;display:grid;place-items:center;width:36px;height:36px;margin:0;padding:0;border-radius:50%;color:#262626}
+.summit-map .sm-drill .sm-back::after{content:none}
+.summit-map .sm-drill .sm-back:hover{background:var(--COLOR-BG-ACCENT,#f7f7f7);color:#262626}
+.summit-map .sm-drill .sm-back svg{width:18px;height:18px;margin:0}
+.summit-map .sm-drill h3{margin:0;line-height:36px}
+.summit-map .sm-drill p{margin:0}
