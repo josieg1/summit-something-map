@@ -724,3 +724,19 @@
 /* the × drawn at the same visual scale as the drawer arrow: its strokes are as long as the
    arrow's arms, at the same 1.5px line weight */
 .summit-map .summit-map__close svg{width:14px;height:14px;stroke-width:2.57px}
+/* region header: "< All regions" on the same line as the region name (name centered),
+   the summit count centered underneath */
+.summit-map .sm-drill{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:8px;text-align:center}
+.summit-map .sm-drill .sm-back{grid-column:1;grid-row:1;justify-self:start;margin:0}
+.summit-map .sm-drill h3{grid-column:2;grid-row:1;margin:0}
+.summit-map .sm-drill p{grid-column:1 / -1;grid-row:2;margin:4px 0 0}
+/* local shops: left-aligned rows again, name and town on the left, Directions on the same line */
+.summit-map .sm-local__list li{flex-direction:row;align-items:center;justify-content:space-between;text-align:left;gap:12px}
+.summit-map .sm-local__acts{justify-content:flex-end;flex:none}
+/* long region names wrap in the middle instead of squeezing "All regions" */
+.summit-map .sm-drill{grid-template-columns:minmax(96px,1fr) minmax(0,auto) minmax(96px,1fr);align-items:start}
+.summit-map .sm-drill .sm-back{white-space:nowrap;align-self:start;margin-top:calc((1.2em * 1.6 - 22px) / 2)}
+.summit-map .sm-drill h3{line-height:1.2}
+.summit-map .sm-drill .sm-back{margin-top:2px}
+/* the card × and the drawer arrow both in the brand black (charcoal) */
+.summit-map .summit-map__close,.summit-map .summit-map__close svg,.summit-map .sm-panel-toggle,.summit-map .sm-panel-toggle svg{color:#262626}

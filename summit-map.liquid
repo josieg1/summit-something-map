@@ -735,6 +735,22 @@
 /* the × drawn at the same visual scale as the drawer arrow: its strokes are as long as the
    arrow's arms, at the same 1.5px line weight */
 .summit-map .summit-map__close svg{width:14px;height:14px;stroke-width:2.57px}
+/* region header: "< All regions" on the same line as the region name (name centered),
+   the summit count centered underneath */
+.summit-map .sm-drill{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:8px;text-align:center}
+.summit-map .sm-drill .sm-back{grid-column:1;grid-row:1;justify-self:start;margin:0}
+.summit-map .sm-drill h3{grid-column:2;grid-row:1;margin:0}
+.summit-map .sm-drill p{grid-column:1 / -1;grid-row:2;margin:4px 0 0}
+/* local shops: left-aligned rows again, name and town on the left, Directions on the same line */
+.summit-map .sm-local__list li{flex-direction:row;align-items:center;justify-content:space-between;text-align:left;gap:12px}
+.summit-map .sm-local__acts{justify-content:flex-end;flex:none}
+/* long region names wrap in the middle instead of squeezing "All regions" */
+.summit-map .sm-drill{grid-template-columns:minmax(96px,1fr) minmax(0,auto) minmax(96px,1fr);align-items:start}
+.summit-map .sm-drill .sm-back{white-space:nowrap;align-self:start;margin-top:calc((1.2em * 1.6 - 22px) / 2)}
+.summit-map .sm-drill h3{line-height:1.2}
+.summit-map .sm-drill .sm-back{margin-top:2px}
+/* the card × and the drawer arrow both in the brand black (charcoal) */
+.summit-map .summit-map__close,.summit-map .summit-map__close svg,.summit-map .sm-panel-toggle,.summit-map .sm-panel-toggle svg{color:#262626}
 {% endraw %}</style>
 <div class="summit-map" data-summit-map data-style="illustrated" data-cta="{{ section.settings.cta | escape }}" data-motion="{{ section.settings.select_motion }}" data-local="{{ section.settings.show_local }}" data-local-heading="{{ section.settings.local_heading | escape }}" data-local-empty="{{ section.settings.local_empty | escape }}" data-local-cta="{{ section.settings.local_cta | escape }}" data-local-cta-url="{{ section.settings.local_cta_url }}" data-local-prompt="{{ section.settings.local_prompt | escape }}" data-gear="{{ section.settings.show_gear }}" data-gear-heading="{{ section.settings.gear_heading | escape }}" data-search-url="{{ routes.search_url }}" data-country="{{ localization.country.iso_code }}" data-fill="{{ section.settings.fill_screen }}" data-layout="{{ section.settings.layout }}" data-request-heading="{{ section.settings.request_heading | escape }}" data-request-text="{{ section.settings.request_text | escape }}" data-request-cta="{{ section.settings.request_cta | escape }}" data-request-url="{{ section.settings.request_url }}" style="--sm-h:{{ section.settings.map_height }}px">
   <div class="summit-map__inner">
