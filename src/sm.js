@@ -433,7 +433,7 @@
     if (opt.keyboard) { el.tabIndex = 0; el.setAttribute('role', 'button'); }
     var mk = new window.maplibregl.Marker({ element: el, anchor: 'top-left', subpixelPositioning: true }).setLngLat(toLngLat(ll));
     // keep taps on a marker from also counting as a tap on the map underneath
-    ['mousedown', 'touchstart', 'pointerdown', 'click', 'dblclick'].forEach(function (t) { el.addEventListener(t, function (e) { e.stopPropagation(); }); });
+    ['mousedown', 'mouseup', 'touchstart', 'touchend', 'pointerdown', 'pointerup', 'click', 'dblclick'].forEach(function (t) { el.addEventListener(t, function (e) { e.stopPropagation(); }); });
     var m = {
       _mk: mk, latlng: toLL(ll),
       getElement: function () { return el; },
@@ -747,7 +747,7 @@
       var vendorLayer = Group(map);
       data.groups.forEach(function (g) {
         var m = Marker([g.lat, g.lng], Object.assign(icon(g.products.length, local.on && g.vendors.length > 0), { title: g.name, keyboard: true }));
-        m.on('click', function () { select(g, false); });
+        m.on('click', function () { pinTapAt = Date.now(); select(g, false); });
         m.on('keypress', function (e) { if (e.originalEvent && e.originalEvent.key === 'Enter') select(g, false); });
         g.marker = m;
       });
@@ -825,6 +825,7 @@
       var motion = { never: 1, offscreen: 1 }[root.getAttribute('data-motion')] ? root.getAttribute('data-motion') : 'center';
       var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var frame = el.parentNode;
+      var pinTapAt = 0;
       function isSheet() { return root.clientWidth < 700; }
       function isPanel() { var w = root.clientWidth; return w >= 700 && w < 900; } // tablet: list + card share one side panel
       // ---- phone: one Apple Maps-style sheet. It holds search + the list ("browse"),
@@ -1373,6 +1374,11 @@
           });
           ml.on('mouseleave', 'sm-area-fill', function () { if (hoverKey) areaState(hoverKey, { hover: false }); hoverKey = null; ml.getCanvas().style.cursor = ''; });
           ml.on('click', 'sm-area-fill', function (e) {
+            // a tap on a climber can also reach the state underneath it on touch screens; that tap
+            // belongs to the climber, so the state must not take over (it used to swap the card for
+            // the state's list right after the card slid up)
+            var ot = e.originalEvent && e.originalEvent.target;
+            if ((ot && ot.closest && ot.closest('.sm-pin, .maplibregl-marker')) || Date.now() - pinTapAt < 600) return;
             var k = e.features && e.features[0] && e.features[0].properties.key, f = k && areaFeat[k];
             if (!f) return;
             wake(); setArea(area && area.key === f.key ? null : f);
