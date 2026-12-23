@@ -25,10 +25,15 @@ Commit the changed source and both built files together. GitHub Pages serves `in
 | `sm.css` | All styles |
 | `build.py` | Markup, Liquid, the section settings (schema) and the preview page |
 | `summits.py` | Built-in locations, keyed by product handle |
-| `pin.svg`, `mountain.svg` | The climber pin and the mark above the heading |
+| `pin.svg`, `mountain.svg` | The original climber and mountain artwork. Not used by the build |
+| `pin.min.svg`, `mountain.min.svg` | Smaller copies that the build uses |
 | `labels.json` | Mountain range labels. Only rows starting with `"r"` are used |
 | `country_bbox.json` | Country bounds, used to choose the starting view |
 | `products.txt`, `gear.txt`, `sizes.json` | Snapshot of store listings, **used only by the preview** |
+
+To stay under Shopify's file size limit, the build leaves comments and indentation out of the CSS and JavaScript. Read and edit the code in `src/`, not in the built files.
+
+If the artwork changes, make new `.min.svg` copies with [SVGO](https://svgo.dev) and keep the pin's `viewBox` as it is, because `sm.js` looks for that exact value. The current copies were made with `svgo -p 2` for the pin, and `svgo -p 1` for the mountain after scaling it up 4 times.
 
 The build stops if the CSS, JavaScript, pin or summit data contains `{{` or `{%`, because Liquid would try to run it.
 
@@ -70,9 +75,8 @@ The visitor's browser loads these directly. None needs an account or key.
 
 ## Known limits
 
-- **The section file is over Shopify's size limit.** `summit-map.liquid` is about 351 KB, or about 344 KB without its schema. Shopify documents a [256 KB limit](https://shopify.dev/docs/storefronts/themes/architecture/limits) for section files. Some developers [report](https://community.shopify.dev/t/discrepancy-between-cli-admin-and-asset-api-file-size-limits/38189) that the code editor and CLI accept larger files while the Asset API refuses them, so don't rely on it. Installing this file in a theme has not been tested. Two ways to fix it:
-  - *Keep one file:* reduce the decimal precision of `mountain.svg` and `pin.svg` to one place with SVGO. That brings the section to roughly 229 KB. Compare the artwork before and after.
-  - *Split it:* move the CSS and JavaScript into the theme's `assets/` folder. That leaves about 182 KB in the section, but installing then takes three files.
+- **Shopify's file size limit:** a section file can be at most [256 KB](https://shopify.dev/docs/storefronts/themes/architecture/limits). `summit-map.liquid` is about 240 KB, so there are about 16 KB to spare. The build stops with an error if it goes over. If you need more room, move the CSS and JavaScript into the theme's `assets/` folder.
+- **Not yet tested in a theme:** the section has only been run in the stand-alone preview. Install it on a copy of the theme first.
 - **250 products:** the map reads the first 250 products in the flag collection and the first 250 in the gear collection.
 - **50 shop blocks** per section, with one block per shop and flag pair.
 - **Metafield flags are treated as summits.** Only built-in rows can be typed as a park, trail or landmark. "Parks & trails" still picks up a metafield flag if its location contains "NP", "National" or "Trail".

@@ -11,8 +11,6 @@ Everyday changes, such as adding a flag or a shop, are made in Shopify. You don'
 
 ## Install the map
 
-> **Check the file size first.** The section file is currently larger than Shopify's documented 256 KB limit, so Shopify may refuse to save it. If it does, ask your developer to follow [Known limits](developer-notes.md#known-limits).
-
 1. In Shopify, go to **Online Store → Themes**. Duplicate your theme and work in the copy, so the live store isn't affected.
 2. On the copy, open **Edit code**. In the **sections** folder, add a new file named `summit-map.liquid`.
 3. Replace everything in it with the contents of `summit-map.liquid` from this project, then save.

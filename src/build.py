@@ -4,11 +4,22 @@ ROOT = os.path.dirname(SRC)
 def src(name): return os.path.join(SRC, name)
 exec(open(src('summits.py')).read())
 
-css = open(src('sm.css')).read()
+# Shopify limits a section file to 256 KB, so the built files leave out comments and indentation.
+# Only whole-line // comments are removed from the JavaScript; don't put multi-line strings in sm.js.
+def slim_css(t):
+    return '\n'.join(l.strip() for l in re.sub(r'/\*.*?\*/', '', t, flags=re.S).split('\n') if l.strip())
+def slim_js(t):
+    lines = (l.strip() for l in t.split('\n'))
+    return '\n'.join(l for l in lines if l and not l.startswith('//'))
+
+css = slim_css(open(src('sm.css')).read())
 css = css.replace('.sm-pin svg{width:100%;height:100%;overflow:visible;', '.sm-pin img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;')
 css = css.replace('.sm-pin:hover svg,.sm-pin:focus-visible svg,.sm-pin.is-open svg', '.sm-pin:hover img,.sm-pin:focus-visible img,.sm-pin.is-open img')
 js = open(src('sm.js')).read()
-pin = open(src('pin.svg')).read()
+assert '`' not in js, 'slim_js() would change the text inside a multi-line string'
+js = slim_js(js)
+# the .min.svg files are smaller copies of the original pin.svg and mountain.svg
+pin = open(src('pin.min.svg')).read()
 labels = json.dumps([d for d in json.load(open(src('labels.json'))) if d[0] == 'r'], ensure_ascii=False, separators=(',', ':'))
 countries_bb = open(src('country_bbox.json')).read()
 assert '{{' not in labels and '{%' not in labels
@@ -95,7 +106,7 @@ liquid_markup = markup({
     'height': '{{ section.settings.map_height }}',
     'fill': '{{ section.settings.fill_screen }}',
     'layout': '{{ section.settings.layout }}',
-    'eyebrow': '{{ section.settings.eyebrow | escape }}', 'mountain': open(src('mountain.svg')).read(),
+    'eyebrow': '{{ section.settings.eyebrow | escape }}', 'mountain': open(src('mountain.min.svg')).read(),
     'heading': '{{ section.settings.heading | escape }}',
     'sub': '''{{ section.settings.subheading | escape | replace: '[count]', '<span data-sm-count></span>' }}''',
     'sub_open': '{% if section.settings.subheading != blank %}', 'sub_close': '{% endif %}',
@@ -195,6 +206,9 @@ liquid = f'''{{%- comment -%}}
 {json.dumps(schema, indent=2)}
 {{% endschema %}}
 '''
+LIMIT = 256 * 1024
+size = len(liquid.encode())
+assert size < LIMIT, 'summit-map.liquid is %d bytes; Shopify allows %d in a section file' % (size, LIMIT)
 open(os.path.join(ROOT, 'summit-map.liquid'), 'w').write(liquid)
 
 # ---------- static preview ----------
@@ -222,7 +236,7 @@ SAMPLE_VENDORS = [
 ]
 preview_markup = markup({
     'style': 'illustrated', 'cta': 'Shop this flag', 'height': '620', 'fill': 'true', 'layout': 'page',
-    'eyebrow': 'Summit Flags', 'mountain': open(src('mountain.svg')).read(), 'heading': 'Find your summit',
+    'eyebrow': 'Summit Flags', 'mountain': open(src('mountain.min.svg')).read(), 'heading': 'Find your summit',
     'sub': 'Tap a climber to preview the flag, then go plant yours.', 'sub_open': '', 'sub_close': '',
     'pin': pin, 'summits': summits,
     'vendors': json.dumps(SAMPLE_VENDORS),
