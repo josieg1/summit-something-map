@@ -2,25 +2,16 @@
 
 An interactive map of every summit flag on summitsomething.com, built as a Shopify theme section.
 
-Live preview: https://effortless-mermaid-7c3093.netlify.app
+Live preview: https://josieg1.github.io/summit-something-map/
+
+- **Running the store?** Read the [store owner guide](docs/store-owner-guide.md): installing the map, adding flags, adding local shops, and setting the "Become a stockist" link.
+- **Changing the code?** Read the [developer notes](docs/developer-notes.md): how to build it, how it works, the outside services it uses, and known limits.
+
+> **Before installing:** `summit-map.liquid` is about 351 KB, over Shopify's documented 256 KB limit for a section file. See [Known limits](docs/developer-notes.md#known-limits).
 
 ## Files
 
-- `summit-map.liquid`: the Shopify section. Install it in a theme as `sections/summit-map.liquid`, then add the **Summit map** section to a page in the theme editor.
-- `index.html`: a stand-alone preview of the section with live listings. Netlify serves this file.
-- `src/`: the source the two files above are built from.
-  - `sm.js`: the map, list, summit card and mobile drawer
-  - `sm.css`: all styles
-  - `build.py`: puts everything together into `summit-map.liquid` and `index.html`
-  - `summits.py`: summit coordinates, elevations and locations
-  - `products.txt`, `gear.txt`: listing data used by the preview only (the Shopify section reads live products)
-  - `labels.json`: mountain range labels
-  - `country_bbox.json`: country outlines used to choose the starting view
-  - `pin.svg`: the climber icon
-
-## Making a change
-
-1. Edit the files in `src/`.
-2. Run `python3 src/build.py` from the repository root. It rewrites `summit-map.liquid` and `index.html`.
-3. Commit and push. If Netlify is linked to this repository, the preview updates on its own.
-4. To update the store, paste the new `summit-map.liquid` into the theme's `sections/summit-map.liquid`.
+- `summit-map.liquid`: the Shopify section. Built from `src/`, so don't edit it by hand.
+- `index.html`: the stand-alone preview, served by GitHub Pages. Also built from `src/`. It includes two made-up sample shops on Mount Elbert that are not in the Shopify section.
+- `src/`: the source for both files
+- `docs/`: the two guides
