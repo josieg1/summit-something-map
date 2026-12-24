@@ -15,7 +15,7 @@ This rewrites two files. Don't edit them by hand:
 - `summit-map.liquid`, the Shopify section
 - `index.html`, the stand-alone preview
 
-Commit the changed source and both built files together. GitHub Pages serves `index.html`, so the preview updates after a push to `main`. The store does not update on its own: copy the new `summit-map.liquid` into the theme's `sections/` folder.
+Commit the changed source and both built files together. GitHub Pages serves `index.html`, so the preview updates after a push to `main`. Keep the empty `.nojekyll` file: without it, GitHub tries to run the Liquid examples in these guides and the preview stops updating. The store does not update on its own: copy the new `summit-map.liquid` into the theme's `sections/` folder.
 
 ## Source files
 
