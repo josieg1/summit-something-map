@@ -76,7 +76,7 @@ The visitor's browser loads these directly. None needs an account or key.
 ## Known limits
 
 - **Shopify's file size limit:** a section file can be at most [256 KB](https://shopify.dev/docs/storefronts/themes/architecture/limits). `summit-map.liquid` is about 240 KB, so there are about 16 KB to spare. The build stops with an error if it goes over. If you need more room, move the CSS and JavaScript into the theme's `assets/` folder.
-- **Not yet tested in a theme:** the section has only been run in the stand-alone preview. Install it on a copy of the theme first.
+- **Not yet tested in a theme:** the section passes Shopify's Theme Check and works when rendered with test products and shops, but it hasn't run in a real store. Install it on a copy of the theme first.
 - **250 products:** the map reads the first 250 products in the flag collection and the first 250 in the gear collection.
 - **50 shop blocks** per section, with one block per shop and flag pair.
 - **Metafield flags are treated as summits.** Only built-in rows can be typed as a park, trail or landmark. "Parks & trails" still picks up a metafield flag if its location contains "NP", "National" or "Trail".

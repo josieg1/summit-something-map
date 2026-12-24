@@ -11,14 +11,49 @@ Everyday changes, such as adding a flag or a shop, are made in Shopify. You don'
 
 ## Install the map
 
-1. In Shopify, go to **Online Store → Themes**. Duplicate your theme and work in the copy, so the live store isn't affected.
-2. On the copy, open **Edit code**. In the **sections** folder, add a new file named `summit-map.liquid`.
-3. Replace everything in it with the contents of `summit-map.liquid` from this project, then save.
-4. Open **Customize** on the same copy. In the page picker at the top, choose **Pages**, then create a new template, for example `find-your-summit`.
-5. In that template, choose **Add section → Summit map**. Remove or hide the default page section if you don't want its title above the map, then save.
-6. Preview the copy on a computer and a phone. Publish it when you're happy.
-7. Go to **Online Store → Pages** and add a page, for example "Find your summit". Set its **Theme template** to the one you made.
-8. Add the page to your menu under **Navigation**.
+Allow about 30 minutes, on a computer.
+
+### Before you start
+
+- You need a Shopify login that can edit themes, pages, menus, products and settings.
+- The store needs room for one more theme. Shopify limits how many a store can have.
+- Know who can publish the theme, and when it's fine to do it. Publishing changes the live store.
+- Open [summit-map.liquid](https://github.com/josieg1/summit-something-map/blob/main/summit-map.liquid) in a browser tab. No GitHub account is needed.
+
+### 1. Add the map to a copy of the theme
+
+1. In Shopify, go to **Online Store → Themes**. Open the **⋯** menu on the live theme and choose **Duplicate**. Do this right before installing, because later changes to the live theme won't be in the copy.
+2. On the copy, open the **⋯** menu and choose **Edit code**.
+3. Right-click the **sections** folder, choose **New file...**, name it `summit-map.liquid` and press Enter.
+4. On the GitHub page, click **Copy raw file** (the two squares above the code). Copying this way gets the whole file; selecting the text by hand can miss some.
+5. Back in Shopify, delete anything already in the new file, paste, and click **Save**. The last line should be `{% endschema %}`.
+
+### 2. Make the map page's template
+
+1. On the same copy, click **Edit theme** (called **Customize** in some stores).
+2. Open the drop-down at the top that says **Home page**, choose **Pages**, then **Create template**.
+3. Name it `find-your-summit`, base it on the default page, and create it.
+4. Choose **Add section → Summit map**.
+5. Hide the original page section so its title doesn't show above the map.
+6. If the store has more than 250 products in all, click the **Summit map** section and choose a **Gear collection** that holds the stickers, shirts and hoodies. Without one, the map reads only the first 250 products, and some gear won't show.
+7. Click **Save**.
+
+### 3. Check it before publishing
+
+The template can't be given to a page yet, because Shopify only offers templates from the live theme. The theme editor shows the map in the meantime, using any existing page as the sample.
+
+- The climbers, terrain and place names appear, and the list beside them fills in.
+- Clicking a climber opens its card with a photo and price, and **Shop this flag** opens the right product.
+- Stickers, shirts and hoodies show on a card that should have them, such as Mount Sherman.
+- The store's header doesn't cover the top of the map.
+- The phone view in the editor works too: tap a climber, then drag the list up and down.
+
+### 4. Put it live
+
+1. In **Online Store → Themes**, find the copy under **Draft themes** and click **Publish**. The old theme moves to that list, so you can publish it again to go back.
+2. Go to **Online Store → Pages → Add page**. Title it "Find your summit", set **Template** to `find-your-summit`, make it visible and save.
+3. Go to **Content → Menus**, open the main menu, click **Add menu item**, link it to the new page and save.
+4. Open the page on a real phone and check it once more.
 
 The map shows the products in the collection with the handle `summit-flags`. To use a different one, pick it under **Collection** in the section's settings.
 
@@ -26,7 +61,7 @@ The map shows the products in the collection with the handle `summit-flags`. To 
 
 ### One-time setup
 
-Go to **Settings → Metafields and metaobjects → Products** and add these five fields. The key has to match exactly.
+Go to **Settings → Metafields and metaobjects → Products** and choose **Add definition** for each of these five fields. Shopify fills in the key from the name. Check that it matches the table exactly before saving, because the map looks for these keys.
 
 | Name | Key | Type | Example |
 |---|---|---|---|
@@ -68,7 +103,7 @@ If an item doesn't match, or matches the wrong flag, add a single line text prod
 
 ## Add a local shop
 
-1. Open **Online Store → Themes → Customize** and go to the map page.
+1. Open **Online Store → Themes → Edit theme** and choose the `find-your-summit` template.
 2. Under the **Summit map** section, choose **Add block → Local vendor**.
 3. Pick the flag they sell and enter the shop name. Both are required, or the shop won't show.
 4. Add the town, street address, short note and website if you have them.
@@ -104,4 +139,6 @@ All of these are in the section's settings in the theme editor.
 | A flag is listed but has no pin | Latitude and longitude are both filled in |
 | A pin is on the wrong side of the world | The longitude is missing its minus sign |
 | A flag is in the wrong region | The location includes the state or country |
+| The new template isn't offered on the page | The theme copy is published. Shopify only lists templates from the live theme |
+| Shopify won't save the file | All of it was pasted, from `{%- comment -%}` to `{% endschema %}`, and nothing else is in the file |
 | "The map could not load" | Refresh. If it keeps happening, an outside map service may be down or blocked. Your developer can check the list in the developer notes |
