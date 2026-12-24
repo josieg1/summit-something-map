@@ -56,7 +56,7 @@ S = {
  "pacific-crest-trail-flag": ("Forester Pass · PCT high point", 36.6941, -118.3720, 13153, "Pacific Crest Trail, California", "trail"),
  "appalachian-trail-flag": ("Clingmans Dome · AT high point", 35.5628, -83.4985, 6643, "Appalachian Trail, Tennessee", "trail"),
  "buffalo-mountain-summit-flag": ("Buffalo Mountain", 39.6167, -106.1427, 12777, "Silverthorne, Colorado", "summit"),
- "glacier-national-park-summit-flag": ("Mount Cleveland · park high point", 48.9249, -113.8482, 10466, "Glacier NP, Montana", "park"),
+ "glacier-national-park-summit-flag": ("Glacier NP · park high point", 48.9249, -113.8482, 10466, "Montana, USA", "park"),
  "mt-hood-summit-flag": ("Mount Hood", 45.3736, -121.6960, 11249, "Oregon, USA", "summit"),
  "mt-hood-summit-flag-oregon-s-highpoint-copy": ("Humphreys Peak", 35.3464, -111.6780, 12633, "Flagstaff, Arizona", "summit"),
  "mt-adams-draft": ("Mount Adams", 46.2024, -121.4909, 12281, "Cascade Range, Washington", "summit"),
