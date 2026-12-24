@@ -1,0 +1,109 @@
+# Uploads summit-map.liquid to one Shopify theme, as sections/summit-map.liquid.
+# No existing file apart from that one is changed or deleted, and the live theme
+# is refused. Setup steps: docs/shopify-upload.md
+#
+# Needs three repository secrets (Settings > Secrets and variables > Actions):
+#   SHOPIFY_THEME_PASSWORD  password from Shopify's Theme Access app
+#   SHOPIFY_STORE           store address, such as example.myshopify.com
+#   SHOPIFY_THEME_ID        number of the unpublished theme copy to update
+# Until all three are set, the upload is skipped.
+#
+# The store address and theme ID are secrets only so that GitHub hides them in
+# the logs, which anyone can read while this repository is public.
+name: Upload map to Shopify
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - summit-map.liquid
+      - .github/workflows/upload-to-shopify.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One upload at a time, so an older version can't land after a newer one.
+concurrency: upload-to-shopify
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check settings
+        id: settings
+        env:
+          PASSWORD: ${{ secrets.SHOPIFY_THEME_PASSWORD }}
+          STORE: ${{ secrets.SHOPIFY_STORE }}
+          THEME_ID: ${{ secrets.SHOPIFY_THEME_ID }}
+        run: |
+          missing=()
+          [ -n "$PASSWORD" ] || missing+=(SHOPIFY_THEME_PASSWORD)
+          [ -n "$STORE" ] || missing+=(SHOPIFY_STORE)
+          [ -n "$THEME_ID" ] || missing+=(SHOPIFY_THEME_ID)
+          if [ ${#missing[@]} -gt 0 ]; then
+            message="Nothing was uploaded to Shopify. These repository secrets are not set yet: ${missing[*]}"
+            echo "::notice title=Upload skipped::$message"
+            echo "$message" >> "$GITHUB_STEP_SUMMARY"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # A theme name would also work in Shopify CLI, but could match the wrong theme.
+          if ! [[ "$THEME_ID" =~ ^[0-9]+$ ]]; then
+            echo "::error title=Check SHOPIFY_THEME_ID::It must be only the theme's number, with no spaces or other text."
+            exit 1
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        if: steps.settings.outputs.ready == 'true'
+        with:
+          persist-credentials: false
+
+      - name: Put the map in a theme folder
+        if: steps.settings.outputs.ready == 'true'
+        run: |
+          size=$(wc -c < summit-map.liquid)
+          if [ "$size" -gt 262144 ]; then
+            echo "::error title=Map file is too large::summit-map.liquid is $((size / 1024)) KB. Shopify allows at most 256 KB for a section file."
+            exit 1
+          fi
+          # Shopify CLI only runs in a folder laid out like a theme. The empty folders are not uploaded.
+          mkdir -p "$RUNNER_TEMP"/theme/{assets,config,layout,locales,sections,snippets,templates}
+          cp summit-map.liquid "$RUNNER_TEMP/theme/sections/summit-map.liquid"
+
+      - uses: actions/setup-node@v7
+        if: steps.settings.outputs.ready == 'true'
+        with:
+          node-version: 22
+
+      - name: Install Shopify CLI
+        if: steps.settings.outputs.ready == 'true'
+        run: npm install --global @shopify/cli@5.2.9
+
+      - name: Upload
+        if: steps.settings.outputs.ready == 'true'
+        env:
+          SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_THEME_PASSWORD }}
+          SHOPIFY_FLAG_STORE: ${{ secrets.SHOPIFY_STORE }}
+          SHOPIFY_FLAG_THEME_ID: ${{ secrets.SHOPIFY_THEME_ID }}
+          SHOPIFY_FLAG_NO_INPUT: "1"
+          SHOPIFY_CLI_NO_ANALYTICS: "1"
+        run: |
+          # --only and --nodelete protect the rest of the theme. The CLI itself adds a bare
+          # layout/theme.liquid, layout/password.liquid or config/settings_schema.json,
+          # but only if the theme has none.
+          # Without --allow-live, Shopify CLI refuses to touch the published theme.
+          shopify theme push \
+            --path "$RUNNER_TEMP/theme" \
+            --only sections/summit-map.liquid \
+            --nodelete \
+            --json > "$RUNNER_TEMP/result.json" || failed=1
+          status=$(jq -r '.status // "failed"' "$RUNNER_TEMP/result.json" || echo failed)
+          if [ -n "${failed:-}" ] || [ "$status" != "success" ]; then
+            cat "$RUNNER_TEMP/result.json"
+            echo "::error title=Upload failed::Shopify did not accept the map. The reason is in this step's log."
+            exit 1
+          fi
+          echo "summit-map.liquid was uploaded to the Shopify theme copy. Preview it in Shopify before publishing." | tee -a "$GITHUB_STEP_SUMMARY"
