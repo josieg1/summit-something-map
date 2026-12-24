@@ -11,7 +11,7 @@ Everyday changes, such as adding a flag or a shop, are made in Shopify. You don'
 
 ## Install the map
 
-Allow about 30 minutes, on a computer.
+Do this on a computer, not a phone.
 
 ### Before you start
 
