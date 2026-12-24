@@ -4,6 +4,7 @@ Everyday changes, such as adding a flag or a shop, are made in Shopify. You don'
 
 - [Install the map](#install-the-map)
 - [Add a new flag](#add-a-new-flag)
+- [Fill in locations automatically](#fill-in-locations-automatically)
 - [Add a local shop](#add-a-local-shop)
 - [Set the "Become a stockist" link](#set-the-become-a-stockist-link)
 - [Other settings](#other-settings)
@@ -101,6 +102,77 @@ Cards show matching gear when the gear's product title contains the summit's nam
 
 If an item doesn't match, or matches the wrong flag, add a single line text product metafield with the key `custom.summit_flag`. On the gear product, set it to the flag's handle, which is the last part of its web address, for example `mt-elbert-summit-flag`.
 
+## Fill in locations automatically
+
+This optional setup uses Shopify Flow, Shopify's free automation app. When you add a flag, Flow finds the summit's name in the product title, looks it up in a built-in list of about 550 summits, and fills in the five fields. It works on the Basic plan.
+
+If it can't be sure which summit you mean, it leaves the fields alone and tags the product `needs location`, and you fill them in by hand as described above.
+
+### Set it up once
+
+Create the five fields first, under [One-time setup](#one-time-setup). Then install **Shopify Flow** from the Shopify App Store, open it, and choose **Create workflow**.
+
+1. **Trigger:** choose **Product added to store**.
+2. **Add an action: Run code.** It has three boxes. Clear each one, then paste:
+
+   Input:
+
+   ```graphql
+   query {
+     product {
+       title
+     }
+   }
+   ```
+
+   Output:
+
+   ```graphql
+   type Output {
+     status: String!
+     name: String!
+     lat: String!
+     lng: String!
+     elevation: String!
+     location: String!
+   }
+   ```
+
+   Code: everything in [fill-summit-location.js](https://github.com/josieg1/summit-something-map/blob/main/shopify-flow/fill-summit-location.js). Use GitHub's **Copy raw file** button so nothing is missed.
+3. **Add a condition** after it: the Run code variable **status**, equal to `found`.
+4. On the **Then** side, add five **Update product metafield** actions, in this order. Pick the field from the list and type the value exactly as shown.
+
+   | Field | Value |
+   |---|---|
+   | Summit name | `{{ runCode.name }}` |
+   | Summit location | `{{ runCode.location }}` |
+   | Summit elevation ft | `{{ runCode.elevation }}` |
+   | Summit lat | `{{ runCode.lat }}` |
+   | Summit lng | `{{ runCode.lng }}` |
+
+5. After those, still on the **Then** side, add **Remove product tags** with the tag `needs location`.
+6. On the **Otherwise** side, add a second condition: **status**, equal to `needs location`. On its **Then** side, add **Add product tags** with the tag `needs location`. Leave its **Otherwise** side empty.
+7. Name the workflow "Fill in summit location" and turn it on.
+
+### Test it
+
+Add two draft products, wait a minute, and reload each one:
+
+- `Mount Harvard Summit Flag | Colorado` should have all five fields filled in.
+- `Test Peak Summit Flag` should have the tag `needs location` and empty fields.
+
+Delete both afterwards. If nothing happened, open the workflow in Flow and look at its recent runs for an error.
+
+### Using it
+
+- **Put the summit's name first, then "Summit Flag",** as you do now. "Mt." and "Mount" both work.
+- **Add the state or country after the name:** `Castle Peak Summit Flag | Colorado`. Many peaks share a name, and about 100 on the list are only filled in when the title says where they are.
+- **Check each new pin on the map.** A summit that isn't on the list could share its name with one that is.
+- **Give a duplicated product its new title as you duplicate it.** Flow reads the title once, when the product is created. A duplicate can also carry over the old flag's five fields, so if it's tagged `needs location`, replace them.
+- **To run it again** after fixing a title, open the product and choose **More actions → Run Flow automation**. This replaces anything typed into the five fields if it finds a match.
+- **Trails, parks and flags that aren't one summit** get the `needs location` tag too. Fill in the fields, or just remove the tag if the flag doesn't need a pin.
+- **You still add the `Highpoint` tag yourself.**
+
 ## Add a local shop
 
 1. Open **Online Store → Themes → Edit theme** and choose the `find-your-summit` template.
@@ -136,7 +208,7 @@ All of these are in the section's settings in the theme editor.
 | What you see | What to check |
 |---|---|
 | A flag isn't in the list | It's in the Summit Flags collection and available on the Online Store |
-| A flag is listed but has no pin | Latitude and longitude are both filled in |
+| A flag is listed but has no pin | Latitude and longitude are both filled in. If the product is tagged `needs location`, Flow didn't recognize the summit |
 | A pin is on the wrong side of the world | The longitude is missing its minus sign |
 | A flag is in the wrong region | The location includes the state or country |
 | The new template isn't offered on the page | The theme copy is published. Shopify only lists templates from the live theme |
