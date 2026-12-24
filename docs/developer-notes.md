@@ -55,6 +55,18 @@ Other rules worth knowing:
 
 Fonts and several colors come from the Pipeline theme's CSS variables, such as `--FONT-STACK-HEADING` and `--COLOR-BG`. On another theme, the fallbacks in `sm.css` apply, so check the look after switching.
 
+## Automatic locations (Shopify Flow)
+
+`shopify-flow/fill-summit-location.js` is pasted into a Flow **Run code** step. The store owner guide has the setup. The map doesn't depend on it: it only fills in the same five metafields that people can type by hand.
+
+- **The list** is at the top of the file, one summit per line: `Name;other names|latitude|longitude|feet|Location`. A `?` in front means the name only counts when the title also names the place. Put a `?` in front of every line that shares a name.
+- **Matching is strict on purpose.** A part of the title has to equal a listed name, and any state or country in the title has to agree with the list. Otherwise the result is `needs location`. An unlisted summit that shares its name with a listed one can still match, so new pins need a look.
+- **Limits:** Flow allows 50,000 characters of code and 5 seconds, with no network calls. The file is about 39,000 characters, which leaves room for roughly 150 more summits.
+- **After editing,** run `node shopify-flow/test.mjs`, then paste the whole file into the Flow step again. The store doesn't update on its own.
+- **On the Grow plan or higher,** Flow's Send HTTP request step could look summits up online instead.
+- **Not yet run in Shopify.** The code passes its tests in Node, but the workflow hasn't been built in a real store.
+- **Where the numbers come from:** U.S. positions are from the [USGS place names database](https://www.usgs.gov/tools/geographic-names-information-system-gnis). Positions and elevations were compared with [Wikidata](https://www.wikidata.org) and with public terrain data, and summits that didn't agree were corrected or left out. Flags that were already on the map use the same numbers as `summits.py`. Sources can differ by a few feet or more on elevation.
+
 ## Outside services
 
 The visitor's browser loads these directly. None needs an account or key.
@@ -81,5 +93,5 @@ The visitor's browser loads these directly. None needs an account or key.
 - **50 shop blocks** per section, with one block per shop and flag pair.
 - **Metafield flags are treated as summits.** Only built-in rows can be typed as a park, trail or landmark. "Parks & trails" still picks up a metafield flag if its location contains "NP", "National" or "Trail".
 - **The preview's products are a snapshot.** New store listings don't appear in `index.html` until `products.txt` is updated. The Shopify section always uses live products.
-- **No automated tests.** After a change, check the preview on desktop, tablet and phone widths: open a pin, search, use a filter, open a region and select a state.
+- **No automated tests for the map.** After a change, check the preview on desktop, tablet and phone widths: open a pin, search, use a filter, open a region and select a state.
 - **An empty heading:** the section settings show "Flags without a single summit" with nothing under it. It's harmless and can be removed from the schema in `build.py`.

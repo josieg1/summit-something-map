@@ -12,4 +12,5 @@ Live preview: https://josieg1.github.io/summit-something-map/
 - `summit-map.liquid`: the Shopify section. Built from `src/`, so don't edit it by hand.
 - `index.html`: the stand-alone preview, served by GitHub Pages. Also built from `src/`. It includes two made-up sample shops on Mount Elbert that are not in the Shopify section.
 - `src/`: the source for both files
+- `shopify-flow/`: optional code that fills in the location of new flags
 - `docs/`: the two guides
